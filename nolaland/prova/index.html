@@ -62,7 +62,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:clamp(18px,15.5px + .35vw,20px)}
 body{margin:0;background:var(--carta);color:var(--inchiostro);font:400 1.0625rem/1.6 var(--titolo);font-optical-sizing:auto;overflow-x:hidden}
 /* grana della carta */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;
@@ -112,14 +112,16 @@ p{text-wrap:pretty}
 .top.scorsa nav a{text-shadow:none}
 .top nav a:hover{background-size:100% 2px}
 .top .btn{position:relative;padding:12px 20px;font-size:.95rem}
+.top .btn-iscrivi{padding:17px 30px;font-size:1.2rem;box-shadow:0 0 0 3px var(--inchiostro),0 10px 22px -8px rgba(31,23,18,.6)}
 /* il ritorno al portale Campo Natale, accanto a "Iscrivi tuo figlio" */
 .top-bottoni{position:relative;display:flex;gap:10px;align-items:center}
 .top .btn-natale{--fg:currentColor;gap:7px;padding:11px 16px}
 .top .btn-natale svg{width:18px;height:18px}
 html[data-vista="area"] .top-bottoni{display:none}
-@media (max-width:600px){.top .solo-largo{display:none}.top-bottoni{gap:5px}.top .btn-natale,.top .btn-iscrivi{padding:8px 10px;font-size:.76rem}.top .btn-natale{gap:4px}.top .btn-natale svg{width:15px;height:15px}}
+@media (max-width:600px){.top .solo-largo{display:none}.top-bottoni{gap:5px}.top .btn-natale{padding:8px 10px;font-size:.76rem}.top .btn-iscrivi{padding:13px 16px;font-size:1rem}.top .btn-natale>span{display:none}.top .btn-natale{gap:4px}.top .btn-natale svg{width:15px;height:15px}}
 @media (max-width:400px){.top .wrap{gap:8px}.top .logo{font-size:1.35rem}}
-@media (max-width:860px){.top nav{display:none}}
+@media (max-width:820px){.top nav{display:none}}
+.top .btn{white-space:nowrap}
 
 /* ---------- copertina: la foto a tutta pagina ---------- */
 /* la foto si vede tutta: niente ritagli, sta sotto la barra e entra nello schermo */
@@ -223,6 +225,17 @@ main{overflow-x:clip}
 .sensi{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;padding:0;margin:0}
 .sensi li{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--inchiostro-2)}
 .sensi svg{width:17px;height:17px;color:var(--c)}
+.carta-lab .dopo-lab{margin-top:auto;padding-top:8px;display:grid;gap:8px}
+.btn-dopo{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;text-decoration:none;color:var(--inchiostro);background:#fff;border:2px solid var(--c,var(--inchiostro));line-height:1.2;transition:transform .2s var(--ease)}
+.btn-dopo:hover{transform:translateY(-2px)}
+.btn-dopo svg{flex:none;width:22px;height:22px;color:var(--rosso)}
+.btn-dopo span{display:grid;gap:2px}
+.btn-dopo b{font:800 .95rem/1.15 var(--titolo)}
+.btn-dopo small{font-size:.78rem;color:var(--inchiostro-2)}
+.btn-dopo.diario{background:var(--c);color:var(--t,var(--inchiostro))}
+.btn-dopo.diario svg,.btn-dopo.diario small{color:inherit}
+.btn-dopo.attesa{border-style:dashed;opacity:.75}
+.btn-dopo.attesa:hover{transform:none}
 .carta-lab .piede-carta{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .carta-lab .link-btn{font-size:.88rem}
 .carta-lab .zaino-btn{width:100%;justify-content:center}
@@ -312,6 +325,8 @@ main{overflow-x:clip}
 .libro-sez .testa{display:grid;grid-template-columns:1.1fr .9fr;gap:20px 60px;align-items:end;margin-bottom:36px}
 .libro-sez h2{color:#fff}
 .libro-sez h2 .pennello{color:var(--zafferano)}
+.foto-diario{margin:0 0 14px}
+.foto-diario .btn-dopo{color:var(--inchiostro)}
 .libro-sez .testa p{margin:0;font-size:1.08rem;color:#e2f1e8;max-width:34em}
 @media (max-width:860px){.libro-sez .testa{grid-template-columns:1fr}}
 /* segnalibri */
@@ -332,6 +347,21 @@ main{overflow-x:clip}
 .pag.dx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(0,0,0,.12)}
 .pag.copertina-pag{background:#0d2c22;display:grid;place-items:center;padding:clamp(10px,2vw,24px)}
 .pag.copertina-pag .copertina{max-width:400px}
+.librone{margin-bottom:clamp(50px,7vw,90px)}
+.librone .pag{min-height:560px}
+.lr-fronte{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.lr-fronte h3{font:400 clamp(2.2rem,4vw,3.4rem)/1 var(--pennello);color:var(--rosso);margin:0}
+.lr-fronte .anno{font:800 .8rem var(--titolo);letter-spacing:.2em;text-transform:uppercase;color:var(--inchiostro-2);margin:0}
+.lr-fronte .quanti-lr{font-size:1.1rem;margin:0}
+.lr-voci{list-style:none;margin:0;padding:0}
+.voce-lr .chi-lr{margin:0;font:800 1.15rem/1.2 var(--titolo)}
+.voce-lr .chi-lr span{font-weight:600;color:var(--inchiostro-2)}
+.voce-lr .commento-lr{margin:6px 0 0;font:400 1.4rem/1.22 var(--pennello);overflow-wrap:anywhere}
+.voce-lr .commento-lr em{font:800 .78rem var(--titolo);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--inchiostro-2);margin-right:6px}
+.voce-lr .timbro-nome{width:88px;height:88px}
+.pagine-lab-testa{margin:0 0 18px;scroll-margin-top:110px}
+.pagine-lab-testa h3{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 6px}
+.pagine-lab-testa p{margin:0;color:#e2f1e8;font-size:1.05rem}
 .libro-piede{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
 .libro-piede .btn{--bg:var(--carta);--fg:var(--inchiostro);padding:13px 20px}
 .libro-piede .btn[disabled]{opacity:.35;cursor:default}
@@ -433,8 +463,36 @@ main{overflow-x:clip}
 .giorno .n{font:800 3.4rem/.9 var(--titolo);letter-spacing:-.04em;color:var(--c,var(--rosso))}
 .giorno .gg{font:400 1.5rem/1 var(--pennello);color:var(--inchiostro)}
 .giorno ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.giorno li b{display:block;font-weight:700;line-height:1.25}
-.giorno li span{display:block;font-size:.88rem;color:var(--inchiostro-2);line-height:1.4}
+.giorno ul{gap:14px}
+.giorno li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.giorno li b{grid-column:2;display:block;font-weight:700;line-height:1.25}
+.giorno li .ora{grid-row:1/span 2;font:800 .82rem/1 var(--titolo);letter-spacing:.02em;background:var(--c,var(--rosso));color:#fff;border-radius:999px;padding:5px 9px;min-width:54px;text-align:center}
+.giorno li .ora.ddd{background:none;color:var(--inchiostro-2);box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;font-size:.72rem;padding:4px 7px}
+.giorno li .dove{grid-column:2;display:block;font-size:.88rem;color:var(--inchiostro-2);line-height:1.4}
+/* in prima pagina, subito dopo il cuore */
+.calendario.primo .giorni{align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:22px}
+.calendario.primo .giorno{padding:26px 28px 24px;border-radius:20px}
+.calendario.primo .giorno .data{align-items:center;gap:16px;padding-bottom:16px;margin-bottom:18px}
+.calendario.primo .giorno .n{font-size:4.2rem}
+.calendario.primo .giorno .gg{display:grid;font:600 1.05rem/1.2 var(--titolo);color:var(--inchiostro-2)}
+.calendario.primo .giorno .gg b{font:400 2.1rem/1 var(--pennello);color:var(--inchiostro)}
+.calendario.primo .giorno ul{gap:20px}
+.calendario.primo .giorno li{gap:4px 16px}
+.calendario.primo .giorno li .ora{font-size:1.05rem;padding:8px 12px;min-width:78px}
+.calendario.primo .giorno li .ora.ddd{font-size:.85rem;padding:7px 8px}
+.calendario.primo .giorno li b{font-size:1.3rem}
+.calendario.primo .giorno li .dove{display:flex;gap:6px;align-items:flex-start;font-size:1rem;margin-top:2px}
+.calendario.primo .giorno li .dove svg{width:1.05em;height:1.05em;flex:none;margin-top:.2em;color:var(--c)}
+.calendario.primo .testa p{font-size:1.15rem}
+.cal-iscrivi{display:flex;justify-content:center;margin:0 0 36px}
+.cal-iscrivi .da-fare.sopra{margin-top:110px}
+.cal-iscrivi .btn{font-size:clamp(1.35rem,1rem + 1.3vw,2.1rem);padding:.7em 1.5em;gap:.5em;box-shadow:0 0 0 4px var(--inchiostro),0 10px 0 4px var(--inchiostro)}
+.cal-iscrivi .btn svg{width:1.1em;height:1.1em}
+/* la foto ora viene dopo il calendario: niente spazio scuro per la barra in alto */
+.invito + .hero-wrap .hero,.calendario.primo + .hero-wrap .hero{padding-top:0!important}
+@media (max-width:520px){.calendario.primo .giorno{padding:20px 18px}.calendario.primo .giorno li{grid-template-columns:1fr}.calendario.primo .giorno li .ora{grid-row:auto;justify-self:start}.calendario.primo .giorno li b,.calendario.primo .giorno li .dove{grid-column:1}}
+.calendario.primo{padding:clamp(110px,12vw,150px) 0 clamp(70px,8vw,110px);background:var(--carta-2)}
+.calendario .testa .cal-occhiello{font-size:clamp(1.6rem,3vw,2.3rem);max-width:none;color:var(--rosso);margin:0 0 6px;transform:rotate(-1.5deg);transform-origin:left}
 
 /* ---------- modulo di iscrizione ---------- */
 .iscrizione{background:var(--blu);color:#fff;padding:clamp(80px,10vw,130px) 0;position:relative}
@@ -947,10 +1005,10 @@ html[data-passo="fiaba"] .pop-scegli{bottom:96px}
 .foglio-a4 td{border:1px solid #bbb;padding:5px 8px;vertical-align:top}
 .foglio-a4 td:first-child{width:36%;color:#444;background:#f6f6f6}
 .foglio-a4 ul.fa-dich{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.foglio-a4 ul.fa-dich li{display:grid;grid-template-columns:54px 1fr;gap:8px}
-.foglio-a4 ul.fa-dich b{font-size:.8rem;border:1.5px solid #111;border-radius:4px;text-align:center;padding:1px 0;height:fit-content}
+.foglio-a4 ul.fa-dich li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.foglio-a4 ul.fa-dich b{font-size:.8rem;border:1.5px solid #111;border-radius:4px;text-align:center;padding:0;height:fit-content}
 .foglio-a4 ul.fa-dich b.no{border-style:dashed;color:#777}
-.foglio-a4 .fa-firme{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.foglio-a4 .fa-firme{display:grid;grid-template-columns:1fr 1fr;gap:30px 26px;margin-top:30px}
 .foglio-a4 .fa-firme div{border-top:1.5px solid #111;padding-top:6px;font-size:.85rem;color:#333}
 .foglio-a4 .fa-nota{margin-top:16px;font-size:.82rem;color:#444;border:1px dashed #999;padding:8px 10px;border-radius:6px}
 @media (max-width:600px){.foglio-a4 .fa-firme{grid-template-columns:1fr}.foglio-a4 td:first-child{width:42%}}
@@ -961,7 +1019,18 @@ html[data-passo="fiaba"] .pop-scegli{bottom:96px}
   html.stampa #fogli{position:absolute;left:0;top:0;width:100%;display:block}
   html.stampa .foglio-a4{box-shadow:none;max-width:none;padding:0;margin:0;break-after:page;page-break-after:always}
   html.stampa .foglio-a4:last-child{break-after:auto;page-break-after:auto}
-  @page{size:A4;margin:14mm}
+  @page{size:A4;margin:6mm}
+  html.stampa .foglio-a4{font-size:8.6pt;line-height:1.25}
+  html.stampa .foglio-a4 h3{font-size:12pt}
+  html.stampa .foglio-a4 .fa-testa{padding-bottom:4px;margin-bottom:4px;border-bottom-width:2px}
+  html.stampa .foglio-a4 .fa-codice{font-size:8pt}
+  html.stampa .foglio-a4 h4{font-size:7.5pt;margin:6px 0 2px}
+  html.stampa .foglio-a4 td{padding:1.5px 6px}
+  html.stampa .foglio-a4 ul.fa-dich{gap:1px}
+  html.stampa .foglio-a4 ul.fa-dich b{font-size:7.5pt}
+  html.stampa .foglio-a4 .fa-firme{gap:24px 26px;margin-top:22px}
+  html.stampa .foglio-a4 .fa-firme div{font-size:8pt;padding-top:3px}
+  html.stampa .foglio-a4 .fa-nota{margin-top:8px;padding:3px 8px;font-size:7.5pt}
 }
 
 /* ---------- sul cellulare: la scelta dei laboratori con le schede in fila, al posto della fiaba ---------- */
@@ -985,12 +1054,12 @@ html[data-passo="fiaba"] .pop-scegli{bottom:96px}
 /* ---------- le frecce lampeggianti sul prossimo passo da fare ---------- */
 /* di base la freccia sta a sinistra del bottone e punta verso di lui; .sopra = arriva dall'alto, .sotto = arriva dal basso */
 .da-fare{position:relative;animation:alone 1.2s ease-in-out infinite}
-.da-fare::after{content:"";position:absolute;right:calc(100% + 10px);top:50%;width:40px;height:48px;margin-top:-24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M13 2h14v22h10L20 46 3 24h10z' fill='%23f4a01c' stroke='%231f1712' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;rotate:-90deg;pointer-events:none;z-index:6;animation:lampeggia-dx 1.2s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(31,23,18,.35))}
-.da-fare[data-freccia]::before{content:attr(data-freccia);position:absolute;right:calc(100% + 62px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--zafferano);color:var(--inchiostro);font:800 .92rem/1 var(--titolo);letter-spacing:0;text-transform:none;padding:8px 13px;border-radius:999px;border:2.5px solid var(--inchiostro);box-shadow:0 8px 16px -8px rgba(31,23,18,.6);pointer-events:none;z-index:6;animation:lampeggia-testo 1.2s ease-in-out infinite}
-.da-fare.sopra::after{right:auto;left:50%;top:auto;bottom:calc(100% + 6px);margin:0 0 0 -20px;rotate:none;animation-name:lampeggia-giu}
-.da-fare.sopra[data-freccia]::before{right:auto;left:50%;top:auto;bottom:calc(100% + 58px);transform:translateX(-50%)}
-.da-fare.sotto::after{right:auto;left:50%;top:calc(100% + 6px);margin:0 0 0 -20px;rotate:180deg;animation-name:lampeggia-su}
-.da-fare.sotto[data-freccia]::before{right:auto;left:50%;top:calc(100% + 58px);transform:translateX(-50%)}
+.da-fare::after{content:"";position:absolute;right:calc(100% + 12px);top:50%;width:58px;height:70px;margin-top:-35px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M13 2h14v22h10L20 46 3 24h10z' fill='%23f4a01c' stroke='%231f1712' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;rotate:-90deg;pointer-events:none;z-index:6;animation:lampeggia-dx 1.2s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(31,23,18,.35))}
+.da-fare[data-freccia]::before{content:attr(data-freccia);position:absolute;right:calc(100% + 86px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--zafferano);color:var(--inchiostro);font:800 1.25rem/1 var(--titolo);letter-spacing:0;text-transform:none;padding:12px 20px;border-radius:999px;border:3px solid var(--inchiostro);box-shadow:0 8px 16px -8px rgba(31,23,18,.6);pointer-events:none;z-index:6;animation:lampeggia-testo 1.2s ease-in-out infinite}
+.da-fare.sopra::after{right:auto;left:50%;top:auto;bottom:calc(100% + 6px);margin:0 0 0 -29px;rotate:none;animation-name:lampeggia-giu}
+.da-fare.sopra[data-freccia]::before{right:auto;left:50%;top:auto;bottom:calc(100% + 80px);transform:translateX(-50%)}
+.da-fare.sotto::after{right:auto;left:50%;top:calc(100% + 6px);margin:0 0 0 -29px;rotate:180deg;animation-name:lampeggia-su}
+.da-fare.sotto[data-freccia]::before{right:auto;left:50%;top:calc(100% + 80px);transform:translateX(-50%)}
 .top .da-fare.sotto[data-freccia]::before{left:auto;right:0;transform:none}
 .barra-scelta .da-fare.sopra[data-freccia]::before{left:auto;right:0;transform:none}
 @keyframes lampeggia-dx{0%,100%{opacity:1;translate:0 0}50%{opacity:.3;translate:-10px 0}}
@@ -999,20 +1068,21 @@ html[data-passo="fiaba"] .pop-scegli{bottom:96px}
 @keyframes lampeggia-testo{0%,100%{opacity:1}50%{opacity:.6}}
 @keyframes alone{0%,100%{box-shadow:0 0 0 0 rgba(244,160,28,0),0 6px 16px -6px rgba(31,23,18,.45)}50%{box-shadow:0 0 0 8px rgba(244,160,28,.55),0 6px 16px -6px rgba(31,23,18,.45)}}
 /* spazio libero per la freccia e la scritta, così non coprono altro */
-.passo .da-fare.sopra,.invito .da-fare.sopra{margin-top:100px}
-.passo .da-fare.sotto{margin-bottom:100px}
+.passo .da-fare.sopra,.invito .da-fare.sopra{margin-top:140px}
+.passo .da-fare.sotto{margin-bottom:140px}
 /* nel percorso a tappe: la prossima tappa lampeggia */
 .tappa.lampeggia .tondo{animation:alone 1.2s ease-in-out infinite;background:#fff}
 .tappa.lampeggia .nome{animation:lampeggia-testo 1.2s ease-in-out infinite;background:var(--zafferano);color:var(--inchiostro)}
-@media (max-width:600px){.da-fare[data-freccia]::before{font-size:.8rem;padding:7px 11px}}
+@media (max-width:600px){.da-fare[data-freccia]::before{font-size:1rem;padding:9px 14px}}
 
 /* ---------- il percorso a tappe (sinistra: scopri, destra: iscriviti) ---------- */
 .percorso{display:none}
 .binario{position:fixed;top:92px;bottom:22px;z-index:35;width:118px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 1.2px rgba(31,23,18,.85)) drop-shadow(0 6px 10px rgba(31,23,18,.25))}
 .binario.sx{left:max(8px,env(safe-area-inset-left,0px))}
 .binario.dx{right:max(8px,env(safe-area-inset-right,0px))}
-html[data-vista="area"][data-passo="fiaba"] .binario.sx{display:none}
+html[data-vista="area"][data-passo="fiaba"] .binario.dx{display:none}
 .binario .titolo-b{font:400 1.45rem/1 var(--pennello);color:var(--zafferano);margin-bottom:8px;white-space:nowrap}
+.binario.dx .titolo-b{white-space:normal;text-align:center;max-width:120px;line-height:.95}
 .binario .tratto{flex:1;min-height:12px;width:4px;position:relative;margin:4px 0 9px;background:repeating-linear-gradient(var(--zafferano-chiaro) 0 6px,transparent 6px 11px);opacity:.75}
 .binario .tratto::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:7px solid transparent;border-top:9px solid var(--zafferano-chiaro);border-bottom:0}
 .binario .tratto.fatto{background:var(--zafferano);opacity:1}
@@ -1075,6 +1145,254 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* su computer il calendario sta tutto in una schermata: 4 colonne, 2 righe, misure che seguono l'altezza dello schermo */
+@media (min-width:1000px) and (min-height:560px){
+  .calendario.primo{--u:clamp(12px,calc((100vh - 150px) / 48),21px);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(80px + .6 * var(--u)) 0 calc(.8 * var(--u))}
+  .calendario.primo .wrap{max-width:none;width:100%;padding-inline:clamp(24px,3vw,48px)}
+  .calendario.primo .testa{margin:0 0 calc(.9 * var(--u));align-items:end;gap:4px 36px;max-width:calc(100% - 240px);flex-wrap:nowrap}
+  .calendario.primo .testa .cal-occhiello{font-size:calc(1.3 * var(--u));margin:0}
+  .calendario.primo h2{font-size:calc(2.4 * var(--u))}
+  .calendario.primo .testa p{font-size:calc(.95 * var(--u));max-width:26em;line-height:1.4}
+  .calendario.primo .giorni{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(.7 * var(--u));margin-top:0}
+  .calendario.primo .giorno{padding:calc(.75 * var(--u)) calc(.9 * var(--u)) calc(.85 * var(--u));border-radius:16px}
+  .calendario.primo .giorno .data{align-items:baseline;gap:calc(.45 * var(--u));padding-bottom:calc(.4 * var(--u));margin-bottom:calc(.55 * var(--u))}
+  .calendario.primo .giorno .n{font-size:calc(2.3 * var(--u))}
+  .calendario.primo .giorno .gg{display:flex;align-items:baseline;gap:.35em;font-size:calc(.9 * var(--u))}
+  .calendario.primo .giorno .gg b{font-size:calc(1.55 * var(--u))}
+  .calendario.primo .giorno ul{gap:calc(.6 * var(--u))}
+  .calendario.primo .giorno li{grid-template-columns:auto 1fr;gap:1px calc(.5 * var(--u))}
+  .calendario.primo .giorno li .ora{font-size:calc(.82 * var(--u));padding:calc(.28 * var(--u)) calc(.42 * var(--u));min-width:calc(3.5 * var(--u))}
+  .calendario.primo .giorno li .ora.ddd{font-size:calc(.6 * var(--u));padding:calc(.28 * var(--u)) calc(.28 * var(--u))}
+  .calendario.primo .giorno li b{font-size:calc(1.1 * var(--u));line-height:1.18}
+  .calendario.primo .giorno li .dove{font-size:calc(.85 * var(--u));line-height:1.25;margin-top:0}
+  .calendario.primo .cal-iscrivi{margin:0 0 calc(1.1 * var(--u))}
+  .calendario.primo .cal-iscrivi .btn{font-size:calc(2.25 * var(--u))}
+}
+/* con il percorso a tappe ai lati, il calendario resta in mezzo */
+@media (min-width:1480px) and (min-height:560px){.calendario.primo .wrap{padding-inline:140px}}
+/* area della famiglia: tutto più grande, per genitori poco abituati ai siti (non la fiaba né il foglio da stampare) */
+.area .wrap{max-width:1280px}
+html:not([data-passo="fiaba"]) .passi-area{gap:10px 10px;margin-bottom:28px}
+html:not([data-passo="fiaba"]) .passi-area li{font-size:1.05rem;padding:10px 22px 10px 10px;gap:10px}
+html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;font-size:1.05rem}
+.area .passo:not(#p-fiaba):not(#p-foglio) .sopra-titolo{font-size:1rem;margin-bottom:14px}
+.area .passo:not(#p-fiaba):not(#p-foglio) h2{font-size:clamp(2rem,1.2rem + 2vw,3rem);margin-bottom:12px}
+.area .passo:not(#p-fiaba):not(#p-foglio) .intro-passo{font-size:1.2rem;line-height:1.5;margin-bottom:26px}
+.area .passo:not(#p-fiaba):not(#p-foglio) label{font-size:1.12rem}
+.area .passo:not(#p-fiaba):not(#p-foglio) input:not([type=checkbox]):not([type=radio]),.area .passo:not(#p-fiaba):not(#p-foglio) select,.area .passo:not(#p-fiaba):not(#p-foglio) textarea{font-size:1.2rem;padding:16px 18px}
+.area .passo:not(#p-fiaba):not(#p-foglio) label.spunta input{width:28px;height:28px}
+.area .passo:not(#p-fiaba):not(#p-foglio) .btn{font-size:1.1rem;padding:15px 24px}
+.area .passo:not(#p-fiaba):not(#p-foglio) .btn.grande{font-size:1.3rem;padding:19px 34px}
+.area .passo:not(#p-fiaba):not(#p-foglio) .link-btn{font-size:1.05rem}
+.area .passo:not(#p-fiaba):not(#p-foglio) .piccolo{font-size:1.08rem}
+.area .passo:not(#p-fiaba):not(#p-foglio) .foglio-area.stretto{max-width:720px}
+.tessere{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px;margin-bottom:40px}
+.tessera{padding:30px 26px 24px;gap:10px}
+.tessera h3{font-size:2.6rem}
+.tessera .eta{font-size:1.2rem}
+.tessera .scelti span{font-size:1rem;padding:7px 14px}
+.tessera .scelti em{font-size:1.05rem}
+.tessera.nuova{min-height:330px;gap:14px;border-width:4px}
+.tessera.nuova .piu{width:104px;height:104px;box-shadow:0 8px 0 var(--inchiostro)}
+.tessera.nuova .piu svg{width:52px;height:52px;stroke-width:3}
+.tessera.nuova b{font-size:1.5rem}
+.tessera.nuova .piccolo{font-size:1.05rem}
+.fam-azioni{gap:18px 24px}
+.fam-azioni .nota-fam{font-size:1.1rem}
+/* pagina "Aggiungi un figlio" più grande */
+#p-figlio h3{font-size:clamp(1.5rem,1.2rem + .8vw,2rem)}
+#p-figlio .timbro-lab{grid-template-columns:320px 1fr;gap:36px}
+@media (max-width:760px){#p-figlio .timbro-lab{grid-template-columns:1fr}}
+#p-figlio .anteprima-timbro{padding:30px 18px}
+#p-figlio .anteprima-timbro p{font-size:1.2rem}
+#p-figlio .etichetta-area{font-size:1.05rem;margin:8px 0 14px}
+#p-figlio .disegni{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;margin-bottom:26px}
+#p-figlio .disegni button{border-width:3px;border-radius:20px}
+#p-figlio .disegni button svg{width:42px;height:42px}
+#p-figlio .inchiostri{gap:14px;margin-bottom:26px}
+#p-figlio .inchiostri button{width:62px;height:62px}
+#p-figlio label.corto input{max-width:190px}
+/* frecce numerate nel modulo "Aggiungi un figlio" */
+.con-n{display:inline-flex;align-items:center;gap:0}
+.guida-n{display:inline-flex;align-items:center;flex:none;margin-right:14px}
+.guida-n b{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--carta-2);color:var(--inchiostro-2);font:800 2.4rem/1 var(--titolo);border:5px solid var(--linea)}
+.guida-n::after{content:"";width:80px;height:96px;margin-left:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M13 2h14v22h10L20 46 3 24h10z' fill='%23f4a01c' stroke='%231f1712' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;rotate:-90deg;opacity:.4}
+.guida-n.ora b{background:var(--zafferano);color:var(--inchiostro);border-color:var(--inchiostro);animation:alone-n 1s ease-in-out infinite}
+@keyframes alone-n{0%,100%{box-shadow:0 0 0 0 rgba(244,160,28,0);scale:1}50%{box-shadow:0 0 0 14px rgba(244,160,28,.55);scale:1.1}}
+.guida-n.ora::after{opacity:1;animation:lampeggia-dx-n 1s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(31,23,18,.35))}
+.guida-n.fatto b{background:var(--verde);color:#fff;border-color:var(--verde)}
+.guida-n.fatto::after{opacity:0}
+@keyframes lampeggia-dx-n{0%,100%{opacity:1;translate:0 0}50%{opacity:.35;translate:-16px 0}}
+@media (max-width:600px){.guida-n{margin-right:8px}.guida-n b{width:54px;height:54px;font-size:1.7rem;border-width:4px}.guida-n::after{width:46px;height:56px}}
+@media (prefers-reduced-motion:reduce){.guida-n.ora b,.guida-n.ora::after{animation:none}}
+/* il giorno da mettere in evidenza nel calendario (evidenza: "..." nelle impostazioni) */
+.calendario .giorno.evidenza{--c:var(--rosso)!important;background:var(--zafferano);box-shadow:0 0 0 4px var(--inchiostro),0 8px 0 4px var(--inchiostro);transform:rotate(-1deg)}
+.calendario .giorno.evidenza::before{content:attr(data-evidenza);position:absolute;top:-16px;right:14px;background:var(--rosso);color:#fff;font:800 1rem/1 var(--titolo);padding:8px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--inchiostro);rotate:3deg;animation:lampeggia-testo 1.6s ease-in-out infinite;z-index:2}
+.calendario .giorno.evidenza .data{border-color:rgba(31,23,18,.35)}
+.calendario .giorno.evidenza li b{font-weight:800}
+.calendario .giorno.evidenza .dove{color:var(--inchiostro)}
+/* posti liberi nel calendario e nella fiaba */
+.giorno li .posti{display:inline-block;vertical-align:.12em;margin-left:.35em;padding:.18em .55em;border-radius:999px;background:var(--verde);color:#fff;font:800 .72em/1.1 var(--titolo);letter-spacing:.02em;white-space:nowrap}
+.giorno li .posti.pochi{background:var(--zafferano);color:var(--inchiostro);animation:lampeggia-testo 1.4s ease-in-out infinite}
+.giorno li .posti.finiti{background:var(--rosso);color:#fff;text-transform:uppercase;letter-spacing:.06em;rotate:-4deg;box-shadow:0 0 0 2px var(--inchiostro)}
+/* il cartellino "Sold out" come al supermercato */
+.giorno li.esaurita{position:relative}
+.giorno li.esaurita>.ora,.giorno li.esaurita>b,.giorno li.esaurita>.dove{opacity:.4}
+.giorno li.esaurita>b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--rosso)}
+.giorno li .cartellino{position:absolute;right:3%;top:50%;z-index:2;display:flex;align-items:center;gap:.5em;padding:.28em .7em;background:#e2321f;color:#fff;border:2px dashed rgba(255,255,255,.9);border-radius:6px;box-shadow:0 0 0 3px #e2321f,0 0 0 5px var(--inchiostro),0 8px 14px -4px rgba(31,23,18,.5);transform:translateY(-50%) rotate(-5deg);pointer-events:none;font-size:1rem}
+.giorno li .cartellino b{font:900 1.25em/1 var(--titolo);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.giorno li .cartellino small{font:800 .58em/1.05 var(--titolo);max-width:5.5em;letter-spacing:.12em;text-transform:uppercase;color:#ffe1a6}
+.giorno li .cartellino.appena{animation:timbra-cartellino .55s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes timbra-cartellino{0%{transform:translateY(-50%) rotate(-5deg) scale(2.2);opacity:0}100%{transform:translateY(-50%) rotate(-5deg) scale(1);opacity:1}}
+@media (min-width:1000px) and (min-height:560px){.calendario.primo .giorno li .cartellino{font-size:calc(.85 * var(--u))}}
+.pop-scegli.finito{background:#e2321f;color:#fff;border:3px dashed #fff;box-shadow:0 0 0 4px #e2321f,0 0 0 7px var(--inchiostro),0 14px 22px -12px rgba(31,23,18,.7);rotate:-6deg;animation:none;cursor:not-allowed}
+.pop-scegli.finito .ps-testo{font:900 clamp(1.5rem,2.3vw,2.1rem)/1 var(--titolo);text-transform:uppercase;letter-spacing:.05em}
+.pop-scegli.finito .ps-sotto{text-transform:uppercase;letter-spacing:.1em;color:#ffe1a6}
+#pop-luogo.finito{--bg:#e2321f;--fg:#fff;background:#e2321f;color:#fff;border-style:dashed}
+/* ---------- approfondimenti: il cartello e la pagina dell'associazione ---------- */
+.approfondisci{background:var(--inchiostro);color:#fff;text-align:center;padding:clamp(34px,5vw,56px) 0}
+.approfondisci p{margin:0;font:400 clamp(1.7rem,3.4vw,2.6rem)/1.1 var(--pennello);color:var(--zafferano)}
+.approfondisci small{display:block;margin-top:8px;font-size:clamp(1rem,1.6vw,1.2rem);color:#e8dccb}
+.associazione{background:var(--carta-2);padding:clamp(70px,9vw,120px) 0}
+.associazione h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:0 0 6px}
+.associazione .lead-a{font-size:clamp(1.15rem,1.8vw,1.4rem);max-width:40em;margin:0 0 clamp(30px,4vw,48px);color:var(--inchiostro-2)}
+.associazione .due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.associazione h3{font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--rosso);margin:0 0 16px}
+.associazione .storia{list-style:none;margin:0;padding:0 0 0 22px;border-left:4px dotted var(--rosso)}
+.associazione .storia li{position:relative;margin:0 0 18px;font-size:1.08rem;line-height:1.45}
+.associazione .storia li::before{content:"";position:absolute;left:-32px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--zafferano);border:3px solid var(--rosso)}
+.associazione .storia b{display:block;font-family:var(--titolo);font-size:1.2rem}
+.associazione .fa{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.associazione .fa li{background:var(--bianco);border:2.5px solid var(--inchiostro);border-radius:16px;padding:14px 18px;font-size:1.08rem;line-height:1.45;display:flex;gap:14px;align-items:flex-start}
+.associazione .fa svg{flex:none;width:30px;height:30px;color:var(--rosso)}
+.associazione .fa b{font-family:var(--titolo)}
+.associazione .motto{margin:clamp(30px,4vw,44px) 0 0;font:400 clamp(1.4rem,2.6vw,2rem)/1.2 var(--pennello);color:var(--rosso);transform:rotate(-1.5deg)}
+.associazione .azioni-a{margin-top:22px}
+@media (max-width:760px){.associazione .due{grid-template-columns:1fr}}
+/* ---------- su computer: il percorso dell'iscrizione è una fascia in alto, con i cerchi grandi ---------- */
+@media (min-width:1480px){
+  :root{--bar:136px}
+  .binario.sx{top:62px;bottom:auto;left:0;right:0;width:auto;height:var(--bar);flex-direction:row;justify-content:center;align-items:flex-start;padding:12px 150px 0;background:rgba(243,229,204,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 22px -18px rgba(31,23,18,.6);border-bottom:3px dashed rgba(207,42,31,.35);filter:none;z-index:36;transition:height .35s var(--ease),padding .35s var(--ease)}
+  .binario.sx > li{display:flex}
+  .binario.sx .titolo-b{font-size:2.3rem;color:var(--rosso);margin:24px 22px 0 0;transform:rotate(-4deg)}
+  .binario.sx .tratto{flex:0 1 110px;min-width:40px;height:6px;width:auto;min-height:0;margin:35px 10px 0 4px;background:repeating-linear-gradient(90deg,var(--rosso) 0 9px,transparent 9px 16px);opacity:.6}
+  .binario.sx .tratto::after{left:auto;right:-12px;top:50%;bottom:auto;transform:translateY(-50%);border:9px solid transparent;border-left:12px solid var(--rosso);border-right:0}
+  .binario.sx .tratto.fatto{background:var(--verde);opacity:1}
+  .binario.sx .tratto.fatto::after{border-left-color:var(--verde)}
+  .binario.sx .tappa{gap:7px}
+  .binario.sx .tappa .tondo{width:68px;height:68px;font-size:1.7rem;border-width:4px;background:#fff}
+  .binario.sx .tappa .tondo svg{width:30px;height:30px}
+  .binario.sx .tappa.fatta .tondo{background:var(--verde);color:#fff}
+  .binario.sx .tappa.ora .tondo{width:76px;height:76px;margin-top:-4px;background:var(--rosso);color:#fff}
+  .binario.sx .tappa.ora .tondo .ic-tappa{width:36px;height:36px}
+  .binario.sx .tappa .nome{font-size:1rem;max-width:180px;padding:5px 12px;background:var(--inchiostro)}
+  .binario.sx .tappa.ora .nome{font-size:1.08rem;background:var(--zafferano)}
+  .binario.sx .tappa .nome{white-space:nowrap;max-width:none}
+  .binario.sx .tappa.lampeggia .nome{background:var(--zafferano);color:var(--inchiostro);box-shadow:0 0 0 3px var(--rosso)}
+  .binario.sx .tappa.lampeggia .tondo{background:var(--zafferano);border-color:var(--rosso)}
+  .binario.sx .tappa:disabled .tondo{background:#efe4d0}
+  .binario.sx .tappa:disabled .nome{background:rgba(31,23,18,.55)}
+  /* quando scorri la pagina la fascia diventa più bassa */
+  html.percorso-basso .binario.sx{height:58px;padding-top:7px}
+  html.percorso-basso .binario.sx .titolo-b{font-size:1.5rem;margin:6px 16px 0 0}
+  html.percorso-basso .binario.sx .tappa .tondo{width:40px;height:40px;font-size:1.05rem;border-width:3px}
+  html.percorso-basso .binario.sx .tappa.ora .tondo{width:44px;height:44px;margin-top:-2px}
+  html.percorso-basso .binario.sx .tappa .tondo svg{width:20px;height:20px}
+  html.percorso-basso .binario.sx .tappa .nome{display:none}
+  html.percorso-basso .binario.sx .tratto{margin-top:18px}
+  html.percorso-basso .binario.sx > li:not(.titolo-b):not(.tratto) .tappa{flex-direction:row}
+  html.percorso-basso .binario.sx .tappa.ora .nome{display:block}
+  .binario.dx{top:calc(62px + var(--bar) + 14px)}
+  html.percorso-basso .binario.dx{top:136px}
+  .binario.dx .titolo-b{font-size:1.25rem}
+  .binario.dx .tappa .tondo{width:38px;height:38px;font-size:.95rem}
+  .binario.dx .tappa.ora .tondo{width:48px;height:48px}
+  .binario.dx .tappa .nome{font-size:.7rem}
+  .calendario.primo .wrap{padding-inline:48px 150px}
+  .area{padding-top:calc(104px + var(--bar))}
+}
+@media (min-width:1480px) and (min-height:560px){
+  .calendario.primo{--u:clamp(12px,calc((100vh - 150px - var(--bar)) / 48),21px);padding-top:calc(80px + var(--bar) + .6 * var(--u))}
+}
+.tessera .aggiungi-lab{margin-bottom:10px}
+.tessera .pieno-lab{margin:8px 0 0;font-size:.92rem;color:var(--inchiostro-2)}
+.avviso-regola{display:flex;gap:14px;align-items:center;background:#fff3c2;border:3px solid var(--zafferano);border-left-width:10px;border-radius:16px;padding:14px 20px;margin:0 0 26px;font-size:1.2rem;line-height:1.4;max-width:44em}
+.avviso-regola svg{flex:none;width:34px;height:34px;color:var(--rosso)}
+.avviso-cal{margin:0 auto 26px;text-align:left}
+/* la finestra "in che giorno?" quando un laboratorio si fa in più giorni */
+.dlg-giorno{position:fixed;inset:0;z-index:300;background:rgba(31,23,18,.55);display:grid;place-items:center;padding:18px}
+.dlg-giorno[hidden]{display:none}
+.df-form{display:grid;gap:12px;text-align:left;margin-bottom:10px}
+.df-testo{font-size:1.05rem;line-height:1.45;color:var(--inchiostro-2);margin:0 0 4px;text-align:center}
+.df-form label{display:grid;gap:5px;font-weight:700}
+.df-form input{font:inherit;font-size:1.1rem;padding:11px 14px;border:2px solid var(--inchiostro);border-radius:12px;background:var(--bianco)}
+.df-form .btn{justify-self:center;margin-top:4px}
+.df-err{margin:0;color:#b3261e;font-weight:700}
+#df-ok{display:grid;justify-items:center;gap:12px;margin-bottom:12px}
+#df-ok[hidden]{display:none}
+.btn-dopo.foto{font:inherit;cursor:pointer;text-align:left;width:100%}
+.dg-box{background:var(--carta);border:3px solid var(--inchiostro);border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:26px clamp(18px,3vw,34px) 18px;width:min(560px,100%);max-height:calc(100svh - 36px);overflow:auto;text-align:center}
+.dg-icona{margin:0 auto 6px;width:58px;height:58px;border-radius:50%;background:var(--zafferano);display:grid;place-items:center;border:3px solid var(--inchiostro)}
+.dg-icona svg{width:30px;height:30px}
+.dg-box h3{font-size:clamp(1.5rem,2.6vw,2rem);margin:6px 0 6px}
+.dg-box #dg-testo{font-size:1.12rem;line-height:1.45;margin:0 0 18px;color:var(--inchiostro-2)}
+.dg-scelte{display:grid;gap:12px;margin-bottom:12px}
+.dg-giorno{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bianco);border:3px solid var(--inchiostro);border-radius:18px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit;transition:transform .2s,background .2s}
+.dg-giorno:hover,.dg-giorno:focus-visible{background:#fff3c2;transform:translateY(-2px);outline:none;box-shadow:0 0 0 4px var(--zafferano)}
+.dg-giorno:disabled{opacity:.55;cursor:not-allowed;transform:none;background:#efe4d0}
+.dg-data{flex:none;width:92px;height:76px;border-radius:14px;background:var(--rosso);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 .8rem/1 var(--titolo);text-transform:capitalize}
+.dg-data b{font-size:2rem;line-height:1}
+.dg-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dg-info b{font-size:1.2rem}
+.dg-info small{font-size:.95rem;color:var(--inchiostro-2)}
+.dg-giorno .posti{flex:none;font:700 .9rem/1 var(--titolo);background:var(--verde);color:#fff;border-radius:999px;padding:6px 10px}
+.dg-giorno .posti.pochi{background:var(--zafferano);color:var(--inchiostro)}
+.dg-giorno .posti.finiti{background:#e2321f}
+/* nella tessera del figlio: il giorno scelto sotto il laboratorio */
+.tessera .scelti span{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15}
+.tessera .scelti span small{font-size:.82rem;font-weight:600;color:var(--inchiostro-2)}
+.tessera .scelti span.manca-giorno{background:#fff3c2;box-shadow:0 0 0 2px var(--rosso)}
+.cambia-giorno{background:none;border:0;padding:0;font:600 .82rem/1.2 var(--testo,inherit);color:var(--blu);text-decoration:underline;cursor:pointer}
+.manca-giorno .cambia-giorno{color:var(--rosso);font-weight:800}
+/* fiaba: laboratorio non adatto all'età */
+.pop-scegli.eta{background:#8a7a6c;color:#fff;animation:none;cursor:not-allowed}
+/* nella fiaba, su computer: in alto la fascia con i cerchi (più bassa) al posto delle etichette dei passi */
+@media (min-width:1480px){
+  html[data-vista="area"][data-passo="fiaba"] .area .passi-area{display:none}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx{height:100px;padding-top:8px;background:rgba(251,243,228,.92)}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .titolo-b{font-size:1.8rem;margin:12px 20px 0 0}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .tappa .tondo{width:48px;height:48px;font-size:1.2rem;border-width:3px}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .tappa.ora .tondo{width:54px;height:54px;margin-top:-3px}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .tappa .tondo svg{width:24px;height:24px}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .tappa .nome{display:block;font-size:.92rem;padding:4px 10px}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .tappa{flex-direction:column}
+  html[data-vista="area"][data-passo="fiaba"] .binario.sx .tratto{margin-top:23px}
+  html[data-vista="area"][data-passo="fiaba"] .fb-biglietto-titolo{top:172px}
+  html[data-vista="area"][data-passo="fiaba"] .fiaba-scena{padding-top:164px}
+}
+/* fiaba: in basso a destra i foglietti del calendario con il giorno del laboratorio */
+.pop-date{position:absolute;right:2.5%;bottom:4%;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto}
+.pop-date[hidden]{display:none}
+html:not([data-passo="fiaba"]) .pop-date{display:none}
+.pd-titolo{max-width:225px;text-align:right;margin:0;font:400 1.15rem/1 var(--pennello);color:var(--inchiostro);background:#fffaf0;padding:4px 10px;border-radius:8px;box-shadow:0 4px 10px -6px rgba(0,0,0,.5);rotate:-2deg}
+.pd-fogli{display:flex;gap:10px}
+.foglietto{position:relative;width:clamp(84px,6.4vw,108px);display:flex;flex-direction:column;align-items:center;gap:1px;background:linear-gradient(#fff,#f1efea);border:0;border-radius:4px 4px 6px 6px;padding:12px 6px 8px;cursor:pointer;font:inherit;color:var(--inchiostro);box-shadow:0 1px 0 #d9d4ca,0 3px 0 #ece8e0,0 5px 0 #d9d4ca,0 14px 20px -10px rgba(31,23,18,.7);rotate:2deg;transition:transform .2s,box-shadow .2s}
+.foglietto:nth-child(2){rotate:-2.5deg}
+.foglietto:hover,.foglietto:focus-visible{transform:translateY(-4px) scale(1.04);outline:none}
+.foglietto .fg-buco{position:absolute;top:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#555;box-shadow:inset 0 2px 2px rgba(0,0,0,.6)}
+.foglietto .fg-gg{font:800 clamp(.72rem,.9vw,.9rem)/1.1 var(--titolo);text-transform:uppercase;letter-spacing:.02em;margin-top:4px}
+.foglietto .fg-n{font:900 clamp(2.4rem,3.4vw,3.3rem)/.95 var(--titolo);color:#e2231a;letter-spacing:-.03em}
+.foglietto .fg-mese{font:800 clamp(.66rem,.8vw,.8rem)/1.1 var(--titolo);text-transform:uppercase;border-top:1.5px solid #333;padding-top:2px;width:86%;text-align:center}
+.foglietto .fg-ora{font:800 clamp(.78rem,.95vw,.95rem)/1.1 var(--titolo)}
+.foglietto .fg-ok{position:absolute;left:50%;bottom:-12px;translate:-50% 0;white-space:nowrap;background:var(--verde);color:#fff;font:800 .72rem/1 var(--titolo);padding:4px 8px;border-radius:999px;border:2px solid #fff}
+.foglietto .fg-so{background:#e2321f}
+.foglietto.scelto{box-shadow:0 0 0 4px var(--verde),0 14px 20px -10px rgba(31,23,18,.7)}
+.foglietto.finito{opacity:.6;cursor:not-allowed}
+.foglietto.finito .fg-n{text-decoration:line-through}
+/* sopra la barra "Sta scegliendo" e, sui computer larghi, a sinistra del biglietto di aiuto */
+html[data-passo="fiaba"] .pop-date{bottom:104px}
+@media (min-width:1480px){html[data-passo="fiaba"] .pop-date{right:calc(134px + clamp(140px,10vw,165px) + 22px)}}
+@media (max-width:900px){html[data-passo="fiaba"] .pop-date{right:8px;bottom:70px}.foglietto{width:74px}}
 </style>
 </head>
 <body>
@@ -1108,9 +1426,11 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
   <div class="wrap">
     <a class="logo" href="#">Nola <b>Land</b></a>
     <nav aria-label="Sezioni" class="solo-genitori">
+      <a href="#calendario">Il programma</a>
       <a href="#citta">La città invisibile</a>
       <a href="#laboratori">I laboratori</a>
-      <a href="#calendario">Calendario</a>
+      <a href="#passaporto">Il Diario</a>
+      <a href="#associazione">Chi siamo</a>
     </nav>
     <nav aria-label="Sezioni" class="solo-ragazzi">
       <a href="#fiaba">La fiaba</a>
@@ -1119,8 +1439,6 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
       <a class="altro-sito" href="../">Per i genitori</a>
     </nav>
     <div class="top-bottoni">
-      <a class="btn vuoto btn-natale" href="/camponatale/"><i data-lucide="arrow-left"></i><span><span class="solo-largo">Torna a </span>Campo Natale</span></a>
-      <a class="btn giallo btn-iscrivi" href="#iscriviti" data-iscrivi>Iscrivi tuo figlio</a>
     </div>
     <div class="solo-area">
       <button type="button" class="btn giallo" data-vai="famiglia" id="top-famiglia" hidden><i data-lucide="users"></i>La mia famiglia</button>
@@ -1187,6 +1505,7 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
         <p class="sopra-titolo">La mia famiglia</p>
         <h2>Ciao <span id="fam-nome"></span>!</h2>
         <p class="intro-passo" id="fam-intro"></p>
+        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> per ora ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Vi avviseremo quando si aprirà la possibilità di sceglierne un secondo o un terzo.</span></p>
         <div class="tessere" id="tessere"></div>
         <div class="fam-azioni" id="fam-azioni"></div>
       </div>
@@ -1198,27 +1517,27 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
           <h2 id="fg-titolo">Aggiungi un figlio</h2>
           <form id="f-figlio" novalidate>
             <div class="campi2">
-              <label>Nome del bambino o della bambina<input id="fg-nome" autocomplete="off" required placeholder="Per esempio: Marco"></label>
-              <label>Data di nascita<input id="fg-nascita" type="date"></label>
+              <label><span class="con-n"><span class="guida-n" data-n="1" aria-hidden="true"><b>1</b></span>Nome del bambino o della bambina</span><input id="fg-nome" autocomplete="off" required placeholder="Per esempio: Marco"></label>
+              <label><span class="con-n"><span class="guida-n" data-n="2" aria-hidden="true"><b>2</b></span>Data di nascita</span><input id="fg-nascita" type="date"></label>
             </div>
             <div>
-              <h3 style="margin:10px 0 4px">Ora scegli il tuo timbro</h3>
+              <h3 class="con-n" style="margin:10px 0 4px"><span class="guida-n" data-n="3" aria-hidden="true"><b>3</b></span>Ora scegli il tuo timbro: disegno e colore</h3>
               <p class="piccolo" style="margin:0 0 18px">Fatelo scegliere a lui o a lei: è il segno che lascerà in ogni laboratorio e sul suo passaporto.</p>
             </div>
             <div class="timbro-lab">
               <div class="anteprima-timbro"><div id="fg-anteprima"></div><p>Il timbro di <b id="fg-chi">…</b></p></div>
               <div>
-                <p class="etichetta-area">1. Il disegno</p>
+                <p class="etichetta-area">Il disegno</p>
                 <div class="disegni" id="fg-disegni"></div>
-                <p class="etichetta-area">2. Il colore dell'inchiostro</p>
+                <p class="etichetta-area">Il colore dell'inchiostro</p>
                 <div class="inchiostri" id="fg-inchiostri"></div>
-                <label class="corto">3. Le iniziali<input id="fg-iniziali" maxlength="3" autocomplete="off"></label>
+                <label class="corto"><span class="con-n"><span class="guida-n" data-n="4" aria-hidden="true"><b>4</b></span>Le iniziali</span><input id="fg-iniziali" maxlength="3" autocomplete="off"></label>
               </div>
             </div>
             <p class="errore" id="fg-errore" role="alert"></p>
             <div class="riga-bottoni">
               <button type="button" class="btn vuoto-scuro" data-vai="famiglia">Annulla</button>
-              <button class="btn giallo grande" type="submit"><i data-lucide="stamp"></i>Ecco il mio timbro!</button>
+              <span class="con-n"><span class="guida-n" data-n="5" aria-hidden="true"><b>5</b></span><button class="btn giallo grande" type="submit"><i data-lucide="stamp"></i>Ecco il mio timbro!</button></span>
             </div>
           </form>
         </div>
@@ -1230,8 +1549,8 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
           <p class="sopra-titolo">La scelta dei laboratori</p>
           <h2>Tocca a te, <span id="fb-titolo-nome"></span>!</h2>
         </div>
-        <p class="fb-aiuto">Sfoglia il libro della città invisibile: tocca un giglio o la Barca, apri il quadro con la storia e premi il bottone <b>«Scegli!»</b> sulle botteghe che vuoi provare. Puoi sceglierne fino a <b id="fb-max"></b>. Non sai decidere? Sotto il libro c'è il gioco «Che artista sei?».</p>
-        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Puoi sceglierne fino a <b id="fb-max-cell"></b>.</p>
+        <p class="fb-aiuto">Sfoglia il libro della città invisibile: tocca un giglio o la Barca, apri il quadro con la storia e premi il bottone <b>«Scegli!»</b> sulle botteghe che vuoi provare. Per ora puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max" hidden></b>. Non sai decidere? Sotto il libro c'è il gioco «Che artista sei?».</p>
+        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Per ora puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>.</p>
         <div class="scelta-cell" id="scelta-cell"></div>
       </div>
       <div class="barra-scelta" id="barra-scelta">
@@ -1286,7 +1605,7 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
           </fieldset>
           <fieldset class="sk-blocco">
             <legend><span class="num">4</span>Autorizzazioni e dichiarazioni</legend>
-            <div class="sk-tutte-riga"><p class="sk-nota">Quelle con <span class="pill si">Obbligatoria</span> servono per partecipare. Le altre puoi sceglierle tu.</p><button type="button" class="btn giallo" id="sk-tutte"><i data-lucide="check-check"></i>Spunta tutte</button></div>
+            <div class="sk-tutte-riga"><p class="sk-nota">Servono <b>tutte</b> per partecipare a Nola Land. Leggile e spuntale una per una, oppure premi «Spunta tutte».</p><button type="button" class="btn giallo" id="sk-tutte"><i data-lucide="check-check"></i>Spunta tutte</button></div>
             <div id="sk-autorizzazioni"></div>
           </fieldset>
           <p class="errore" id="cf-errore" role="alert"></p>
@@ -1320,6 +1639,45 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
       </div>
     </div>
   </section>
+  <section class="calendario primo solo-genitori" id="calendario" aria-labelledby="t-cal">
+    <div class="wrap">
+      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> per ora ogni bambino può iscriversi a <b>Sport + un solo laboratorio</b>. Vi avviseremo quando si aprirà la possibilità di sceglierne un secondo o un terzo.</span></p>
+      <div class="cal-iscrivi"><a class="btn giallo grande" href="#iscriviti" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</a></div>
+      <div class="testa">
+        <div>
+          <p class="cal-occhiello pennello" id="cal-occhiello"></p>
+          <h2 id="t-cal"></h2>
+        </div>
+        <p id="cal-nota"></p>
+      </div>
+      <ul class="giorni" id="giorni"></ul>
+    </div>
+  </section>
+
+  <section class="invito" id="iscriviti" aria-labelledby="t-invito">
+    <div class="wrap">
+      <div class="cuore-mini"><svg viewBox="0 0 240 220" aria-hidden="true">
+          <defs>
+            <radialGradient id="cuore-g2" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ff7a3d"/><stop offset=".55" stop-color="#e2321f"/><stop offset="1" stop-color="#a51d15"/></radialGradient>
+          </defs>
+          <g class="raggi" ></g>
+          <g class="battito">
+            <path d="M120 200C48 152 14 114 20 70 26 32 68 14 97 32c10 6 18 15 23 26 5-11 13-20 23-26 29-18 71 0 77 38 6 44-28 82-100 130z" fill="url(#cuore-g2)" stroke="#7e120d" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M64 52c-14 6-22 20-20 36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
+            <path d="M120 74c-6-10-16-16-27-15" fill="none" stroke="#ffd27a" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg></div>
+      <h2 id="t-invito">Iscrivi tuo figlio</h2>
+      <p>L'iscrizione è gratuita e richiede pochi minuti. Entri con il tuo cellulare, aggiungi i tuoi figli, ognuno sceglie il suo timbro e poi, sfogliando la fiaba della città invisibile, i laboratori che vuole fare.</p>
+      <p class="avviso-dispositivo"><i data-lucide="monitor-smartphone"></i><span>Usate un computer o un tablet, con il telefonino del genitore a portata di mano: il codice per entrare arriva su WhatsApp.</span></p>
+      <button type="button" class="btn giallo grande" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</button>
+    </div>
+  </section>
+
+  <div class="approfondisci solo-genitori" id="approfondimenti">
+    <div class="wrap"><p>Per chi vuole saperne di più</p><small>Il progetto, la città invisibile, i laboratori e chi siamo</small></div>
+  </div>
+
   <div class="hero-wrap solo-genitori">
     <section class="hero" aria-label="Nola Land, la chiamata alle arti">
       <picture>
@@ -1338,7 +1696,7 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
     <div class="wrap">
       <div>
         <h1 id="titolo"><span class="pennello">Nola Land 2026</span>La chiamata alle arti</h1>
-        <p class="lead">Nascosti tra i vicoli di Nola ci sono luoghi dove persone un po' folli hanno fatto della loro vita un'invenzione di bellezza. Quest'anno i bambini sono chiamati a scoprirli: tredici laboratori gratuiti nelle botteghe, nei musei e nelle parrocchie della città.</p>
+        <p class="lead">Nascosti tra i vicoli di Nola ci sono luoghi dove persone un po' folli hanno fatto della loro vita un'invenzione di bellezza. Quest'anno i bambini sono chiamati a scoprirli: undici laboratori gratuiti nelle botteghe, nei musei e nelle parrocchie della città.</p>
         <div class="azioni">
           <a class="btn giallo" href="#iscriviti" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</a>
           <a class="btn vuoto" href="#laboratori"><i data-lucide="layout-grid"></i>Scopri i laboratori</a>
@@ -1399,6 +1757,7 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
         <canvas id="pop-canvas" aria-hidden="true"></canvas>
         <p class="pop-tocca" id="pop-tocca" aria-hidden="true"><i data-lucide="mouse-pointer-click"></i><span id="pop-tocca-testo">Tocca un giglio o la Barca · trascina per girare il libro</span></p>
         <button type="button" class="pop-scegli" id="pop-scegli" hidden aria-pressed="false"><i data-lucide="stamp"></i><span class="ps-testo">Scegli!</span><small class="ps-sotto">tocca per mettere il tuo timbro</small></button>
+        <div class="pop-date" id="pop-date" hidden></div>
         <button type="button" class="pop-casa" id="pop-casa" hidden><i data-lucide="landmark"></i><span>Torna in piazza</span></button>
         <p class="pop-ripiego" id="pop-ripiego" hidden>Su questo dispositivo il libro in 3D non si apre, ma la fiaba si legge qui accanto.</p>
       </div>
@@ -1418,6 +1777,62 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
       </div>
       <!-- le schede dei laboratori arrivano dalla configurazione -->
       <div class="carte-lab" id="carte-lab"></div>
+    </div>
+  </section>
+
+  <section class="libro-sez" id="passaporto" aria-labelledby="t-libro">
+    <div class="wrap">
+      <div class="testa">
+        <h2 id="t-libro">Il Diario di <span class="pennello">Nola Land 2026</span></h2>
+        <p>Qui si raccolgono i racconti di tutti i bambini, da tutti i laboratori. Ogni laboratorio ha anche la sua pagina, più sotto: lì, dopo il laboratorio, si scrive com'è andata e si mette il proprio timbro, con il codice di cittadino ricevuto all'iscrizione.</p>
+      </div>
+      <div class="librone">
+        <div class="libro" id="librone" aria-live="polite"></div>
+        <div class="libro-piede">
+          <button type="button" class="btn" id="lr-prima"><i data-lucide="arrow-left"></i><span>Pagina prima</span></button>
+          <p class="numero" id="lr-numero"></p>
+          <button type="button" class="btn" id="lr-dopo"><span>Pagina dopo</span><i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="pagine-lab-testa"><h3>Le pagine dei laboratori</h3><p>Scegli il tuo laboratorio, scrivi il tuo racconto e metti il timbro: finirà anche nel Diario.</p></div>
+      <ul class="segnalibri" id="segnalibri" aria-label="Pagine dei laboratori"></ul>
+      <div class="libro" id="libro" aria-live="polite"></div>
+      <div class="libro-piede">
+        <button type="button" class="btn" id="pag-prima"><i data-lucide="arrow-left"></i><span>Pagina prima</span></button>
+        <p class="numero" id="pag-numero"></p>
+        <button type="button" class="btn" id="pag-dopo"><span>Pagina dopo</span><i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="associazione solo-genitori" id="associazione" aria-labelledby="t-assoc">
+    <div class="wrap">
+      <p class="pennello" style="color:var(--rosso);font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0">Chi organizza Nola Land</p>
+      <h2 id="t-assoc">Associazione Campo dei Fiori</h2>
+      <p class="lead-a">Un'organizzazione di volontariato di Nola, nata da un'esperienza scout nel rione Gescal. Da più di trent'anni volontari, cittadini e ragazzi lavorano insieme per i bambini e per la città.</p>
+      <div class="due">
+        <div>
+          <h3>Chi siamo</h3>
+          <ol class="storia">
+            <li><b>1991</b>Il gruppo scout AGESCI di Nola comincia il volontariato nel rione Gescal. Nasce il Centro Sociale Campo dei Fiori: doposcuola, musica, teatro.</li>
+            <li><b>23 maggio 1992</b>Il giorno dell'attentato a Giovanni Falcone capiamo che anche le azioni più piccole contano: è il vero inizio di Campo dei Fiori.</li>
+            <li><b>22 ottobre 1993</b>Nasce ufficialmente l'associazione.</li>
+            <li><b>1998</b>Apre la prima comunità alloggio per minori.</li>
+            <li><b>Oggi</b>L'associazione cura il Parco Paolino Avella e lo sta trasformando in un parco di comunità.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Cosa facciamo</h3>
+          <ul class="fa">
+            <li><i data-lucide="hand-heart"></i><span><b>Imparare facendo.</b> Crediamo nella pedagogia dell'esperienza: i ragazzi crescono mettendo le mani nelle cose.</span></li>
+            <li><i data-lucide="house"></i><span><b>Accoglienza.</b> Dalla nostra esperienza sono nate due cooperative sociali e le comunità di accoglienza per minori.</span></li>
+            <li><i data-lucide="trees"></i><span><b>Il Parco Paolino Avella.</b> Lo curiamo e lo apriamo alla città, con il Progetto Gramigna dedicato ai ragazzi.</span></li>
+            <li><i data-lucide="palette"></i><span><b>Nola Land.</b> Apriamo ai bambini le botteghe, i laboratori e i luoghi della cultura di Nola.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="motto">«La legalità mette radici.»</p>
+      <div class="azioni-a"><a class="btn" href="https://campodeifiori.org/associazione.html" target="_blank" rel="noopener"><i data-lucide="external-link"></i>La nostra storia completa</a></div>
     </div>
   </section>
 
@@ -1476,51 +1891,7 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
     </div>
   </section>
 
-  <section class="libro-sez ritirato" id="passaporto" aria-labelledby="t-libro">
-    <div class="wrap">
-      <div class="testa">
-        <h2 id="t-libro">Il passaporto di <span class="pennello">Nola Land</span></h2>
-        <p>Sfoglialo: è il passaporto che ricevi il primo giorno. Ogni pagina è un luogo della città invisibile. Dopo il laboratorio compila la tua pagina con il codice di cittadino: il tuo racconto si chiude con un timbro con il tuo nome, e tutti possono leggerlo.</p>
-      </div>
-      <ul class="segnalibri" id="segnalibri" aria-label="Pagine del passaporto"></ul>
-      <div class="libro" id="libro" aria-live="polite"></div>
-      <div class="libro-piede">
-        <button type="button" class="btn" id="pag-prima"><i data-lucide="arrow-left"></i><span>Pagina prima</span></button>
-        <p class="numero" id="pag-numero"></p>
-        <button type="button" class="btn" id="pag-dopo"><span>Pagina dopo</span><i data-lucide="arrow-right"></i></button>
-      </div>
-    </div>
-  </section>
 
-  <section class="calendario solo-genitori" id="calendario" aria-labelledby="t-cal">
-    <div class="wrap">
-      <div class="testa">
-        <h2 id="t-cal"></h2>
-        <p id="cal-nota"></p>
-      </div>
-      <ul class="giorni" id="giorni"></ul>
-    </div>
-  </section>
-
-  <section class="invito" id="iscriviti" aria-labelledby="t-invito">
-    <div class="wrap">
-      <div class="cuore-mini"><svg viewBox="0 0 240 220" aria-hidden="true">
-          <defs>
-            <radialGradient id="cuore-g2" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ff7a3d"/><stop offset=".55" stop-color="#e2321f"/><stop offset="1" stop-color="#a51d15"/></radialGradient>
-          </defs>
-          <g class="raggi" ></g>
-          <g class="battito">
-            <path d="M120 200C48 152 14 114 20 70 26 32 68 14 97 32c10 6 18 15 23 26 5-11 13-20 23-26 29-18 71 0 77 38 6 44-28 82-100 130z" fill="url(#cuore-g2)" stroke="#7e120d" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M64 52c-14 6-22 20-20 36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
-            <path d="M120 74c-6-10-16-16-27-15" fill="none" stroke="#ffd27a" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
-          </g>
-        </svg></div>
-      <h2 id="t-invito">Iscrivi tuo figlio</h2>
-      <p>L'iscrizione è gratuita e richiede pochi minuti. Entri con il tuo cellulare, aggiungi i tuoi figli, ognuno sceglie il suo timbro e poi, sfogliando la fiaba della città invisibile, i laboratori che vuole fare.</p>
-      <p class="avviso-dispositivo"><i data-lucide="monitor-smartphone"></i><span>Usate un computer o un tablet, con il telefonino del genitore a portata di mano: il codice per entrare arriva su WhatsApp.</span></p>
-      <button type="button" class="btn giallo grande" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</button>
-    </div>
-  </section>
 
   <section class="iscrizione ritirato" id="modulo" aria-labelledby="t-modulo">
     <div class="wrap">
@@ -1640,6 +2011,34 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
   </div>
 </footer>
 
+<div class="dlg-giorno" id="dlg-foto" role="dialog" aria-modal="true" aria-labelledby="df-titolo" hidden>
+  <div class="dg-box">
+    <p class="dg-icona" aria-hidden="true"><i data-lucide="images"></i></p>
+    <h3 id="df-titolo">Le foto del laboratorio</h3>
+    <form id="df-form" class="df-form" novalidate>
+      <p class="df-testo">Le foto le vedono solo le famiglie dei bambini iscritti a questo laboratorio. Scrivi il codice famiglia ricevuto all'iscrizione e il nome del bambino.</p>
+      <label>Codice famiglia<input id="df-codice" autocomplete="off" placeholder="NL26-0000"></label>
+      <label>Nome del bambino<input id="df-nome" autocomplete="off"></label>
+      <p class="df-err" id="df-err" role="alert" hidden></p>
+      <button type="submit" class="btn giallo" id="df-invia"><i data-lucide="images"></i>Vedi le foto</button>
+    </form>
+    <div id="df-ok" hidden>
+      <p class="df-testo" id="df-ok-testo"></p>
+      <a class="btn giallo" id="df-link" href="#" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Apri le foto</a>
+    </div>
+    <button type="button" class="link-btn" data-df-chiudi>Chiudi</button>
+  </div>
+</div>
+<div class="dlg-giorno" id="dlg-giorno" role="dialog" aria-modal="true" aria-labelledby="dg-titolo" hidden>
+  <div class="dg-box">
+    <p class="dg-icona" aria-hidden="true"><i data-lucide="calendar-days"></i></p>
+    <h3 id="dg-titolo"></h3>
+    <p id="dg-testo"></p>
+    <div class="dg-scelte" id="dg-scelte"></div>
+    <button type="button" class="link-btn" data-dg-annulla>Annulla</button>
+  </div>
+</div>
+
 <a class="zaino solo-ragazzi" id="stelle-ragazzi" href="../#laboratori" hidden>
   <span class="z-ico"><i data-lucide="star"></i><span class="z-n" id="stelle-n">0</span></span>
   <span><span id="stelle-testo">Le tue botteghe</span><small>Mostrale ai tuoi genitori</small></span>
@@ -1658,12 +2057,12 @@ html[data-passo="fiaba"] .percorso-mini,html[data-passo="finito"] .percorso-mini
 const CONFIG = {
   // Incolla qui l'indirizzo dell'app web di Google Apps Script (vedi GUIDA.md).
   // Finché resta vuoto il modulo funziona in "modalità prova" e non salva nulla.
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec",
   anno: 2026,
-  periodoBreve: "Dicembre",
-  periodo: "2026: le date esatte arrivano presto",
+  periodoBreve: "21–30 dicembre",
+  periodo: "2026: dieci giorni di laboratori in città",
   // Data in cui si calcola l'età (6–14 anni): primo giorno delle attività.
-  dataRiferimento: "2026-12-01",
+  dataRiferimento: "2026-12-21",
   etaMin: 6,
   etaMax: 14,
   notaLaboratori: "Laboratori e luoghi si basano sull'edizione 2025: il programma 2026 sarà pubblicato qui appena confermato.",
@@ -1683,17 +2082,17 @@ const CONFIG = {
       indovinello: "Dove la carta diventa gigante?", frase: "Carta, colla e pazienza: le statue nascono così, nella bottega di un maestro nolano." },
     { id: "lettura",    tag: "Lettura",    icona: "book-open",    x: 585, y: 165, nome: "Lettura creativa", chi: "Libreria Bibì & Cocò", luogo: "Libreria per bambini, corso Tommaso Vitale",
       indovinello: "Dove abitano mille mondi su uno scaffale?", frase: "Storie da ascoltare, inventare e portare a casa." },
-    { id: "cinema",     tag: "Cinema",     icona: "clapperboard", x: 1060, y: 330, nome: "Recitazione cinetelevisiva", chi: "Officine in Scena", luogo: "Officine in Scena, viale Francesco Napolitano",
+    { id: "cinema",     tag: "Recitazione",     icona: "clapperboard", x: 1060, y: 330, nome: "Recitazione cinetelevisiva", chi: "Officine in Scena", luogo: "Officine in Scena, viale Francesco Napolitano",
       indovinello: "Dove qualcuno grida «Ciak, si gira!»?", frase: "Davanti alla telecamera, come i veri attori." },
-    { id: "volley",     tag: "Volley",     icona: "volleyball",   sport: true,   x: 690, y: 590, nome: "Sport e gioco di squadra", chi: "Nola Città dei Gigli A.S.D.", luogo: "Parrocchia del Carmine",
-      indovinello: "Dove la palla non deve mai toccare terra?", frase: "Palla alta, squadra unita: si gioca e si impara insieme." },
+    { id: "volley",     tag: "Sport",      icona: "dumbbell",     sport: true,   x: 690, y: 590, nome: "Sport in palestra", chi: "Paolino Marotta", luogo: "Palestra Life Feel, via Stella 23",
+      indovinello: "Dove si corre, si salta e si gioca in squadra?", frase: "Corse, salti e giochi di squadra: in palestra ci si muove e ci si diverte insieme." },
     { id: "ambiente",   tag: "Ambiente",   icona: "leaf",         x: 1060, y: 585, nome: "Laboratorio ambientale", chi: "Legambiente Nola", luogo: "Parco Paolino Avella, rione Gescal",
       indovinello: "Dove si piantano i sogni verdi?", frase: "Alberi, piante e piccoli gesti per una città più verde." },
-    { id: "archeo",     tag: "Archeo",     icona: "landmark",     x: 720, y: 330, nome: "Una notte al Museo", chi: "Il Papavero", luogo: "Museo storico archeologico, via Senatore Cocozza",
-      indovinello: "Dove dormono tesori di duemila anni fa?", frase: "Una sera tra i tesori antichi del Museo archeologico di Nola." },
-    { id: "api",        tag: "Api",        icona: "flower-2",     x: 330, y: 205, nome: "Laboratorio di apicoltura", chi: "Il Papavero", luogo: "Torretta di Giordano Bruno, Cicala",
+    { id: "archeo",     tag: "Centro storico", icona: "landmark", x: 720, y: 330, nome: "Viaggio nel centro storico di Nola", chi: "Meridies", luogo: "Meridies",
+      indovinello: "Dove ogni strada racconta una storia antica?", frase: "Una passeggiata tra chiese, palazzi e piazze per scoprire i segreti della nostra città." },
+    { id: "api",        tag: "Api",        icona: "flower-2",     x: 330, y: 205, nome: "Laboratorio delle api", chi: "Il Papavero", luogo: "Campo dei Fiori, via Saviano 7",
       indovinello: "Chi ronza in cima alla collina?", frase: "Chi vive in un alveare? Lo scopri da vicino, in sicurezza." },
-    { id: "cucina",     tag: "Cucina",     icona: "chef-hat",     x: 350, y: 640, nome: "Pizza Lab", chi: "Paolino Piatti", luogo: "Pizza Lab di Paolino Piatti",
+    { id: "cucina",     tag: "PizzaLab",     icona: "chef-hat",     x: 350, y: 640, nome: "Pizza Lab", chi: "Paolino Piatti", luogo: "Pizza Lab di Paolino Piatti",
       indovinello: "Dove l'impasto diventa festa?", frase: "Le mani in pasta: impasta, condisci e inforna la tua pizza." },
     { id: "riciclo",    tag: "Riciclo",    icona: "recycle",      x: 760, y: 130, nome: "Riciclo creativo", chi: "Gina Graziano", luogo: "Parrocchia di San Biagio",
       indovinello: "Dove i rifiuti tornano a vivere?", frase: "Tappi, scatole e cartoni diventano giochi e opere d'arte." },
@@ -1702,22 +2101,27 @@ const CONFIG = {
     { id: "musica",     tag: "Musica",     icona: "music",        x: 775, y: 235, nome: "Musicoterapia", chi: "Le diverse abilità", luogo: "Parrocchia di San Biagio",
       indovinello: "Dove l'aria si trasforma in ritmo?", frase: "Ritmo, voce e strumenti per stare bene insieme." },
     { id: "teatro",     tag: "Teatro",     icona: "drama",        x: 950, y: 245, nome: "Laboratorio di recitazione", chi: "Compagnia teatrale nolana Pipariello", luogo: "Compagnia Pipariello, via Marciano",
-      indovinello: "Dove si diventa qualcun altro per una sera?", frase: "Sali sul palco: voci, maschere e personaggi." }
+      indovinello: "Dove si diventa qualcun altro per una sera?", frase: "Sali sul palco: voci, maschere e personaggi." },
+    { id: "sculture",   tag: "Polistirolo", icona: "shapes",       x: 450, y: 420, nome: "Sculture in polistirolo", chi: "Campo dei Fiori", luogo: "Sede Campo dei Fiori, via Saviano 7",
+      indovinello: "Dove un blocco bianco diventa un personaggio?", frase: "Tagli, incolli e colori il polistirolo: nasce la tua scultura." }
   ],
-  // Quando il programma 2026 è pronto, sostituisci titolo, nota e giorni.
-  calendarioTitolo: "Com'è andato il dicembre 2025",
-  calendarioNota: "Il calendario 2026 arriva presto. Intanto ecco dodici giorni dell'anno scorso, da un laboratorio all'altro.",
+  // Il calendario in prima pagina. Ogni attività: [orario, attività, sede, laboratorio, età].
+  // "laboratorio" è l'id di un laboratorio della fiaba (ceramica, cartapesta…): accanto all'attività compaiono i posti liberi,
+  // che scendono man mano che i bambini lo scelgono. "età" (per esempio "6-10") divide i posti per fascia d'età.
+  // Scrivi "Da definire" se l'orario non c'è ancora.
+  postiPerAttivita: 10,
+  calendarioOcchiello: "21–30 dicembre 2026",
+  calendarioTitolo: "Il calendario di Nola Land",
+  calendarioNota: "Tutte le attività sono gratuite.",
   calendario: [
-    { g: "sabato", n: 20, cose: [["Lettura creativa, ambiente e festa dell'albero, riciclo", "Parco Paolino Avella, rione Gescal · 10:30–12:30"]] },
-    { g: "domenica", n: 21, cose: [["Cartapesta nolana", "Bottega di Leopoldo Santaniello, via Merliano 19 · 10:30–12:30"]] },
-    { g: "lunedì", n: 22, cose: [["Ceramica: Manine creative", "Via Anfiteatro Laterizio 270 · 17:00–18:00"]] },
-    { g: "martedì", n: 23, cose: [["Recitazione cinetelevisiva", "Officine in Scena · due turni, 12:00 e 16:00"]] },
-    { g: "mercoledì", n: 24, cose: [["Cartapesta nolana", "Via Merliano 19 · 10:30–12:30"], ["Danza", "Parrocchia di San Biagio · 11:30–12:30"]] },
-    { g: "sabato", n: 27, cose: [["Lettura creativa", "Libreria per bambini, corso Tommaso Vitale 131"], ["Recitazione", "Compagnia Pipariello, via Marciano · 17:30–19:30"], ["Volley", "Parrocchia del Carmine · 16:00–17:00"]] },
-    { g: "domenica", n: 28, cose: [["Alla scoperta di Cicala: recitazione e apicoltura", "Torretta di Giordano Bruno · 10:00–12:00"], ["Volley", "Parrocchia del Carmine · 16:00–17:00"]] },
-    { g: "lunedì", n: 29, cose: [["Musicoterapia, tre turni da un'ora", "Parrocchia di San Biagio"]] },
-    { g: "martedì", n: 30, cose: [["Riciclo creativo", "Parrocchia di San Biagio · 10:00–13:00"], ["Una notte al Museo archeologico", "Via Senatore Cocozza · 17:30–18:30"]] },
-    { g: "mercoledì", n: 31, cose: [["Mini concerto e brindisi di fine anno", "Associazione Naima, piazza Claudio Marcello 1"]] }
+    { g: "lunedì", n: 21, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture"]] },
+    { g: "martedì", n: 22, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Laboratorio di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta"], ["17:00", "Lettura creativa", "Libreria Bibì e Cocò", "lettura"]] },
+    { g: "mercoledì", n: 23, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["15:30", "Officina in scena", "Sede Campo dei Fiori, via Saviano 7", "cinema"], ["16:00", "Viaggio nel centro storico di Nola", "Meridies", "archeo"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture"]] },
+    { g: "sabato", n: 26, cose: [["16:00", "Riciclo creativo", "Campo dei Fiori, via Saviano 7", "riciclo"], ["17:00", "Pizza Lab", "Campo dei Fiori, via Saviano 7", "cucina"]] },
+    { g: "domenica", n: 27, cose: [["10:00", "Laboratorio delle api", "Campo dei Fiori, via Saviano 7", "api"]] },
+    { g: "lunedì", n: 28, evidenza: "Tutti insieme!", cose: [["10:00", "Raduno degli iscritti al Nola Land per «Le cose che pensano»: realizza il tuo negozietto dell'usato", "Atrio del Comune"]] },
+    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica"], ["16:30", "Ceramica 6–10 anni", "Mate, via Anfiteatro Laterizio 270", "ceramica", "6-10"], ["17:30", "Ceramica 11–14 anni", "Mate, via Anfiteatro Laterizio 270", "ceramica", "11-14"]] },
+    { g: "mercoledì", n: 30, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Corso di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta"], ["17:30", "Lettura creativa", "Libreria Bibì e Cocò", "lettura"]] }
   ]
 };
 
@@ -1741,7 +2145,7 @@ document.getElementById("informativa").innerHTML = `
 
 document.getElementById("info-foto").innerHTML = `
 <p>Foto e video ripresi durante i laboratori potranno essere usati da ${TITOLARE} per: documentare e rendicontare il progetto al Comune di Nola; pubblicazioni sul sito e sui social dell'associazione; materiali informativi su Nola Land (locandine, presentazioni, mostre). Le immagini non saranno usate a fini commerciali né cedute a terzi per altri scopi, e non saranno accompagnate dal nome e cognome del minore.</p>
-<p>Il consenso è facoltativo, vale anche ai sensi degli artt. 96 e 97 della legge 633/1941 sul diritto all'immagine e puoi revocarlo in ogni momento scrivendo ai contatti dell'associazione: da quel momento non pubblicheremo nuove immagini di tuo figlio/a.</p>`;
+<p>Il consenso è richiesto per partecipare a Nola Land, vale anche ai sensi degli artt. 96 e 97 della legge 633/1941 sul diritto all'immagine e puoi revocarlo in ogni momento scrivendo ai contatti dell'associazione: da quel momento non pubblicheremo nuove immagini di tuo figlio/a.</p>`;
 
 /* --------- contenuti dalla configurazione --------- */
 const $ = (id) => document.getElementById(id);
@@ -1772,7 +2176,57 @@ $("nastro").innerHTML = `<ul>${voci}</ul><ul>${voci}</ul>`;
 // La famiglia (versione di prova: resta salvata solo in questo browser).
 // FAM = { genitore: {nome, cognome, cell}, verificato, figli: [{id, nome, nascita, timbro: {disegno, colore, iniziali, rot}, scelte: [], numero, visti: {lab: data}}], confermata }
 const CHIAVE_FAM = "nolaland-famiglia-prova";
-const MAX_LAB = 3;
+// per ora: lo Sport più un solo altro laboratorio (MAX_LAB = 2 in tutto)
+const MAX_LAB = 2;
+const soloUnoPiuSport = true;
+const altroLab = f => f.scelte.find(x => LAB[x] && !LAB[x].sport);
+// Le attività del calendario collegate a un laboratorio. Ognuna è una "sessione": un giorno, un orario, un'età, i suoi posti.
+// Se un laboratorio si fa in più giorni per la stessa età, il bambino sceglie il giorno (f.giorni = { laboratorio: chiave }).
+const SESSIONI = CONFIG.calendario.flatMap(d => d.cose.filter(c => c[3]).map(([ora, cosa, dove, lab, fascia]) => ({ k: `${lab}|${d.n}|${ora}`, lab, n: d.n, g: d.g, ora, cosa, dove, fascia: fascia || "" })));
+const nellaFascia = (fascia, anni) => { if (!fascia) return true; const [a, b] = String(fascia).split("-").map(Number); return anni >= a && anni <= b; };
+const quandoS = s => `${s.g.charAt(0).toUpperCase() + s.g.slice(1)} ${s.n} dicembre, ore ${s.ora}`;
+const sessioniLab = lab => SESSIONI.filter(s => s.lab === lab);
+const sessioniPer = (lab, f) => { const a = f ? etaBimbo(f.nascita) : NaN; return sessioniLab(lab).filter(s => isNaN(a) || nellaFascia(s.fascia, a)); };
+const sessioneDi = (f, lab) => f && f.giorni ? SESSIONI.find(s => s.k === f.giorni[lab]) || null : null;
+const etaLab = lab => { const fs = [...new Set(sessioniLab(lab).map(s => s.fascia))]; return fs.includes("") ? "" : fs.map(x => x.replace("-", "–")).join(" e ") + " anni"; };
+const perEta = (lab, f) => !f || !sessioniLab(lab).length || sessioniPer(lab, f).length > 0;
+// la finestra per scegliere il giorno: si risolve con la chiave della sessione, o null se si annulla
+function chiediGiorno(f, lab, sess) {
+  return new Promise(fatto => {
+    const d = $("dlg-giorno"), l = LAB[lab];
+    $("dg-titolo").textContent = `${l.tag}: in che giorno?`;
+    $("dg-testo").textContent = `${f.nome} può fare ${l.nome} in ${sess.length === 2 ? "due giorni" : sess.length + " giorni"}. Scegli quello che preferite.`;
+    $("dg-scelte").innerHTML = sess.map(s => { const p = postiLiberi(s.k, f.id); return `<button type="button" class="dg-giorno" data-k="${esc(s.k)}"${p <= 0 ? " disabled" : ""}><span class="dg-data"><b>${esc(s.n)}</b>${esc(s.g)}</span><span class="dg-info"><b>ore ${esc(s.ora)}${s.fascia ? ` · ${esc(s.fascia.replace("-", "–"))} anni` : ""}</b><small>${esc(s.dove)}</small></span><span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}">${testoPosti(p)}</span></button>`; }).join("");
+    const chiudi = k => { d.hidden = true; d.removeEventListener("click", clic); document.removeEventListener("keydown", tasto); fatto(k); };
+    const clic = e => { const b = e.target.closest(".dg-giorno"); if (b && !b.disabled) chiudi(b.dataset.k); else if (e.target.closest("[data-dg-annulla]") || e.target === d) chiudi(null); };
+    const tasto = e => { if (e.key === "Escape") chiudi(null); };
+    d.addEventListener("click", clic); document.addEventListener("keydown", tasto);
+    d.hidden = false; icone(); setTimeout(() => { const b = d.querySelector(".dg-giorno:not(:disabled)"); if (b) b.focus(); }, 50);
+  });
+}
+window.chiediGiorno = chiediGiorno;
+// per la fiaba: i giorni del laboratorio adatti al bambino, come foglietti del calendario
+window.dateFiaba = lab => {
+  const f = figlioCorrente(), sc = f && f.scelte.includes(lab), mio = sc ? f.giorni && f.giorni[lab] : null;
+  return sessioniPer(lab, f).map(s => ({ k: s.k, g: s.g, n: s.n, ora: s.ora, dove: s.dove, scelto: s.k === mio, finito: s.k !== mio && postiLiberi(s.k, f && f.id) <= 0 }));
+};
+// tocco su un foglietto: se il laboratorio è già scelto cambia il giorno, altrimenti lo sceglie in quel giorno
+window.sceltaGiorno = async (lab, k) => {
+  const f = figlioCorrente(); if (!f) { avvisa("Per scegliere i laboratori, entra dall'iscrizione della tua famiglia."); return; }
+  if (f.scelte.includes(lab)) {
+    if (f.giorni && f.giorni[lab] === k) return;
+    if (postiLiberi(k, f.id) <= 0) { avvisa("Quel giorno è sold out: resta quello che avevi scelto."); return; }
+    f.giorni = f.giorni || {}; f.giorni[lab] = k; FAM.confermata = false; salvaFam(); aggiornaScelte();
+  } else await scegliLab(lab, k);
+};
+// il giorno scelto per un laboratorio, in breve ("lun 21 · 10:00"); "" se il laboratorio ha un solo giorno o nessuno
+const giornoBreve = (f, lab) => { const s = sessioneDi(f, lab); return s ? `${s.g.slice(0, 3)} ${s.n} · ${s.ora}` : ""; };
+// manca il giorno: il laboratorio per la sua età ha più giorni e non ne è stato scelto nessuno
+const senzaGiorno = (f, lab) => !sessioneDi(f, lab) && sessioniPer(lab, f).length > 1;
+// per i dati vecchi: se il giorno possibile è uno solo, lo segna da solo
+function completaGiorni(f) { f.scelte.forEach(lab => { if (!sessioneDi(f, lab)) { const ss = sessioniPer(lab, f); if (ss.length === 1) { f.giorni = f.giorni || {}; f.giorni[lab] = ss[0].k; } } }); }
+// "Ceramica – Manine creative · Martedì 29 dicembre, ore 16:30": così arriva al foglio Google
+const labConGiorno = (f, id) => { const s = sessioneDi(f, id); return `${LAB[id].tag} – ${LAB[id].nome}${s ? ` · ${quandoS(s)}` : ""}`; };
 function leggiFam() {
   try { const v = JSON.parse(localStorage.getItem(CHIAVE_FAM) || "null"); if (v && typeof v === "object" && Array.isArray(v.figli)) return v; } catch (e) {}
   return null;
@@ -1788,14 +2242,25 @@ function avvisa(testo) {
   t.querySelector(".testo-toast").textContent = testo;
   document.body.appendChild(t); if (window.lucide) lucide.createIcons({ attrs: { "aria-hidden": "true" } }); setTimeout(() => t.remove(), 3500);
 }
-function scegliLab(id) {
+async function scegliLab(id, giornoScelto) {
   const f = figlioCorrente();
   if (!LAB[id]) return;
   if (!f) { avvisa("Per scegliere i laboratori, entra dall'iscrizione della tua famiglia."); return; }
   const i = f.scelte.indexOf(id);
-  if (i >= 0) f.scelte.splice(i, 1);
+  if (i >= 0) { f.scelte.splice(i, 1); if (f.giorni) delete f.giorni[id]; }
   else {
+    if (!perEta(id, f)) { avvisa(`${LAB[id].tag} è per bambini di ${etaLab(id)}: ${f.nome} ha ${etaBimbo(f.nascita)} anni. Scegli un altro laboratorio.`); return; }
+    if (soloUnoPiuSport && !LAB[id].sport && altroLab(f)) { avvisa(`Per ora si può scegliere Sport + un solo laboratorio. ${f.nome} ha già scelto ${LAB[altroLab(f)].tag}: toglilo se vuoi cambiarlo.`); return; }
     if (f.scelte.length >= MAX_LAB) { avvisa(`Hai già messo ${MAX_LAB} timbri. Togline uno per sceglierne un altro.`); return; }
+    if (postiPerBimbo(id, f) === 0) { avvisa(`${LAB[id].tag}: sold out! I posti sono finiti. Scegli un altro laboratorio.`); return; }
+    // il giorno: se per la sua età ci sono più giorni, lo sceglie; se ce n'è uno solo, è quello
+    const sess = sessioniPer(id, f);
+    let k = null;
+    if (giornoScelto && sess.some(s => s.k === giornoScelto)) { if (postiLiberi(giornoScelto, f.id) <= 0) { avvisa("Quel giorno è sold out: scegli l'altro."); return; } k = giornoScelto; }
+    else if (sess.length > 1) { k = await chiediGiorno(f, id, sess); if (!k) return; }
+    else if (sess.length === 1) k = sess[0].k;
+    if (f.scelte.includes(id)) return;
+    if (k) { f.giorni = f.giorni || {}; f.giorni[id] = k; }
     f.scelte.push(id);
     battiTimbro(f.timbro);
   }
@@ -1817,10 +2282,57 @@ const PEDAGOGIA = {
   api:        { sensi: ["vista", "udito", "gusto"], cresce: ["Osservazione", "Metodo scientifico", "Calma"] },
   cucina:     { sensi: ["tatto", "gusto"], cresce: ["Manualità", "Autonomia", "Educazione alimentare"] },
   riciclo:    { sensi: ["tatto", "vista"], cresce: ["Creatività", "Risolvere problemi", "Sostenibilità"] },
+  sculture:   { sensi: ["tatto", "vista"], cresce: ["Manualità", "Immaginazione", "Senso delle forme"] },
   danza:      { sensi: ["movimento", "udito"], cresce: ["Coordinazione", "Ritmo", "Esprimere le emozioni"] },
   musica:     { sensi: ["udito", "tatto", "movimento"], cresce: ["Ascolto", "Gestione delle emozioni", "Inclusione"] },
   teatro:     { sensi: ["udito", "movimento", "vista"], cresce: ["Fiducia in sé", "Uso della voce", "Empatia"] }
 };
+// le foto: il link non è nel sito, lo dà il foglio Google solo a chi ha un bambino iscritto a quel laboratorio
+function linkFoto(l) {
+  return `<button type="button" class="btn-dopo foto" data-foto="${esc(l.id)}"><i data-lucide="images"></i><span><b>Le foto del laboratorio</b><small>Solo per le famiglie iscritte</small></span></button>`;
+}
+function apriFoto(id) {
+  const l = LAB[id], d = $("dlg-foto"), io_ = leggi("nl-cittadino") || {};
+  $("df-titolo").textContent = `Le foto di ${l.tag}`;
+  $("df-codice").value = io_.codice || ""; $("df-nome").value = io_.nome || "";
+  $("df-err").hidden = true; $("df-ok").hidden = true; $("df-form").hidden = false;
+  d.dataset.lab = id; d.hidden = false; icone();
+  setTimeout(() => ($("df-codice").value ? $("df-nome") : $("df-codice")).focus(), 50);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-foto]"); if (b) { e.preventDefault(); apriFoto(b.dataset.foto); return; }
+  const d = $("dlg-foto");
+  if (!d.hidden && (e.target === d || e.target.closest("[data-df-chiudi]"))) d.hidden = true;
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dlg-foto").hidden) $("dlg-foto").hidden = true; });
+$("df-codice").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/\s/g, ""); });
+$("df-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("dlg-foto").dataset.lab, l = LAB[id], err = $("df-err"), btn = $("df-invia");
+  const codice = $("df-codice").value.trim().toUpperCase(), nome = $("df-nome").value.trim();
+  const sbaglio = m => { err.textContent = m; err.hidden = false; };
+  err.hidden = true;
+  if (!codice) return sbaglio("Scrivi il codice famiglia: è quello ricevuto all'iscrizione, per esempio NL26-0003.");
+  if (nome.length < 2) return sbaglio("Scrivi il nome del bambino, come sul modulo di iscrizione.");
+  btn.disabled = true;
+  try {
+    let j;
+    if (CONFIG.endpoint) {
+      const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify({ azione: "foto", tag: l.tag, codice, nome }) });
+      j = await r.json();
+    } else {
+      await new Promise(r => setTimeout(r, 400));
+      j = /^PROVA-\d{4}$/.test(codice) ? { ok: false, errore: "Modalità prova: qui comparirà il link alla cartella con le foto." } : { ok: false, errore: "In modalità prova il codice deve essere come PROVA-1234." };
+    }
+    if (!j.ok) return sbaglio(j.errore || "Non è stato possibile aprire le foto. Riprova.");
+    scrivi("nl-cittadino", { codice, nome: j.nome || nome });
+    $("df-form").hidden = true;
+    $("df-link").href = j.link;
+    $("df-ok-testo").textContent = `Ecco le foto di ${l.tag}, ${j.nome || nome}. Si aprono in una nuova pagina.`;
+    $("df-ok").hidden = false; icone(); $("df-link").focus();
+  } catch (x) { sbaglio("Non riesco a raggiungere le foto. Controlla la connessione e riprova."); }
+  finally { btn.disabled = false; }
+});
 function cartaLab(l) {
   const pd = PEDAGOGIA[l.id] || { sensi: [], cresce: [] };
   const sensi = pd.sensi.map(k => SENSI[k]).filter(Boolean).map(([ic, n]) => `<li><i data-lucide="${ic}"></i>${esc(n)}</li>`).join("");
@@ -1830,6 +2342,10 @@ function cartaLab(l) {
     <p class="frase-lab">${esc(l.frase || "")}</p>
     <div><p class="etichetta">Cosa fa crescere</p><ul class="cresce">${pd.cresce.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
     <div><p class="etichetta">Sensi in gioco</p><ul class="sensi">${sensi}</ul></div>
+    <div class="dopo-lab">
+      <a class="btn-dopo diario" href="#passaporto" data-pagina="${esc(l.id)}"><i data-lucide="notebook-pen"></i><span><b>Caro Diario</b><small>Racconta e metti il tuo timbro</small></span></a>
+      ${linkFoto(l)}
+    </div>
   </article>`;
 }
 $("carte-lab").innerHTML = Object.values(LAB).map(cartaLab).join("");
@@ -1903,6 +2419,7 @@ async function caricaCommenti() {
   } catch (e) { COMMENTI = []; statoCommenti = "errore"; }
   disegnaSegnalibri();
   disegnaLibro(false);
+  disegnaLibrone();
 }
 
 function disegnaSegnalibri() {
@@ -1920,6 +2437,7 @@ function paginaCompila(l) {
   const caselle = (nome, voci) => `<div class="caselle">${voci.map((v, i) => `<span class="casella"><input type="checkbox" id="pc-${nome}-${i}" name="${nome}" value="${esc(v)}"><label for="pc-${nome}-${i}">${esc(v)}</label></span>`).join("")}</div>`;
   const sport = !!l.sport;
   return `<div class="etichetta-lab" style="--c:${l.c};--t:${l.t}"><span class="bolla"><i data-lucide="${esc(l.icona)}"></i></span><div><h3>${esc(l.tag)}</h3><p>${esc(l.nome)} <span>· con ${esc(l.chi)}</span></p><p><span>${esc(l.luogo || "")}</span></p></div></div>
+  <div class="foto-diario" style="--c:${l.c}">${linkFoto(l)}</div>
   <form class="compila" id="compila" data-lab="${l.id}" novalidate>
     ${CONFIG.endpoint ? "" : `<p class="prova-pass"><b>Modalità prova:</b> scrivi un codice come PROVA-1234. I commenti restano solo su questo computer.</p>`}
     <fieldset><legend><span class="num">1.</span>${sport ? "Attività sportiva: oggi…" : "Cosa ho fatto oggi"}</legend>${caselle("fatto", sport ? FATTO_SPORT : FATTO)}</fieldset>
@@ -1952,6 +2470,48 @@ function paginaVoci(l) {
   else corpo = `<ul class="voci" id="voci">${v.map(voceHTML).join("")}</ul>`;
   return `<div class="voci-testa"><h3>Le voci dei cittadini</h3><span>${v.length ? v.length + (v.length === 1 ? " timbro" : " timbri") : ""}</span></div>${corpo}`;
 }
+
+/* il librone: tutti i racconti di tutti i laboratori, dal più recente */
+const LR_PER_PAG = 3;
+let paginaLibrone = 0;   // indice della doppia pagina
+function voceLibrone(c) {
+  const l = LAB[c.lab], tag = [...(c.fatto || []), ...(c.scoperto || [])];
+  return `<li class="voce voce-lr" data-voce="${esc(c.id)}">
+    <p class="chi-lr">${esc(c.nome)}: <span>laboratorio ${esc(l ? l.tag : c.lab)}</span></p>
+    <p class="commento-lr"><em>Commento</em>${esc(c.testo)}</p>
+    ${tag.length ? `<ul class="tag-voce">${tag.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${c.dono ? `<p class="dono-voce">Sono bravo/a a: <b>${esc(c.dono)}</b></p>` : ""}
+    ${c.esempio ? `<span class="esempio">esempio</span>` : ""}
+    ${timbroNome(c.nome, c.quando, c.id)}
+  </li>`;
+}
+function disegnaLibrone() {
+  const tutte = COMMENTI || [], n = tutte.length;
+  const pagine = 1 + Math.max(1, Math.ceil(n / LR_PER_PAG));      // il frontespizio + le pagine dei racconti
+  const doppie = Math.ceil(pagine / 2);
+  paginaLibrone = Math.max(0, Math.min(doppie - 1, paginaLibrone));
+  const pag = k => {
+    if (k >= pagine) return `<div class="pag dx"></div>`;
+    const lato = k % 2 ? "dx" : "sx";
+    if (k === 0) {
+      const stato = statoCommenti === "errore" ? "I racconti non si caricano: riprova tra poco." : statoCommenti !== "pronto" ? "Sto sfogliando le pagine…" : n ? `${n} ${n === 1 ? "racconto" : "racconti"} di cittadini di Nola Land` : "Il diario aspetta il primo racconto.";
+      return `<div class="pag ${lato} lr-fronte"><p class="anno">Campo dei Fiori · Nola</p><h3>Il Diario di Nola Land ${CONFIG.anno}</h3><p class="scritto">Ogni tesoro trovato fuori ci ha aiutato a scoprire qualcosa dentro.</p><p class="quanti-lr">${esc(stato)}</p></div>`;
+    }
+    const v = tutte.slice((k - 1) * LR_PER_PAG, k * LR_PER_PAG);
+    return `<div class="pag ${lato}">${v.length ? `<ul class="lr-voci">${v.map(voceLibrone).join("")}</ul>` : `<div class="voci-vuoto"><p class="scritto">Questa pagina è ancora bianca</p><p>Dopo il primo laboratorio qui compariranno i racconti dei bambini.</p></div>`}</div>`;
+  };
+  $("librone").innerHTML = pag(paginaLibrone * 2) + pag(paginaLibrone * 2 + 1);
+  const a = paginaLibrone * 2 + 1, b = Math.min(pagine, a + 1);
+  $("lr-numero").textContent = a === b ? `pagina ${a} di ${pagine}` : `pagine ${a}–${b} di ${pagine}`;
+  $("lr-prima").disabled = paginaLibrone === 0;
+  $("lr-dopo").disabled = paginaLibrone >= doppie - 1;
+}
+function giraLibrone(d) {
+  paginaLibrone += d; disegnaLibrone();
+  if (!pocoMoto()) { const p = $("librone").querySelector(d > 0 ? ".pag.dx" : ".pag.sx"); if (p) p.animate([{ transform: `rotateY(${d > 0 ? -65 : 65}deg)`, opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 550, easing: "cubic-bezier(.16,1,.3,1)" }); }
+}
+$("lr-prima").addEventListener("click", () => giraLibrone(-1));
+$("lr-dopo").addEventListener("click", () => giraLibrone(1));
 
 function disegnaLibro(gira) {
   const k = PAGINE[pagina], libro = $("libro");
@@ -1997,7 +2557,7 @@ function vaiA(i, scorri) {
   disegnaLibro(dir);
   const s = $("segnalibri"), b = s.querySelector('[aria-current="page"]');
   if (b) s.scrollLeft = b.parentElement.offsetLeft - (s.clientWidth - b.offsetWidth) / 2;
-  if (scorri) $("passaporto").scrollIntoView({ behavior: pocoMoto() ? "auto" : "smooth" });
+  if (scorri) document.querySelector(".pagine-lab-testa").scrollIntoView({ behavior: pocoMoto() ? "auto" : "smooth" });
 }
 
 function collegaCompila() {
@@ -2063,14 +2623,15 @@ async function inviaCommento(e) {
     if ($("pc-gia")) $("pc-gia").remove();
     $("pc-chi").insertAdjacentHTML("afterend", rigaGia(c.nome));
     collegaCambia();
-    ok.textContent = `Timbrato! Grazie ${c.nome}: il tuo racconto ora è nel passaporto di tutti.`; ok.hidden = false;
+    ok.textContent = `Timbrato! Grazie ${c.nome}: il tuo racconto ora è nel Diario di Nola Land.`; ok.hidden = false;
     disegnaLibro(false);
     disegnaSegnalibri();
+    paginaLibrone = 0; disegnaLibrone();
     const v = $("voci"); if (v) v.scrollTop = 0;
     const nuovo = document.querySelector(`[data-voce="${CSS.escape(c.id)}"] .timbro-nome`);
     timbra(posto.firstElementChild, nuovo);
   } catch (x) {
-    sbaglio("Non riesco a raggiungere il passaporto online. Controlla la connessione e riprova.");
+    sbaglio("Non riesco a raggiungere il Caro Diario. Controlla la connessione e riprova.");
   } finally { btn.disabled = false; }
 }
 function timbra(...el) {
@@ -2093,19 +2654,81 @@ document.addEventListener("click", (e) => {
 });
 disegnaSegnalibri();
 disegnaLibro(false);
+disegnaLibrone();
 if ("IntersectionObserver" in window) {
   const oss = new IntersectionObserver((v) => { if (v.some(x => x.isIntersecting)) { oss.disconnect(); caricaCommenti(); } }, { rootMargin: "800px 0px" });
   oss.observe($("passaporto"));
 } else caricaCommenti();
 
 /* calendario */
+$("cal-occhiello").textContent = CONFIG.calendarioOcchiello || "";
 $("t-cal").textContent = CONFIG.calendarioTitolo;
 $("cal-nota").textContent = CONFIG.calendarioNota;
+/* posti liberi: ogni attività collegata a un laboratorio ha CONFIG.postiPerAttivita posti.
+   Contano le iscrizioni già inviate (dal foglio Google) più le scelte di questa famiglia non ancora inviate. */
+let CONTEGGI = null;   // { "laboratorio|giorno|ora": quanti } letto dal foglio
+// quanti bambini hanno preso un posto in una sessione (un giorno di un laboratorio)
+function contaIscritti(k, tranne) {
+  let n = CONTEGGI && CONTEGGI[k] || 0;
+  const lab = k.split("|")[0];
+  if (FAM && (!CONFIG.endpoint || !FAM.inviata)) FAM.figli.forEach(f => { if (f.id !== tranne && f.scelte.includes(lab) && f.giorni && f.giorni[lab] === k) n++; });
+  return n;
+}
+const postiLiberi = (k, tranne) => Math.max(0, (CONFIG.postiPerAttivita || 10) - contaIscritti(k, tranne));
+// per un bambino: quanti posti restano nel laboratorio, nel giorno migliore per la sua età (null = nessun limite; 0 = finiti o non per la sua età)
+function postiPerBimbo(lab, f) {
+  if (!sessioniLab(lab).length) return null;
+  const sue = sessioniPer(lab, f);
+  if (!sue.length) return 0;
+  return Math.max(...sue.map(s => postiLiberi(s.k, f && f.id)));
+}
+window.perEta = perEta; window.etaLab = etaLab;
+window.postiPerBimbo = postiPerBimbo;
+const giaFiniti = new Set();   // i cartellini già "timbrati": l'animazione parte solo la prima volta
+const testoPosti = n => n <= 0 ? "Sold out" : n === 1 ? "1 posto" : `${n} posti`;
+function disegnaCalendario() {
 $("giorni").innerHTML = CONFIG.calendario.map((d, i) => `
-  <li class="giorno" style="--c:${["var(--rosso)", "var(--blu)", "var(--verde)", "var(--lilla)", "#b0466a", "#a86200"][i % 6]}">
-    <div class="data"><span class="n">${esc(d.n)}</span><span class="gg">${esc(d.g)}</span></div>
-    <ul>${d.cose.map(([cosa, dove]) => `<li><b>${esc(cosa)}</b><span>${esc(dove)}</span></li>`).join("")}</ul>
+  <li class="giorno${d.evidenza ? " evidenza" : ""}"${d.evidenza ? ` data-evidenza="${esc(d.evidenza)}"` : ""} style="--c:${["var(--rosso)", "var(--blu)", "var(--verde)", "var(--lilla)", "#b0466a", "#a86200"][i % 6]}">
+    <div class="data"><span class="n">${esc(d.n)}</span><span class="gg"><b>${esc(d.g.charAt(0).toUpperCase() + d.g.slice(1))}</b>dicembre</span></div>
+    <ul>${d.cose.map(([ora, cosa, dove, lab, fascia]) => { const k = `${lab}|${d.n}|${ora}`, p = lab ? postiLiberi(k) : null; return `<li${p !== null && p <= 0 ? ' class="esaurita"' : ""}><span class="ora${/^\d/.test(ora) ? "" : " ddd"}">${/^\d/.test(ora) ? esc(ora) : "da definire"}</span><b>${esc(cosa)}${p === null || p <= 0 ? "" : ` <span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}" title="${p <= 0 ? "Posti esauriti" : `Ancora ${p} posti liberi su ${CONFIG.postiPerAttivita || 10}`}">${testoPosti(p)}</span>`}</b><span class="dove"><i data-lucide="map-pin"></i>${esc(dove)}</span>${p !== null && p <= 0 ? `<span class="cartellino${giaFiniti.has(k) ? "" : (giaFiniti.add(k), " appena")}" role="img" aria-label="Sold out: posti esauriti"><b>Sold out</b><small>posti esauriti</small></span>` : ""}</li>`; }).join("")}</ul>
   </li>`).join("");
+  if (window.lucide) icone();
+}
+disegnaCalendario();
+document.addEventListener("nolaland-scelte", disegnaCalendario);
+// i posti presi dalle altre famiglie arrivano dal foglio Google (solo quando il sito è collegato)
+async function leggiPosti() {
+  if (!CONFIG.endpoint) return;
+  try {
+    const r = await fetch(CONFIG.endpoint + (CONFIG.endpoint.includes("?") ? "&" : "?") + "azione=posti");
+    const j = await r.json(); if (!j.ok) return;
+    const perTag = Object.fromEntries(CONFIG.laboratori.map(l => [l.tag.toLowerCase(), l.id]));
+    CONTEGGI = {};
+    for (const [chiave, n] of Object.entries(j.posti || {})) { const [tag, ...resto] = chiave.split("|"); if (!resto.length) continue; CONTEGGI[[perTag[tag] || tag, ...resto].join("|")] = Number(n) || 0; }
+    disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
+  } catch (e) {}
+}
+// prova: con ?soldout nell'indirizzo (solo in modalità prova) si vede una simulazione:
+// i bambini "finti" si iscrivono uno alla volta, i posti scendono e quando arrivano a zero compare SOLD OUT. Poi ricomincia.
+if (!CONFIG.endpoint && /[?&]soldout(&|=|$)/.test(location.search)) {
+  // quanti bambini "finti" arrivano in ogni giorno di ogni laboratorio: alcuni vanno sold out, altri restano quasi pieni
+  const META = Object.fromEntries(SESSIONI.map((x, i) => [x.k, [10, 6, 9, 10, 4, 8, 10, 7][i % 8]]));
+  let coda = [];
+  const riparti = () => {
+    CONTEGGI = {}; giaFiniti.clear();
+    coda = Object.entries(META).flatMap(([k, n]) => Array(n).fill(k));
+    for (let i = coda.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [coda[i], coda[j]] = [coda[j], coda[i]]; }
+    disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
+  };
+  riparti();
+  setInterval(() => {
+    if (!coda.length) { if (!riparti.attesa) riparti.attesa = setTimeout(() => { riparti.attesa = 0; riparti(); }, 6000); return; }
+    const k = coda.shift();
+    CONTEGGI[k] = (CONTEGGI[k] || 0) + 1;
+    disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
+  }, 280);
+}
+leggiPosti(); setInterval(() => { if (!document.hidden) leggiPosti(); }, 120000);
 
 /* --------- schede bambino (si possono aggiungere e togliere) --------- */
 let contatore = 0;
@@ -2497,20 +3120,8 @@ $("nuova").addEventListener("click", () => {
     if (ac) { const t = ac.currentTime; uscita.gain.cancelScheduledValues(t); uscita.gain.setValueAtTime(uscita.gain.value, t); uscita.gain.linearRampToValueAtTime(0, t + (sfuma || .2)); }
     const b = $("ing-suono"); if (b) { b.setAttribute("aria-pressed", "false"); $("ing-suono-testo").textContent = "Ascolta il battito"; }
   }
-  $("ing-suono").addEventListener("click", e => { e.stopPropagation(); if (acceso) { spentoDaUtente = true; spegni(); } else { spentoDaUtente = false; accendi(); } });
-  // i browser fanno partire il suono solo dopo un gesto: al primo tocco, clic o tasto (ovunque) il battito si accende da solo
-  let spentoDaUtente = false;
-  const alPrimoGesto = e => {
-    if (!document.body.contains(ing)) return togliGesti();
-    if (e.target.closest && e.target.closest("#ing-suono")) return;
-    if (!acceso && !spentoDaUtente) accendi();
-    if (acceso) togliGesti();
-  };
-  const GESTI = ["pointerdown", "touchstart", "keydown", "mousedown"];
-  const togliGesti = () => GESTI.forEach(g => document.removeEventListener(g, alPrimoGesto, true));
-  GESTI.forEach(g => document.addEventListener(g, alPrimoGesto, { capture: true, passive: true }));
-  // si prova ad accenderlo subito (funziona solo se il browser lo permette)
-  if (preparaAudio()) { ac.resume().then(() => { if (ac.state === "running") accendi(); }).catch(() => {}); setTimeout(() => { if (!acceso && ac.state === "running") accendi(); }, 300); }
+  // niente battito continuo: si sente un solo battito quando si tocca il cuore per entrare
+  const sb = $("ing-suono"); if (sb) sb.remove();
 
   const entra = () => {
     try { sessionStorage.setItem("nolaland-ingresso", "1"); } catch (e) {}
@@ -2524,10 +3135,14 @@ $("nuova").addEventListener("click", () => {
   let entrando = false;
   const entraConBattito = () => {
     if (entrando) return; entrando = true;
-    if (spentoDaUtente || !ac) { entra(); return; }
-    if (!acceso) accendi();
-    // se il battito è appena partito, se ne sente uno completo prima di entrare
-    setTimeout(() => setTimeout(entra, acceso ? Math.max(0, 1250 - (performance.now() - inizioSuono)) : 0), 80);
+    if (!preparaAudio()) { entra(); return; }
+    ac.resume().catch(() => {});
+    const t = ac.currentTime + .03;
+    uscita.gain.setValueAtTime(1, t);
+    colpo(t, 56, 1, .3); colpo(t + .28, 70, .7, .2);
+    const c = ac; ac = null;
+    setTimeout(() => c.close().catch(() => {}), 1400);
+    setTimeout(entra, 450);
   };
   $("ing-cuore").addEventListener("click", entraConBattito);
   $("ing-entra").addEventListener("click", entraConBattito);
@@ -2612,14 +3227,14 @@ document.querySelector(".top .logo").addEventListener("click", e => { if (docume
     const tappa = n => document.querySelectorAll(`.tappa[data-tappa="${n}"]`).forEach(b => b.classList.add("lampeggia"));
     if (!passo) {
       if (FAM && FAM.confermata) return;
-      segna(document.querySelector(".top .btn-iscrivi"), "Inizia da qui", true);
+      segna(document.querySelector(".cal-iscrivi .btn"), "Inizia da qui");
       segna(document.querySelector("#iscriviti [data-iscrivi]"), "Clicca qui per iscrivere");
-      tappa(5);
+      tappa(1);
       return;
     }
     if (passo === "accesso") { segna(document.querySelector("#f-accesso button[type=submit]"), "Compila e clicca qui"); return; }
     if (passo === "codice") { segna(document.querySelector("#f-codice button[type=submit]"), "Scrivi il codice e clicca qui"); return; }
-    if (passo === "figlio") { segna(document.querySelector("#f-figlio button[type=submit]"), "Scegli il timbro e clicca qui"); return; }
+    if (passo === "figlio") { guidaFiglio(); return; }
     if (passo === "fiaba") {
       const f = figlioCorrente();
       if (f && f.scelte.length) segna($("fb-finito"), "Quando hai scelto, clicca qui");
@@ -2647,46 +3262,46 @@ document.querySelector(".top .logo").addEventListener("click", e => { if (docume
 /* il percorso a tappe: a sinistra si scopre Nola Land, a destra ci si iscrive. La tappa dove sei si accende. */
 (() => {
   const TAPPE = [
-    { t: "Home", i: "house", sez: ".hero-wrap" },
-    { t: "La chiamata alle arti", i: "megaphone", sez: ".fascia" },
-    { t: "La città invisibile", i: "eye", sez: "#citta" },
-    { t: "I laboratori", i: "palette", sez: "#laboratori" },
-    { t: "Calendario", i: "calendar-days", sez: "#calendario" },
-    { t: "Iscrivi tuo figlio", i: "pen-line", sez: "#iscriviti" },
-    { t: "Accesso del genitore", i: "message-circle", passi: ["accesso", "codice"] },
+    // a sinistra (0–4): il programma e l'iscrizione; a destra (5–9): gli approfondimenti
+    { t: "Il programma", i: "calendar-days", sez: "#calendario" },
+    { t: "Accesso del genitore", i: "message-circle", sez: "#iscriviti", passi: ["accesso", "codice"] },
     { t: "Famiglia e timbri", i: "stamp", passi: ["famiglia", "figlio"] },
     { t: "La fiaba: si sceglie", i: "book-open", passi: ["fiaba", "finito"] },
     { t: "Scheda e passaporti", i: "badge-check", passi: ["conferma", "foglio", "passaporti"] },
+    { t: "Home: la chiamata alle arti", i: "megaphone", sez: ".hero-wrap" },
+    { t: "La città invisibile", i: "eye", sez: "#citta" },
+    { t: "I laboratori", i: "palette", sez: "#laboratori" },
+    { t: "Campo dei Fiori: chi siamo", i: "sprout", sez: "#associazione" },
+    { t: "Contatti", i: "phone", sez: "#contatti" },
   ];
+  const ISCR = 5;   // le prime 5 tappe sono l'iscrizione
   const html = document.documentElement;
   const tondo = (x, n) => `<span class="tondo"><span class="num">${n + 1}</span><i data-lucide="check" class="ic ic-ok"></i><i data-lucide="${x.i}" class="ic ic-tappa"></i></span>`;
   const bottone = (x, n) => `<button type="button" class="tappa" data-tappa="${n}">${tondo(x, n)}<span class="nome">${x.t}</span></button>`;
   const binario = (titolo, da, a) => `<li class="titolo-b" aria-hidden="true">${titolo}</li>` +
     TAPPE.slice(da, a).map((x, k) => (k ? `<li class="tratto" aria-hidden="true" data-prima="${da + k - 1}"></li>` : "") + `<li>${bottone(x, da + k)}</li>`).join("");
-  $("binario-sx").innerHTML = binario("Scopri", 0, 6 - 1);
-  $("binario-dx").innerHTML = binario("Iscriviti", 5, 10);
-  $("pm-elenco").innerHTML = `<small>Scopri</small>` + TAPPE.slice(0, 5).map(bottone).join("") + `<small>Iscriviti</small>` + TAPPE.slice(5).map((x, k) => bottone(x, k + 5)).join("");
+  $("binario-sx").innerHTML = binario("Iscriviti", 0, ISCR);
+  $("binario-dx").innerHTML = binario("Per saperne di più", ISCR, TAPPE.length);
+  $("pm-elenco").innerHTML = `<small>Iscriviti</small>` + TAPPE.slice(0, ISCR).map(bottone).join("") + `<small>Per saperne di più</small>` + TAPPE.slice(ISCR).map((x, k) => bottone(x, k + ISCR)).join("");
 
   // quali tappe si possono già aprire
   const aperta = n => {
-    if (n < 6) return true;
+    if (n <= 1 || n >= ISCR) return true;
     const log = FAM && FAM.verificato;
-    if (n === 6) return true;
-    if (n === 7) return !!log;
-    if (n === 8) return !!(log && FAM.figli && FAM.figli.length);
+    if (n === 2) return !!log;
+    if (n === 3) return !!(log && FAM.figli && FAM.figli.length);
     return !!(log && FAM.figli && FAM.figli.some(f => f.scelte && f.scelte.length));
   };
   let ora = 0;
   function trova() {
     if (html.dataset.vista === "area") {
       const k = TAPPE.findIndex(x => x.passi && x.passi.includes(html.dataset.passo));
-      return k < 0 ? 6 : k;
+      return k < 0 ? 1 : k;
     }
-    let k = 0;
-    const linea = innerHeight * .45;
-    TAPPE.forEach((x, n) => { if (!x.sez) return; const el = document.querySelector(x.sez); if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= linea) k = n; });
-    // in fondo alla pagina si arriva all'ultima tappa pubblica
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = 5;
+    let k = 0, meglio = -Infinity;
+    // in fondo alla pagina vale l'ultima sezione
+    const linea = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? Infinity : innerHeight * .45;
+    TAPPE.forEach((x, n) => { if (!x.sez) return; const el = document.querySelector(x.sez); if (!el || el.offsetParent === null) return; const t = el.getBoundingClientRect().top; if (t <= linea && t > meglio) { meglio = t; k = n; } });
     return k;
   }
   function disegna() {
@@ -2694,16 +3309,20 @@ document.querySelector(".top .logo").addEventListener("click", e => { if (docume
     document.querySelectorAll(".tappa[data-tappa]").forEach(b => {
       const n = +b.dataset.tappa;
       b.classList.toggle("ora", n === ora);
-      b.classList.toggle("fatta", n < ora);
-      b.disabled = n > ora && !aperta(n);
+      // "fatta" solo dentro lo stesso lato: leggere gli approfondimenti non vuol dire essersi iscritti
+      b.classList.toggle("fatta", n < ora && (n < ISCR) === (ora < ISCR));
+      b.disabled = !aperta(n);
       if (n === ora) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
       b.title = b.disabled ? "Ci arrivi dopo i passi precedenti" : TAPPE[n].t;
     });
-    document.querySelectorAll(".binario .tratto").forEach(t => t.classList.toggle("fatto", +t.dataset.prima < ora));
+    document.querySelectorAll(".binario .tratto").forEach(t => { const p = +t.dataset.prima; t.classList.toggle("fatto", p < ora && (p < ISCR) === (ora < ISCR)); });
     const x = TAPPE[ora];
     $("pm-apri").innerHTML = `<span class="qui-num"><i data-lucide="${x.i}"></i></span><span class="testo-mini"><small>Tappa ${ora + 1} di ${TAPPE.length}</small>${x.t}<span class="pallini">${TAPPE.map((_, n) => `<i class="${n < ora ? "f" : n === ora ? "o" : ""}"></i>`).join("")}</span></span>`;
     icone();
   }
+  // la fascia in alto si abbassa quando si scorre la pagina
+  const basso = () => html.classList.toggle("percorso-basso", scrollY > 60);
+  addEventListener("scroll", basso, { passive: true }); basso();
   let rq = 0;
   const presto = () => { if (!rq) rq = setTimeout(() => { rq = 0; if (trova() !== ora) disegna(); }, 80); };
   addEventListener("scroll", presto, { passive: true });
@@ -2720,7 +3339,7 @@ document.querySelector(".top .logo").addEventListener("click", e => { if (docume
     const b = e.target.closest(".tappa[data-tappa]"); if (!b || b.disabled) return;
     chiudiElenco();
     const n = +b.dataset.tappa, x = TAPPE[n];
-    if (x.sez) {
+    if (x.sez && !x.passi) {
       const scorri = subito => {
         const behavior = subito ? "instant" : "smooth";
         if (n === 0) { scrollTo({ top: 0, behavior }); return; }
@@ -2730,9 +3349,9 @@ document.querySelector(".top .logo").addEventListener("click", e => { if (docume
       if (html.dataset.vista === "area") { vai(null); setTimeout(() => scorri(true), 120); } else scorri();
       return;
     }
-    if (n === 6) vai(FAM && FAM.verificato ? "famiglia" : "accesso");
-    else if (n === 7) { figlioAttivo = null; vai("famiglia"); }
-    else if (n === 8) vai(figlioCorrente() ? "fiaba" : "famiglia");
+    if (n === 1) vai(FAM && FAM.verificato ? "famiglia" : "accesso");
+    else if (n === 2) { figlioAttivo = null; vai("famiglia"); }
+    else if (n === 3) vai(figlioCorrente() ? "fiaba" : "famiglia");
     else vai(FAM && FAM.confermata ? "passaporti" : "conferma");
   });
   disegna();
@@ -2790,6 +3409,7 @@ $("f-codice").addEventListener("submit", e => {
 
 /* 2. la mia famiglia */
 DISEGNA.famiglia = () => {
+  if (FAM && FAM.figli) FAM.figli.forEach(completaGiorni);
   figlioAttivo = null;
   $("fam-nome").textContent = FAM.genitore.nome;
   const n = FAM.figli.length;
@@ -2803,8 +3423,10 @@ DISEGNA.famiglia = () => {
         ? `<form class="nome-tessera" data-nome="${esc(f.id)}"><label>Come si chiama? <small>(ora è «${esc(f.nome)}»)</small><input name="n" autocomplete="off" placeholder="Scrivi qui il nome" aria-label="Nome di ${esc(f.nome)}"></label><button type="submit" class="btn giallo">Salva il nome</button></form>`
         : `<h3>${esc(f.nome)}</h3>`}
       <p class="eta">${etaBimbo(f.nascita)} anni</p>
-      <div class="scelti">${f.scelte.length ? f.scelte.filter(id => LAB[id]).map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") : "<em>Non ha ancora scelto i laboratori</em>"}</div>
+      <div class="scelti">${f.scelte.length ? f.scelte.filter(id => LAB[id]).map(id => { const gb = giornoBreve(f, id), piu = sessioniPer(id, f).length > 1; return `<span class="${senzaGiorno(f, id) ? "manca-giorno" : ""}">${esc(LAB[id].tag)}${gb ? `<small>${esc(gb)}</small>` : ""}${piu ? `<button type="button" class="cambia-giorno" data-giorno="${esc(f.id)}|${esc(id)}">${gb ? "cambia giorno" : "scegli il giorno"}</button>` : ""}</span>`; }).join("") : "<em>Non ha ancora scelto i laboratori</em>"}</div>
+      ${f.scelte.length && f.scelte.length < MAX_LAB ? `<button type="button" class="btn giallo aggiungi-lab" data-gioca="${esc(f.id)}"><i data-lucide="plus"></i>${altroLab(f) ? "Aggiungi lo Sport" : "Aggiungi un altro laboratorio"}</button>` : ""}
       <button type="button" class="btn ${f.scelte.length ? "vuoto" : "giallo"}" data-gioca="${esc(f.id)}"><i data-lucide="book-open"></i>${f.scelte.length ? "Cambia le scelte" : "Scegli i laboratori"}</button>
+      ${f.scelte.length >= MAX_LAB ? `<p class="pieno-lab">Ha già scelto Sport + un laboratorio, il massimo per ora</p>` : ""}
       <div class="piede-tessera"><button type="button" class="link-btn" data-modifica="${esc(f.id)}">Modifica</button><button type="button" class="link-btn" data-togli="${esc(f.id)}">Togli</button></div>
     </article>`).join("") + `
     <button type="button" class="tessera nuova" data-aggiungi><span class="piu"><i data-lucide="plus"></i></span><b>${n ? "Aggiungi un altro figlio" : "Aggiungi un figlio"}</b><span class="piccolo">nome, data di nascita e timbro</span></button>`;
@@ -2828,7 +3450,15 @@ $("tessere").addEventListener("submit", e => {
   if (FAM.scheda && FAM.scheda.figli && FAM.scheda.figli[f.id] && !FAM.scheda.figli[f.id].nome) FAM.scheda.figli[f.id].nome = v;
   salvaFam(); DISEGNA.famiglia(); icone();
 });
-$("tessere").addEventListener("click", e => {
+$("tessere").addEventListener("click", async e => {
+  const cg = e.target.closest("[data-giorno]");
+  if (cg) {
+    const [fid, lab] = cg.dataset.giorno.split("|"), f = FAM.figli.find(x => x.id === fid);
+    if (!f) return;
+    const k = await chiediGiorno(f, lab, sessioniPer(lab, f));
+    if (k) { f.giorni = f.giorni || {}; f.giorni[lab] = k; FAM.confermata = false; salvaFam(); DISEGNA.famiglia(); icone(); document.dispatchEvent(new CustomEvent("nolaland-scelte")); }
+    return;
+  }
   const g = e.target.closest("[data-gioca]"), m = e.target.closest("[data-modifica]"), t = e.target.closest("[data-togli]"), a = e.target.closest("[data-aggiungi]");
   if (g) { figlioAttivo = g.dataset.gioca; vai("fiaba"); }
   else if (m) { figlioInModifica = m.dataset.modifica; vai("figlio"); }
@@ -2860,17 +3490,28 @@ DISEGNA.figlio = () => {
     colore: INK_TIMBRO[FAM.figli.length % INK_TIMBRO.length][0], iniziali: "", rot: -10 + Math.round(Math.random() * 8)
   };
   $("fg-iniziali").value = bozza.iniziali; $("fg-errore").textContent = "";
+  timbroScelto = !!f;
   disegnaBozza(false);
+  guidaFiglio();
   setTimeout(() => $("fg-nome").focus(), 100);
 };
+// le frecce numerate: lampeggia il prossimo passo da fare, quelli fatti diventano verdi
+var timbroScelto = false;
+function guidaFiglio() {
+  const fatti = [!!$("fg-nome").value.trim(), !!$("fg-nascita").value, timbroScelto, !!$("fg-iniziali").value.trim()];
+  let ora = fatti.indexOf(false); if (ora < 0) ora = 4;
+  document.querySelectorAll("#f-figlio .guida-n").forEach((el, i) => { el.classList.toggle("fatto", i < 4 && fatti[i]); el.classList.toggle("ora", i === ora); });
+}
+$("f-figlio").addEventListener("input", guidaFiglio);
+$("f-figlio").addEventListener("change", guidaFiglio);
 $("fg-nome").addEventListener("input", () => {
   if (!$("fg-iniziali").dataset.toccate) { bozza.iniziali = iniziali($("fg-nome").value); $("fg-iniziali").value = bozza.iniziali; }
   $("fg-chi").textContent = $("fg-nome").value.trim() || "…";
   const ti = $("fg-anteprima").querySelector(".t-iniz"); if (ti) ti.textContent = bozza.iniziali;
 });
 $("fg-iniziali").addEventListener("input", e => { e.target.dataset.toccate = "1"; bozza.iniziali = e.target.value.toUpperCase().replace(/[^A-ZÀ-Ü]/g, "").slice(0, 3); const ti = $("fg-anteprima").querySelector(".t-iniz"); if (ti) ti.textContent = bozza.iniziali; });
-$("fg-disegni").addEventListener("click", e => { const b = e.target.closest("[data-disegno]"); if (!b || b.disabled) return; bozza.disegno = b.dataset.disegno; disegnaBozza(true); });
-$("fg-inchiostri").addEventListener("click", e => { const b = e.target.closest("[data-colore]"); if (!b) return; bozza.colore = b.dataset.colore; disegnaBozza(true); });
+$("fg-disegni").addEventListener("click", e => { const b = e.target.closest("[data-disegno]"); if (!b || b.disabled) return; bozza.disegno = b.dataset.disegno; timbroScelto = true; disegnaBozza(true); guidaFiglio(); });
+$("fg-inchiostri").addEventListener("click", e => { const b = e.target.closest("[data-colore]"); if (!b) return; bozza.colore = b.dataset.colore; timbroScelto = true; disegnaBozza(true); guidaFiglio(); });
 $("f-figlio").addEventListener("submit", e => {
   e.preventDefault();
   const nascita = $("fg-nascita").value, err = $("fg-errore");
@@ -2894,7 +3535,7 @@ $("f-figlio").addEventListener("submit", e => {
 function aggiornaBarraScelta() {
   const f = figlioCorrente(); if (!f) return;
   const sc = f.scelte.filter(id => LAB[id]);
-  $("fb-scelti").innerHTML = sc.length ? sc.map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") + (sc.length < MAX_LAB ? `<em>${MAX_LAB - sc.length} ancora</em>` : "") : `<em>Nessun timbro ancora: puoi sceglierne fino a ${MAX_LAB}</em>`;
+  $("fb-scelti").innerHTML = sc.length ? sc.map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") + (sc.length < MAX_LAB ? `<em>${MAX_LAB - sc.length} ancora</em>` : "") : `<em>Nessun timbro ancora: Sport + un solo laboratorio</em>`;
 }
 DISEGNA.fiaba = () => {
   const f = figlioCorrente();
@@ -2940,11 +3581,11 @@ const VOCI = [
   { k: "soccorso", obbl: true, t: "Primo soccorso", d: "In caso di malore o infortunio autorizzo gli organizzatori a prestare il primo soccorso e a chiamare il 118, avvisandomi subito." },
   { k: "regole", obbl: true, t: "Regole dei laboratori", d: "Mi impegno a far rispettare a mio figlio le regole dei laboratori e le indicazioni degli educatori, e ad avvisare in caso di assenza." },
   { k: "veridicita", obbl: true, t: "Dati veri", d: "Dichiaro che i dati inseriti sono veri (artt. 46 e 47 del DPR 445/2000)." },
-  { k: "foto", perFiglio: true, t: "Foto e video durante le attività", d: "Acconsento a foto e brevi video durante i laboratori, per documentare il progetto. Chi non dà il consenso partecipa lo stesso.", info: "info-foto" },
-  { k: "pubblica", perFiglio: true, t: "Pubblicazione di foto e video", d: "Acconsento alla pubblicazione di foto e video sul sito e sui canali social di Campo dei Fiori, senza il nome del bambino." },
-  { k: "uscite", t: "Spostamenti a piedi", d: "Autorizzo brevi spostamenti a piedi nel centro di Nola, sempre con gli educatori, quando un laboratorio lo prevede." },
-  { k: "assaggi", t: "Assaggi e merende", d: "Autorizzo mio figlio ad assaggiare quello che si prepara nei laboratori (per esempio in cucina o dagli apicoltori), tenendo conto delle allergie che ho indicato." },
-  { k: "whatsapp", t: "Avvisi su WhatsApp", d: "Acconsento a ricevere gli avvisi di Nola Land al numero indicato, anche con una lista o un gruppo WhatsApp." }
+  { k: "foto", obbl: true, perFiglio: true, t: "Foto e video durante le attività", d: "Acconsento a foto e brevi video durante i laboratori, per documentare il progetto.", info: "info-foto" },
+  { k: "pubblica", obbl: true, perFiglio: true, t: "Pubblicazione di foto e video", d: "Acconsento alla pubblicazione di foto e video sul sito e sui canali social di Campo dei Fiori, senza il nome del bambino." },
+  { k: "uscite", obbl: true, t: "Spostamenti a piedi", d: "Autorizzo brevi spostamenti a piedi nel centro di Nola, sempre con gli educatori, quando un laboratorio lo prevede." },
+  { k: "assaggi", obbl: true, t: "Assaggi e merende", d: "Autorizzo mio figlio ad assaggiare quello che si prepara nei laboratori (per esempio in cucina o dagli apicoltori), tenendo conto delle allergie che ho indicato." },
+  { k: "whatsapp", obbl: true, t: "Avvisi su WhatsApp", d: "Acconsento a ricevere gli avvisi di Nola Land al numero indicato, anche con una lista o un gruppo WhatsApp." }
 ];
 const RE_CF = /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/;
 function nomeProvvisorio(n) { return /^Figlio \d+$/.test(n || ""); }
@@ -2955,6 +3596,7 @@ function scheda() {
 }
 const CAMPI_G = { nome: "sk-g-nome", cognome: "sk-g-cognome", luogoNascita: "sk-g-luogo", dataNascita: "sk-g-data", cf: "sk-g-cf", ruolo: "sk-g-ruolo", via: "sk-g-via", comune: "sk-g-comune", email: "sk-g-email", telefono: "sk-g-tel", telefono2: "sk-g-tel2" };
 DISEGNA.conferma = () => {
+  if (FAM && FAM.figli) FAM.figli.forEach(completaGiorni);
   const sk = scheda();
   $("cf-errore").textContent = "";
   $("cf-elenco").innerHTML = FAM.figli.map(f => `
@@ -2962,7 +3604,7 @@ DISEGNA.conferma = () => {
       ${timbroHTML(f.timbro, 96)}
       <div>
         <h3>${esc(f.nome)} <small class="piccolo" style="font:600 .95rem var(--titolo)">· ${etaBimbo(f.nascita)} anni</small></h3>
-        ${f.scelte.length ? `<ul>${f.scelte.filter(id => LAB[id]).map(id => { const l = LAB[id]; return `<li style="--c:${l.c};--t:${l.t}"><span class="bollo-cf"><i data-lucide="${esc(l.icona)}"></i></span><div><b>${esc(l.tag)} · ${esc(l.nome)}</b><small>${esc(l.luogo || "")} · gruppi da massimo 15 bambini</small></div><button type="button" class="link-btn" data-togli-lab="${esc(f.id)}:${esc(id)}">Togli</button></li>`; }).join("")}</ul>`
+        ${f.scelte.length ? `<ul>${f.scelte.filter(id => LAB[id]).map(id => { const l = LAB[id]; return `<li style="--c:${l.c};--t:${l.t}"><span class="bollo-cf"><i data-lucide="${esc(l.icona)}"></i></span><div><b>${esc(l.tag)} · ${esc(l.nome)}</b><small>${sessioneDi(f, id) ? `${esc(quandoS(sessioneDi(f, id)))} · ${esc(sessioneDi(f, id).dove)}` : senzaGiorno(f, id) ? `<button type="button" class="link-btn" data-giorno-cf="${esc(f.id)}|${esc(id)}">Scegli il giorno</button>` : esc(l.luogo || "")}</small></div><button type="button" class="link-btn" data-togli-lab="${esc(f.id)}:${esc(id)}">Togli</button></li>`; }).join("")}</ul>`
           : `<p class="vuoto-cf">Non ha scelto laboratori: non verrà iscritto. <button type="button" class="link-btn" data-gioca-cf="${esc(f.id)}">Fallo scegliere ora</button></p>`}
       </div>
     </article>`).join("");
@@ -2973,7 +3615,7 @@ DISEGNA.conferma = () => {
     const d = sk.figli[f.id] || {};
     const nome = d.nome !== undefined ? d.nome : (nomeProvvisorio(f.nome) ? "" : f.nome);
     return `<div class="sk-figlio" data-figlio="${esc(f.id)}">
-      <div class="testa-sk">${timbroHTML(f.timbro, 60)}<div><h3>${esc(nomeProvvisorio(f.nome) && !nome ? f.nome : nome || f.nome)}</h3><small>${f.scelte.filter(id => LAB[id]).map(id => esc(LAB[id].tag)).join(" · ")}</small></div></div>
+      <div class="testa-sk">${timbroHTML(f.timbro, 60)}<div><h3>${esc(nomeProvvisorio(f.nome) && !nome ? f.nome : nome || f.nome)}</h3><small>${f.scelte.filter(id => LAB[id]).map(id => esc(LAB[id].tag + (giornoBreve(f, id) ? ` (${giornoBreve(f, id)})` : ""))).join(" · ")}</small></div></div>
       <div class="campi2">
         <label>Nome <span class="req">*</span><input data-c="nome" value="${esc(nome)}"></label>
         <label>Cognome <span class="req">*</span><input data-c="cognome" value="${esc(d.cognome !== undefined ? d.cognome : (sk.genitore.cognome || ""))}"></label>
@@ -3024,9 +3666,17 @@ $("f-conferma").addEventListener("change", leggiScheda);
 $("sk-tutte").addEventListener("click", () => {
   document.querySelectorAll("#sk-autorizzazioni input[type=checkbox]").forEach(c => { c.checked = true; });
   document.querySelectorAll("#sk-autorizzazioni .aut-voce.invalido").forEach(v => v.classList.remove("invalido"));
-  leggiScheda(); avvisa("Ho spuntato tutte le autorizzazioni. Puoi togliere quelle facoltative che non vuoi dare.");
+  leggiScheda(); avvisa("Ho spuntato tutte le autorizzazioni: servono tutte per iscriversi.");
 });
-$("cf-elenco").addEventListener("click", e => {
+$("cf-elenco").addEventListener("click", async e => {
+  const cg = e.target.closest("[data-giorno-cf]");
+  if (cg) {
+    leggiScheda();
+    const [fid, lab] = cg.dataset.giornoCf.split("|"), f = FAM.figli.find(x => x.id === fid);
+    const k = f && await chiediGiorno(f, lab, sessioniPer(lab, f));
+    if (k) { f.giorni = f.giorni || {}; f.giorni[lab] = k; salvaFam(); DISEGNA.conferma(); icone(); }
+    return;
+  }
   const t = e.target.closest("[data-togli-lab]"), g = e.target.closest("[data-gioca-cf]");
   if (t) { leggiScheda(); const [fid, id] = t.dataset.togliLab.split(":"); const f = FAM.figli.find(x => x.id === fid); if (f) { f.scelte = f.scelte.filter(x => x !== id); FAM.confermata = false; salvaFam(); DISEGNA.conferma(); icone(); } }
   if (g) { leggiScheda(); figlioAttivo = g.dataset.giocaCf; vai("fiaba"); }
@@ -3055,15 +3705,18 @@ function controllaScheda(sk) {
     cfVisti.add(d.cf);
     if (!d.stessaRes && !d.via) segnaErr(q("via"), "Scrivi la residenza.");
   });
+  const autOk = v => v.perFiglio ? iscritti().every(f => (sk.aut[v.k] || []).includes(f.id)) : !!sk.aut[v.k];
   VOCI.filter(v => v.obbl).forEach(v => {
-    if (!sk.aut[v.k]) { const box = document.querySelector(`[data-voce="${v.k}"]`); box.classList.add("invalido"); errori.push(box.querySelector("input")); }
+    if (!autOk(v)) { const box = document.querySelector(`[data-voce="${v.k}"]`); box.classList.add("invalido"); errori.push(box.querySelector("input")); }
   });
-  document.querySelectorAll("#sk-autorizzazioni .aut-voce").forEach(b => { if (!VOCI.find(v => v.k === b.dataset.voce).obbl || sk.aut[b.dataset.voce]) b.classList.remove("invalido"); });
+  document.querySelectorAll("#sk-autorizzazioni .aut-voce").forEach(b => { if (!VOCI.find(v => v.k === b.dataset.voce).obbl || autOk(VOCI.find(v => v.k === b.dataset.voce))) b.classList.remove("invalido"); });
   return errori;
 }
 $("f-conferma").addEventListener("submit", async e => {
   e.preventDefault();
   if (!iscritti().length) { $("cf-errore").textContent = "Nessun figlio ha scelto laboratori."; return; }
+  const manca = iscritti().flatMap(f => f.scelte.filter(id => LAB[id] && senzaGiorno(f, id)).map(id => `${f.nome} (${LAB[id].tag})`));
+  if (manca.length) { $("cf-errore").textContent = `Manca il giorno per: ${manca.join(", ")}. Tocca «Scegli il giorno» qui sopra.`; return; }
   const sk = leggiScheda();
   const errori = controllaScheda(sk);
   if (errori.length) {
@@ -3079,12 +3732,15 @@ $("f-conferma").addEventListener("submit", async e => {
     return {
       nome: d.nome, cognome: d.cognome, luogoNascita: d.luogoNascita, dataNascita: d.dataNascita, eta: etaBimbo(d.dataNascita), cf: d.cf,
       residenza: d.stessaRes ? `${g.via}, ${g.comune}` : d.via, supporto: d.supporto, note: d.note,
-      laboratori: f.scelte.filter(id => LAB[id]).map(id => `${LAB[id].tag} – ${LAB[id].nome}`),
+      laboratori: f.scelte.filter(id => LAB[id]).map(id => labConGiorno(f, id)),
       consensoFoto: sk.aut.foto.includes(f.id), consensoPubblicazione: sk.aut.pubblica.includes(f.id)
     };
   });
   const autorizzazioni = {}; VOCI.filter(v => !v.perFiglio).forEach(v => { autorizzazioni[v.k] = !!sk.aut[v.k]; });
-  const dati = { genitore: g, minori, delegati: sk.delegati, consensoPrivacy: !!sk.aut.privacy, autorizzazioni, sito_web: "", inviatoIl: new Date().toISOString() };
+  // le fasce d'età di ogni laboratorio del calendario: il foglio Google controlla che ci siano ancora posti
+  const fasce = {};
+  CONFIG.calendario.flatMap(d => d.cose).forEach(c => { if (!c[3]) return; const t = LAB[c[3]] ? LAB[c[3]].tag.toLowerCase() : c[3]; (fasce[t] = fasce[t] || []); if (!fasce[t].includes(c[4] || "")) fasce[t].push(c[4] || ""); });
+  const dati = { genitore: g, minori, delegati: sk.delegati, consensoPrivacy: !!sk.aut.privacy, autorizzazioni, posti: CONFIG.postiPerAttivita || 10, sito_web: "", inviatoIl: new Date().toISOString() };
   const btn = $("sk-invia"), testo = btn.innerHTML;
   btn.disabled = true; btn.textContent = "Invio in corso…";
   try {
@@ -3092,7 +3748,7 @@ $("f-conferma").addEventListener("submit", async e => {
     if (CONFIG.endpoint) {
       const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(dati) });
       const j = await r.json();
-      if (!j.ok) throw new Error(j.errore || "errore");
+      if (!j.ok) { const e = new Error(j.errore || "errore"); e.pieni = j.pieni; throw e; }
       codice = j.codice;
     } else {
       await new Promise(r => setTimeout(r, 500));
@@ -3104,6 +3760,11 @@ $("f-conferma").addEventListener("submit", async e => {
     FAM.confermata = true; salvaFam();
     vai("foglio");
   } catch (err) {
+    if (err.pieni && err.pieni.length) {
+      leggiPosti();
+      $("cf-errore").textContent = `Mentre compilavate, altri bambini hanno preso gli ultimi posti: ${err.pieni.join(", ")} è sold out. Torna alla famiglia e fai scegliere un altro laboratorio, poi invia di nuovo.`;
+      return;
+    }
     $("cf-errore").textContent = `La scheda non è stata inviata (problema di connessione o del servizio). Riprova tra qualche minuto; se non funziona chiamaci al ${CONFIG.contatti.telefono}.`;
   } finally { btn.disabled = false; btn.innerHTML = testo; icone(); }
 });
@@ -3116,7 +3777,7 @@ function foglioHTML(f) {
   const quando = inv.quando ? new Date(inv.quando).toLocaleString("it-IT", { dateStyle: "long", timeStyle: "short" }) : "";
   const dich = VOCI.map(v => {
     const si = v.perFiglio ? (sk.aut[v.k] || []).includes(f.id) : !!sk.aut[v.k];
-    return `<li><b class="${si ? "" : "no"}">${si ? "SÌ" : "NO"}</b><span><strong>${esc(v.t)}.</strong> ${esc(v.d)}</span></li>`;
+    return `<li><b class="${si ? "" : "no"}">${si ? "✓" : "—"}</b><span><strong>${esc(v.t)}.</strong> ${esc(v.d)}</span></li>`;
   }).join("");
   return `<article class="foglio-a4">
     <div class="fa-testa">
@@ -3128,13 +3789,12 @@ function foglioHTML(f) {
     <h4>Il bambino o la bambina</h4>
     <table>${riga("Nome e cognome", `${d.nome} ${d.cognome}`)}${riga("Nato/a a", `${d.luogoNascita}, il ${dataIt(d.dataNascita)} (${etaBimbo(d.dataNascita)} anni a dicembre)`)}${riga("Codice fiscale", d.cf)}${riga("Residenza", d.stessaRes ? `${g.via}, ${g.comune}` : d.via)}${riga("Educatore dedicato", d.supporto)}${riga("Allergie, intolleranze, note", d.note)}</table>
     <h4>Laboratori scelti</h4>
-    <table>${f.scelte.filter(id => LAB[id]).map(id => riga(LAB[id].tag, `${LAB[id].nome} · ${LAB[id].luogo || ""}`)).join("")}</table>
+    <table>${f.scelte.filter(id => LAB[id]).map(id => { const ss = sessioneDi(f, id); return riga(LAB[id].tag, ss ? `${LAB[id].nome} · ${quandoS(ss)} · ${ss.dove}` : `${LAB[id].nome} · ${LAB[id].luogo || ""}`); }).join("")}</table>
     <h4>Persone che possono riprenderlo, oltre al genitore</h4>
     <table>${riga("Delegati al ritiro", sk.delegati || "Nessuno: solo chi firma")}</table>
-    <h4>Autorizzazioni e dichiarazioni</h4>
+    <h4>Dichiaro e autorizzo</h4>
     <ul class="fa-dich">${dich}</ul>
-    <div class="fa-firme"><div>Luogo e data</div><div>Firma del genitore o di chi ne fa le veci</div></div>
-    <div class="fa-firme"><div>Documento d'identità (tipo e numero)</div><div>Firma raccolta da (operatore di Nola Land)</div></div>
+    <div class="fa-firme"><div>Luogo e data</div><div>Firma del genitore o di chi ne fa le veci</div><div>Documento d'identità (tipo e numero)</div><div>Firma raccolta da (operatore di Nola Land)</div></div>
     <p class="fa-nota">Da firmare di persona al primo laboratorio, davanti a un operatore, mostrando un documento d'identità. Fino alla firma l'iscrizione resta in attesa.</p>
   </article>`;
 }
@@ -3184,7 +3844,7 @@ if (location.hash === "#iscrizione") { history.replaceState({ passo: FAM && FAM.
 
 /* barra in alto: diventa chiara dopo la foto */
 const top_ = $("top");
-const suFoto = () => top_.classList.toggle("scorsa", window.scrollY > (document.querySelector(".hero").offsetHeight - 80));
+const suFoto = () => { const r = document.querySelector(".hero").getBoundingClientRect(); top_.classList.toggle("scorsa", !(r.top <= 10 && r.bottom > 80)); };
 addEventListener("scroll", suFoto, { passive: true }); suFoto();
 
 /* schizzi di colore sul foglio della città invisibile */
@@ -3340,14 +4000,13 @@ icone();
 // gli otto gigli della piazza, da sinistra a destra: un laboratorio per giglio (gli id sono quelli di CONFIG.laboratori).
 // La Barca al centro porta tutti gli altri laboratori.
 // la Barca al centro della piazza è il laboratorio di questo id
-const BARCA_FIABA_LAB = "ambiente";
+const BARCA_FIABA_LAB = "api";
 // sulla Barca viaggiano anche questi laboratori, con il nome scritto sulla targhetta
 const BARCA_FIABA_ALTRI = [
-  { id: "archeo", nome: "Notte al Museo" },
-  { id: "api", nome: "Il castello di Cicala" },
-  { id: "riciclo", nome: "Laboratorio riciclo creativo" }
+  { id: "archeo", nome: "Centro storico di Nola" },
+  { id: "riciclo", nome: "Riciclo creativo" }
 ];
-const GIGLI_FIABA = ["ceramica", "cartapesta", "lettura", "musica", "teatro", "danza", "cinema", "cucina"];
+const GIGLI_FIABA = ["ceramica", "cartapesta", "lettura", "musica", "volley", "sculture", "cinema", "cucina"];
 // la frase scritta sulla parete di ogni bottega ("|" va a capo)
 const FRASI_FIABA = {
   ceramica: "Con le mani|si danno forma ai sogni",
@@ -3358,7 +4017,11 @@ const FRASI_FIABA = {
   danza: "Balla come se|nessuno ti guardasse",
   cinema: "Ciak! La tua storia|comincia adesso",
   cucina: "Il segreto della pizza?|Metterci il cuore",
+  volley: "Insieme si corre|più lontano",
+  riciclo: "Niente si butta,|tutto si trasforma",
+  sculture: "Da un blocco bianco|nasce un mondo",
   ambiente: "Il mondo si cura|un piccolo gesto alla volta",
+  api: "Il mondo si cura|un piccolo gesto alla volta",
   altro: "Ogni grande artista|è stato prima un bambino"
 };
 const PIAZZA_FIABA = {
@@ -3369,7 +4032,9 @@ const PIAZZA_FIABA = {
 };
 const BARCA_FIABA = {
   titolo: "La Barca",
-  frase: "Nella festa dei Gigli la Barca porta San Paolino che torna a Nola dal mare. Nella nostra fiaba porta il laboratorio dell'Ambiente e, con lui, Notte al Museo, Il castello di Cicala e il Laboratorio riciclo creativo."
+  nome: "Ambiente",          // il nome scritto sulla Barca
+  nomeLab: "Laboratorio delle api",   // la targhetta del primo laboratorio sulla Barca
+  frase: "Nella festa dei Gigli la Barca porta San Paolino che torna a Nola dal mare. Nella nostra fiaba porta l'Ambiente: il Laboratorio delle api, il Viaggio nel centro storico di Nola e il Riciclo creativo."
 };
 
 (() => {
@@ -3407,7 +4072,7 @@ const BARCA_FIABA = {
     // il bottone della voce: la piazza ha la registrazione, le altre pagine la voce del browser
     $f("pop-voce").hidden = !(p.audio || (window.speechSynthesis && window.SpeechSynthesisUtterance));
     try { disegnaTornaPiazza(p.id); } catch (e) {}
-    const etichetta = p.tipo === "lab" ? `Il giglio: ${LABS[p.id].tag} · ` : p.tipo === "barca" ? `La Barca: ${LABS[p.id].tag} · ` : "";
+    const etichetta = p.tipo === "lab" ? `Il giglio: ${LABS[p.id].tag} · ` : p.tipo === "barca" ? `La Barca: ${BARCA_FIABA.nome || LABS[p.id].tag} · ` : "";
     $f("pop-num").textContent = `${etichetta}pagina ${idx + 1} di ${N}`;
     $f("pop-titolo").textContent = p.titolo;
     $f("pop-frase").textContent = p.frase;
@@ -3489,7 +4154,7 @@ const BARCA_FIABA = {
   $f("pop-chiudi").addEventListener("click", chiudiLettura);
   velo.addEventListener("click", chiudiLettura);
   document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiLettura(); });
-  $f("pop-sr").innerHTML = `<p>Le pagine del libro</p>` + PAGINE.map((p, i) => `<button type="button" data-pagina-fiaba="${i}">${p.id ? LABS[p.id].tag : p.titolo}</button>`).join("");
+  $f("pop-sr").innerHTML = `<p>Le pagine del libro</p>` + PAGINE.map((p, i) => `<button type="button" data-pagina-fiaba="${i}">${p.tipo === "barca" ? `La Barca: ${BARCA_FIABA.nome || LABS[p.id].tag}` : p.id ? LABS[p.id].tag : p.titolo}</button>`).join("");
 
   let vaiA = n => { if (n < 0 || n >= N || n === idx) return; idx = n; scriviTesto(); };
   // le pagine visitate: "Indietro" torna alla pagina da cui si è arrivati (per esempio la piazza, se si è toccato un giglio)
@@ -3510,17 +4175,28 @@ const BARCA_FIABA = {
   function aggiornaVoglio() {
     const p = PAGINE[idx], b = $f("pop-luogo"), on = !!p.id && !!window.labScelto && window.labScelto(p.id);
     b.setAttribute("aria-pressed", on);
-    const t = b.querySelector(".z-testo"); if (t) t.textContent = on ? "Timbrato! (tocca per togliere)" : "Ci metto il mio timbro!";
     const sg = $f("pop-scegli"); sg.setAttribute("aria-pressed", on);
-    sg.querySelector(".ps-testo").textContent = on ? "Scelto!" : "Scegli!";
-    sg.querySelector(".ps-sotto").textContent = on ? "c'è il tuo timbro · tocca per togliere" : "tocca per mettere il tuo timbro";
+    const fc = figlioCorrente(), fuoriEta = !on && !!p.id && !!window.perEta && !window.perEta(p.id, fc);
+    const liberi = p.id && window.postiPerBimbo ? window.postiPerBimbo(p.id, fc) : null, finito = !on && !fuoriEta && liberi === 0;
+    sg.classList.toggle("finito", finito); b.classList.toggle("finito", finito);
+    const t = b.querySelector(".z-testo"); if (t) t.textContent = on ? "Timbrato! (tocca per togliere)" : fuoriEta ? `Non per la tua età (${window.etaLab(p.id)})` : finito ? "Sold out: i posti sono finiti" : "Ci metto il mio timbro!";
+    sg.classList.toggle("eta", fuoriEta);
+    // in basso a destra: i foglietti del calendario con il giorno (o i giorni) del laboratorio
+    const dt = $f("pop-date"), giorni = p.id && window.dateFiaba ? window.dateFiaba(p.id) : [];
+    dt.hidden = !giorni.length;
+    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${giorni.length > 1 ? (giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}"${giorni.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? '<span class="fg-ok">il tuo giorno</span>' : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
+    sg.querySelector(".ps-testo").textContent = on ? "Scelto!" : fuoriEta ? "Non per la tua età" : finito ? "Sold out" : "Scegli!";
+    sg.querySelector(".ps-sotto").textContent = on ? "c'è il tuo timbro · tocca per togliere" : fuoriEta ? `è per bambini di ${window.etaLab(p.id)}` : finito ? "i posti sono finiti" : liberi === null ? "tocca per mettere il tuo timbro" : `${liberi === 1 ? "resta 1 posto" : `restano ${liberi} posti`} · tocca per il timbro`;
     $f("pop-chips").querySelectorAll("[data-lab-fiaba]").forEach(c => c.setAttribute("aria-pressed", !!window.labScelto && window.labScelto(c.dataset.labFiaba)));
   }
   document.addEventListener("nolaland-scelte", aggiornaVoglio);
-  $f("pop-scegli").addEventListener("click", e => { e.stopPropagation(); const p = PAGINE[idx]; if (p.id && window.scegliLab) { window.scegliLab(p.id); aggiornaVoglio(); } });
+  document.addEventListener("nolaland-posti", aggiornaVoglio);
+  $f("pop-scegli").addEventListener("click", e => { e.stopPropagation(); const p = PAGINE[idx]; if (p.id && window.scegliLab) Promise.resolve(window.scegliLab(p.id)).then(aggiornaVoglio); });
   ["pointerdown", "mousedown", "touchstart"].forEach(t => $f("pop-scegli").addEventListener(t, e => e.stopPropagation(), { passive: true }));
-  $f("pop-luogo").addEventListener("click", () => { const p = PAGINE[idx]; if (p.id && window.scegliLab) { window.scegliLab(p.id); aggiornaVoglio(); } });
-  $f("pop-chips").addEventListener("click", e => { const b = e.target.closest("[data-lab-fiaba]"); if (b && window.scegliLab) { window.scegliLab(b.dataset.labFiaba); aggiornaVoglio(); } });
+  $f("pop-luogo").addEventListener("click", () => { const p = PAGINE[idx]; if (p.id && window.scegliLab) Promise.resolve(window.scegliLab(p.id)).then(aggiornaVoglio); });
+  $f("pop-date").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-giorno-fiaba]"), p = PAGINE[idx]; if (b && p.id && window.sceltaGiorno) Promise.resolve(window.sceltaGiorno(p.id, b.dataset.giornoFiaba)).then(aggiornaVoglio); });
+  ["pointerdown", "mousedown", "touchstart"].forEach(t => $f("pop-date").addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  $f("pop-chips").addEventListener("click", e => { const b = e.target.closest("[data-lab-fiaba]"); if (b && window.scegliLab) Promise.resolve(window.scegliLab(b.dataset.labFiaba)).then(aggiornaVoglio); });
   $f("pop-sr").addEventListener("click", e => { const b = e.target.closest("[data-pagina-fiaba]"); if (b) andareA(+b.dataset.paginaFiaba); });
   palco.addEventListener("keydown", e => {
     if (libroChiuso && (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); vaiA(0); return; }
@@ -3829,7 +4505,7 @@ const BARCA_FIABA = {
     fs(a, rett(w - .16, .03, .14, h - .06), "#cf2a1f", .02);
     testo(a, "Nola Land", w / 2, h / 2 + .03, h * .78, '"Caveat Brush", cursive', "#cf2a1f", w - .4);
   }
-  // la Barca: il disegno in ../img/barca.webp; se non si carica, quella disegnata nel codice
+  // la Barca: il disegno in img/barca.webp; se non si carica, quella disegnata nel codice
   let IMG_BARCA = null;
   function formaBarca(h) {
     if (IMG_BARCA) { const w = h * IMG_BARCA.naturalWidth / IMG_BARCA.naturalHeight; return { w, h, d: (a, ww, hh) => a.drawImage(IMG_BARCA, 0, 0, ww, hh) }; }
@@ -4395,7 +5071,10 @@ const BARCA_FIABA = {
     teatro: { cose: ["maschera", "stella", "maschera"], bimbi: ["festa", "festa"] },
     danza: { cose: ["regalo", "stella", "nota"], bimbi: ["festa", "festa"] },
     cinema: { cose: ["bobina", "ciak", "stella"], bimbi: ["festa", "festa"] },
-    cucina: { cose: ["pizza", "pizza", "pizza"], bimbi: ["festa", "festa"] }
+    cucina: { cose: ["pizza", "pizza", "pizza"], bimbi: ["festa", "festa"] },
+    volley: { cose: ["stella", "regalo", "stella"], bimbi: ["festa", "festa"] },
+    riciclo: { cose: ["regalo", "pennello", "regalo"], bimbi: ["pennello", "festa"] },
+    sculture: { cose: ["stella", "pennello", "regalo"], bimbi: ["pennello", "festa"] }
   };
   const BIMBI = [
     { pelle: "#f6c9a0", capelli: "#3d2414", veste: "#ec7c9a", gambe: "#3a3a5e", scarpe: "#5b3a22", stile: "lunghi" },
@@ -5004,14 +5683,14 @@ const BARCA_FIABA = {
       ...idGigli.map((id, i) => ({ w: .8, h: .4, x: XS[i], z: ZS[i] > 0 ? .72 : .14, o: .7 + i * .02, d: targa(LABS[id].tag, TINTE_GIGLI[i]), vai: paginaDi(id) })),
       ...(idBarca.length ? [
         { ...formaBarca(3.4), x: 0, z: .15, o: .8, vai: IDX_BARCA, anim: (m, t) => m.rotation.z = .015 * Math.sin(t * 1.1) },
-        { w: 1.1, h: .42, x: 0, z: .62, o: .9, d: targa(LABS[idBarca[0]].tag, "#2c7a57"), vai: IDX_BARCA }] : []),
+        { w: 1.1, h: .42, x: 0, z: .62, o: .9, d: targa(BARCA_FIABA.nome || LABS[idBarca[0]].tag, "#2c7a57"), vai: IDX_BARCA }] : []),
       { w: 1.0, h: 1.45, x: 3.3, z: 2.62, o: .9, scala: 1.05, d: palloncini, anim: (m, t) => m.rotation.z = .03 * Math.sin(t * 1.3) }
     ];
     if (pagina.tipo === "barca") return [
       { w: 7.8, h: 3.4, x: 0, z: -2.5, o: 0, d: mareConFrase(FRASI_FIABA[pagina.id] || FRASI_FIABA.altro) },
       { ...formaBarca(3.0), x: 0, z: -.9, o: .3, scala: 1.45, anim: (m, t) => { m.rotation.z = .03 * Math.sin(t * 1.1); m.position.y = m.userData.y0 + .05 * Math.sin(t * 1.3); } },
       { w: 8.2, h: .6, x: 0, z: .4, o: .6, d: onde, anim: (m, t) => m.position.x = .2 * Math.sin(t * .8) },
-      ...[{ id: pagina.id, nome: LABS[pagina.id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])].map((a, i) => ({
+      ...[{ id: pagina.id, nome: BARCA_FIABA.nomeLab || LABS[pagina.id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])].map((a, i) => ({
         w: 2.7, h: .5, x: i % 2 ? 1.5 : -1.5, z: i < 2 ? 1.15 : 1.95, o: .78 + i * .03,
         d: targa(a.nome, ["#2c7a57", "#7b5fc0", "#c47800", "#cf2a1f"][i % 4]), lab: a.id }))
     ];
