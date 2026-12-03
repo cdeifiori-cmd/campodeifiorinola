@@ -605,6 +605,9 @@ details .testo-info p{margin:0 0 8px}
 .contatti b svg{width:20px;height:20px}
 .contatti a{color:#fff}
 .piede{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;font-size:.88rem;color:#bfae97}
+.piede .link-admin{color:inherit;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
+.piede .link-admin:hover{color:#fff}
+.piede .link-admin svg{width:14px;height:14px}
 @media (max-width:760px){.contatti{grid-template-columns:1fr}}
 
 /* ---------- due siti dalla stessa pagina: genitori (normale) e ragazzi (data-sito="ragazzi") ---------- */
@@ -2007,6 +2010,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
     <div class="piede">
       <span>Associazione Campo dei Fiori ODV · Nola, dal 1993</span>
       <span>Progetto finanziato dal Comune di Nola · attività gratuite</span>
+      <a class="link-admin" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener"><i data-lucide="lock"></i>Area organizzatori</a>
     </div>
   </div>
 </footer>
@@ -5690,9 +5694,13 @@ const BARCA_FIABA = {
       { w: 7.8, h: 3.4, x: 0, z: -2.5, o: 0, d: mareConFrase(FRASI_FIABA[pagina.id] || FRASI_FIABA.altro) },
       { ...formaBarca(3.0), x: 0, z: -.9, o: .3, scala: 1.45, anim: (m, t) => { m.rotation.z = .03 * Math.sin(t * 1.1); m.position.y = m.userData.y0 + .05 * Math.sin(t * 1.3); } },
       { w: 8.2, h: .6, x: 0, z: .4, o: .6, d: onde, anim: (m, t) => m.position.x = .2 * Math.sin(t * .8) },
-      ...[{ id: pagina.id, nome: BARCA_FIABA.nomeLab || LABS[pagina.id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])].map((a, i) => ({
-        w: 2.7, h: .5, x: i % 2 ? 1.5 : -1.5, z: i < 2 ? 1.15 : 1.95, o: .78 + i * .03,
-        d: targa(a.nome, ["#2c7a57", "#7b5fc0", "#c47800", "#cf2a1f"][i % 4]), lab: a.id }))
+      // le targhette dei laboratori della Barca stanno tutte su una fila, una accanto all'altra, così nessuna copre l'altra
+      ...((tt) => tt.map((a, i) => {
+        const w = Math.min(2.7, 7.4 / tt.length - .15);
+        return {
+          w, h: .5, x: (i - (tt.length - 1) / 2) * (w + .15), z: .5, o: .78 + i * .03,
+          d: targa(a.nome, ["#2c7a57", "#7b5fc0", "#c47800", "#cf2a1f"][i % 4]), lab: a.id };
+      }))([{ id: pagina.id, nome: BARCA_FIABA.nomeLab || LABS[pagina.id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])])
     ];
     const id = pagina.id, tinta = TINTE_GIGLI[pagina.i], sp = SCENA_LAB[id] || { cose: ["stella", "stella", "stella"], bimbi: ["festa", "festa"] };
     return [
