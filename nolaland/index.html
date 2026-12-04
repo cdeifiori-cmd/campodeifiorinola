@@ -2095,38 +2095,38 @@ const CONFIG = {
       indovinello: "Dove si piantano i sogni verdi?", frase: "Alberi, piante e piccoli gesti per una città più verde." },
     { id: "archeo",     tag: "Centro storico", icona: "landmark", x: 720, y: 330, nome: "Viaggio nel centro storico di Nola", chi: "Meridies", luogo: "Meridies",
       indovinello: "Dove ogni strada racconta una storia antica?", frase: "Una passeggiata tra chiese, palazzi e piazze per scoprire i segreti della nostra città." },
-    { id: "api",        tag: "Api",        icona: "flower-2",     x: 330, y: 205, nome: "Laboratorio delle api", chi: "Il Papavero", luogo: "Campo dei Fiori, via Saviano 7",
+    { id: "api",        tag: "Api",        icona: "flower-2",     x: 330, y: 205, nome: "Laboratorio delle api", chi: "Associazione Il Papavero", luogo: "In cammino per la Collina di Cicala",
       indovinello: "Chi ronza in cima alla collina?", frase: "Chi vive in un alveare? Lo scopri da vicino, in sicurezza." },
-    { id: "cucina",     tag: "PizzaLab",     icona: "chef-hat",     x: 350, y: 640, nome: "Pizza Lab", chi: "Paolino Piatti", luogo: "Pizza Lab di Paolino Piatti",
+    { id: "cucina",     tag: "PizzaLab",     icona: "chef-hat",     x: 350, y: 640, nome: "Pizza Lab", chi: "Paolino Piatti", luogo: "Campo dei Fiori, via Saviano 7",
       indovinello: "Dove l'impasto diventa festa?", frase: "Le mani in pasta: impasta, condisci e inforna la tua pizza." },
-    { id: "riciclo",    tag: "Riciclo",    icona: "recycle",      x: 760, y: 130, nome: "Riciclo creativo", chi: "Gina Graziano", luogo: "Parrocchia di San Biagio",
+    { id: "riciclo",    tag: "Riciclo",    icona: "recycle",      x: 760, y: 130, nome: "Riciclo creativo", chi: "Gina Graziano", luogo: "Campo dei Fiori, via Saviano 7",
       indovinello: "Dove i rifiuti tornano a vivere?", frase: "Tappi, scatole e cartoni diventano giochi e opere d'arte." },
     { id: "danza",      tag: "Danza",      icona: "footprints",   x: 870, y: 170, nome: "Passi di danza con le canzoni di Natale", chi: "Luisa Albano", luogo: "Parrocchia di San Biagio",
       indovinello: "Dove i piedi imparano a cantare?", frase: "Passi e coreografie sulle canzoni di Natale." },
-    { id: "musica",     tag: "Musica",     icona: "music",        x: 775, y: 235, nome: "Musicoterapia", chi: "Le diverse abilità", luogo: "Parrocchia di San Biagio",
+    { id: "musica",     tag: "Musica",     icona: "music",        x: 775, y: 235, nome: "Musicoterapia", chi: "Le diverse abilità", luogo: "Campo dei Fiori, via Saviano 7",
       indovinello: "Dove l'aria si trasforma in ritmo?", frase: "Ritmo, voce e strumenti per stare bene insieme." },
     { id: "teatro",     tag: "Teatro",     icona: "drama",        x: 950, y: 245, nome: "Laboratorio di recitazione", chi: "Compagnia teatrale nolana Pipariello", luogo: "Compagnia Pipariello, via Marciano",
       indovinello: "Dove si diventa qualcun altro per una sera?", frase: "Sali sul palco: voci, maschere e personaggi." },
-    { id: "sculture",   tag: "Polistirolo", icona: "shapes",       x: 450, y: 420, nome: "Sculture in polistirolo", chi: "Campo dei Fiori", luogo: "Sede Campo dei Fiori, via Saviano 7",
+    { id: "sculture",   tag: "Polistirolo", icona: "shapes",       x: 450, y: 420, nome: "Sculture in polistirolo", chi: "John Aliperti", luogo: "Sede Campo dei Fiori, via Saviano 7",
       indovinello: "Dove un blocco bianco diventa un personaggio?", frase: "Tagli, incolli e colori il polistirolo: nasce la tua scultura." }
   ],
   // Il calendario in prima pagina. Ogni attività: [orario, attività, sede, laboratorio, età].
   // "laboratorio" è l'id di un laboratorio della fiaba (ceramica, cartapesta…): accanto all'attività compaiono i posti liberi,
   // che scendono man mano che i bambini lo scelgono. "età" (per esempio "6-10") divide i posti per fascia d'età.
-  // Scrivi "Da definire" se l'orario non c'è ancora.
+  // Il sesto valore, facoltativo, è chi cura l'attività ("a cura di …"). Scrivi "Da definire" se l'orario non c'è ancora.
   postiPerAttivita: 10,
   calendarioOcchiello: "21–30 dicembre 2026",
   calendarioTitolo: "Il calendario di Nola Land",
   calendarioNota: "Tutte le attività sono gratuite.",
   calendario: [
     { g: "lunedì", n: 21, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture"]] },
-    { g: "martedì", n: 22, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Laboratorio di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta"], ["17:00", "Lettura creativa", "Libreria Bibì e Cocò", "lettura"]] },
-    { g: "mercoledì", n: 23, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["15:30", "Officina in scena", "Sede Campo dei Fiori, via Saviano 7", "cinema"], ["16:00", "Viaggio nel centro storico di Nola", "Meridies", "archeo"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture"]] },
-    { g: "sabato", n: 26, cose: [["16:00", "Riciclo creativo", "Campo dei Fiori, via Saviano 7", "riciclo"], ["17:00", "Pizza Lab", "Campo dei Fiori, via Saviano 7", "cucina"]] },
-    { g: "domenica", n: 27, cose: [["10:00", "Laboratorio delle api", "Campo dei Fiori, via Saviano 7", "api"]] },
+    { g: "martedì", n: 22, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Laboratorio di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta", "", "John Aliperti e Leopoldo Santaniello"], ["17:00", "Lettura creativa", "Libreria Bibì e Cocò, corso Tommaso Vitale", "lettura"]] },
+    { g: "mercoledì", n: 23, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["15:30", "Officina in scena", "Sede Campo dei Fiori, via Saviano 7", "cinema"], ["16:00", "Viaggio nel centro storico di Nola", "Centro storico di Nola", "archeo", "", "associazione Meridies"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture", "", "John Aliperti"]] },
+    { g: "sabato", n: 26, cose: [["16:00", "Riciclo creativo", "Campo dei Fiori, via Saviano 7", "riciclo", "", "Gina Graziano"], ["17:00", "Pizza Lab", "Campo dei Fiori, via Saviano 7", "cucina", "", "Paolino Piatti"]] },
+    { g: "domenica", n: 27, cose: [["10:00", "Laboratorio delle api", "In cammino per la Collina di Cicala", "api", "", "associazione Il Papavero"]] },
     { g: "lunedì", n: 28, evidenza: "Tutti insieme!", cose: [["10:00", "Raduno degli iscritti al Nola Land per «Le cose che pensano»: realizza il tuo negozietto dell'usato", "Atrio del Comune"]] },
-    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica"], ["16:30", "Ceramica (primo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica"], ["17:30", "Ceramica (secondo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica"]] },
-    { g: "mercoledì", n: 30, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Corso di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta"], ["17:30", "Lettura creativa", "Libreria Bibì e Cocò", "lettura"]] }
+    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica", "", "Le diverse abilità"], ["16:30", "Ceramica (primo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica", "", "Le manine creative di Mate"], ["17:30", "Ceramica (secondo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica", "", "Le manine creative di Mate"]] },
+    { g: "mercoledì", n: 30, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Corso di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta", "", "Leopoldo Santaniello"], ["17:30", "Lettura creativa", "Libreria Bibì e Cocò, corso Tommaso Vitale", "lettura"]] }
   ]
 };
 
@@ -2717,7 +2717,7 @@ function disegnaCalendario() {
 $("giorni").innerHTML = CONFIG.calendario.map((d, i) => `
   <li class="giorno${d.evidenza ? " evidenza" : ""}"${d.evidenza ? ` data-evidenza="${esc(d.evidenza)}"` : ""} style="--c:${["var(--rosso)", "var(--blu)", "var(--verde)", "var(--lilla)", "#b0466a", "#a86200"][i % 6]}">
     <div class="data"><span class="n">${esc(d.n)}</span><span class="gg"><b>${esc(d.g.charAt(0).toUpperCase() + d.g.slice(1))}</b>dicembre</span></div>
-    <ul>${d.cose.map(([ora, cosa, dove, lab, fascia]) => { const k = `${lab}|${d.n}|${ora}`, p = lab ? postiLiberi(k) : null; return `<li${p !== null && p <= 0 ? ' class="esaurita"' : ""}><span class="ora${/^\d/.test(ora) ? "" : " ddd"}">${/^\d/.test(ora) ? esc(ora) : "da definire"}</span><b>${esc(cosa)}${p === null || p <= 0 ? "" : ` <span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}" title="${p <= 0 ? "Posti esauriti" : `Ancora ${p} posti liberi su ${CONFIG.postiPerAttivita || 10}`}">${testoPosti(p)}</span>`}</b><span class="dove"><i data-lucide="map-pin"></i>${esc(dove)}</span>${p !== null && p <= 0 ? `<span class="cartellino${giaFiniti.has(k) ? "" : (giaFiniti.add(k), " appena")}" role="img" aria-label="Sold out: posti esauriti"><b>Sold out</b><small>posti esauriti</small></span>` : ""}</li>`; }).join("")}</ul>
+    <ul>${d.cose.map(([ora, cosa, dove, lab, fascia, cura]) => { const k = `${lab}|${d.n}|${ora}`, p = lab ? postiLiberi(k) : null; return `<li${p !== null && p <= 0 ? ' class="esaurita"' : ""}><span class="ora${/^\d/.test(ora) ? "" : " ddd"}">${/^\d/.test(ora) ? esc(ora) : "da definire"}</span><b>${esc(cosa)}${p === null || p <= 0 ? "" : ` <span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}" title="${p <= 0 ? "Posti esauriti" : `Ancora ${p} posti liberi su ${CONFIG.postiPerAttivita || 10}`}">${testoPosti(p)}</span>`}</b>${cura ? `<span class="dove cura"><i data-lucide="user-round"></i>a cura di ${esc(cura)}</span>` : ""}<span class="dove"><i data-lucide="map-pin"></i>${esc(dove)}</span>${p !== null && p <= 0 ? `<span class="cartellino${giaFiniti.has(k) ? "" : (giaFiniti.add(k), " appena")}" role="img" aria-label="Sold out: posti esauriti"><b>Sold out</b><small>posti esauriti</small></span>` : ""}</li>`; }).join("")}</ul>
   </li>`).join("");
   if (window.lucide) icone();
 }
