@@ -2130,7 +2130,8 @@ const CONFIG = {
       // il testo della libreria, sotto la frase nel quadro della fiaba
       racconto: ["Nata a Nola nel 2017, Bibì & Cocò è una libreria indipendente specializzata nella letteratura per l’infanzia, fondata da Carmela Cassese e Stefania Stefanile. Luogo di incontro e di promozione culturale, propone letture animate, laboratori creativi, incontri con autori e attività teatrali, avvicinando i bambini al mondo dei libri e valorizzando la lettura come strumento di crescita, conoscenza e immaginazione."] },
     { id: "cinema",     tag: "Recitazione",     icona: "clapperboard", x: 1060, y: 330, nome: "Recitazione cinetelevisiva", chi: "Officine in Scena", luogo: "Officine in Scena, viale Francesco Napolitano",
-      indovinello: "Dove qualcuno grida «Ciak, si gira!»?", frase: "Davanti alla telecamera, come i veri attori." },
+      indovinello: "Dove qualcuno grida «Ciak, si gira!»?", frase: "Davanti alla telecamera, come i veri attori.",
+      racconto: ["Officine in Scena è una scuola di formazione artistica dedicata al cinema e alla recitazione. Attraverso lo studio della dizione, dell’interpretazione, della scrittura e della produzione audiovisiva, accompagna bambini, ragazzi e adulti alla scoperta delle proprie capacità espressive. Una vera e propria officina delle emozioni, nella quale coltivare il talento, la creatività e la fiducia nelle proprie potenzialità."] },
     { id: "volley",     tag: "Sport",      icona: "dumbbell",     sport: true,   x: 690, y: 590, nome: "Sport in palestra", chi: "Paolino Marotta", luogo: "Palestra Life Feel, via Stella 23",
       indovinello: "Dove si corre, si salta e si gioca in squadra?", frase: "Corse, salti e giochi di squadra: in palestra ci si muove e ci si diverte insieme.",
       // il testo della palestra, sotto la frase nel quadro della fiaba
@@ -2154,7 +2155,9 @@ const CONFIG = {
     { id: "teatro",     tag: "Teatro",     icona: "drama",        x: 950, y: 245, nome: "Laboratorio di recitazione", chi: "Compagnia teatrale nolana Pipariello", luogo: "Compagnia Pipariello, via Marciano",
       indovinello: "Dove si diventa qualcun altro per una sera?", frase: "Sali sul palco: voci, maschere e personaggi." },
     { id: "sculture",   tag: "Polistirolo", icona: "shapes",       x: 450, y: 420, nome: "Sculture in polistirolo", chi: "John Aliperti", luogo: "Sede Campo dei Fiori, via Saviano 7",
-      indovinello: "Dove un blocco bianco diventa un personaggio?", frase: "Tagli, incolli e colori il polistirolo: nasce la tua scultura." }
+      indovinello: "Dove un blocco bianco diventa un personaggio?", frase: "Tagli, incolli e colori il polistirolo: nasce la tua scultura.",
+      // il testo di John Aliperti, sotto la frase nel quadro della fiaba
+      racconto: ["Artista e scultore del territorio, coniuga abilità artigianale, ricerca espressiva e sensibilità verso le tematiche sociali e ambientali. Il laboratorio di scultura in polistirolo avvicina i bambini all’arte della modellazione tridimensionale, stimolando la manualità, la fantasia e la capacità di trasformare la materia in forme artistiche."] }
   ],
   // Il calendario in prima pagina. Ogni attività: [orario, attività, sede, laboratorio, età].
   // "laboratorio" è l'id di un laboratorio della fiaba (ceramica, cartapesta…): accanto all'attività compaiono i posti liberi,
@@ -2166,7 +2169,7 @@ const CONFIG = {
   calendarioNota: "Tutte le attività sono gratuite.",
   calendario: [
     { g: "lunedì", n: 21, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture"]] },
-    { g: "martedì", n: 22, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Laboratorio di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta", "", "John Aliperti e Leopoldo Santaniello"], ["17:00", "Lettura creativa", "Libreria Bibì e Cocò, corso Tommaso Vitale", "lettura"]] },
+    { g: "martedì", n: 22, cose: [["11:00", "Laboratorio di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta", "", "John Aliperti e Leopoldo Santaniello"], ["17:00", "Lettura creativa", "Libreria Bibì e Cocò, corso Tommaso Vitale", "lettura"]] },
     { g: "mercoledì", n: 23, cose: [["10:00", "Attività in palestra 6–10 anni", "Palestra Life Feel, via Stella 23", "volley", "6-10"], ["15:30", "Officina in scena", "Sede Campo dei Fiori, via Saviano 7", "cinema"], ["16:00", "Viaggio nel centro storico di Nola", "Centro storico di Nola", "archeo", "", "associazione Meridies"], ["17:00", "Sculture in polistirolo", "Sede Campo dei Fiori, via Saviano 7", "sculture", "", "John Aliperti"]] },
     { g: "sabato", n: 26, cose: [["16:00", "Riciclo creativo", "Campo dei Fiori, via Saviano 7", "riciclo", "", "Gina Graziano"], ["17:00", "Pizza Lab", "Campo dei Fiori, via Saviano 7", "cucina", "", "Paolino Piatti"]] },
     { g: "domenica", n: 27, cose: [["10:00", "Laboratorio delle api", "In cammino per la Collina di Cicala", "api", "", "associazione Il Papavero"]] },
@@ -4898,6 +4901,42 @@ const BARCA_FIABA = {
     libraia(cx + .36 * r, cy + .02 * r, .8 * r, "#4a2a1a", true, "#f6f3ec", "#cf2a1f", .07);
     fs(a, poli([[cx - .3 * r, cy + .85 * r], [cx, cy + .78 * r], [cx + .3 * r, cy + .85 * r], [cx + .3 * r, cy + 1.05 * r], [cx - .3 * r, cy + 1.05 * r]]), "#24508f", .02);
   }
+  // Polistirolo: John, capelli tirati all'indietro con gli occhiali da sole sulla testa, pizzetto, orecchino a cerchio, collanina
+  function ritrattoSculture(a, cx, cy, r) {
+    fs(a, cerchio(cx, cy, r), "#bfe3f2", 0);
+    [[-.6, -.5, .14], [.62, -.45, .1], [.5, .55, .08]].forEach(([x, y, k]) => fs(a, cerchio(cx + x * r, cy + y * r, k * r), "#ffffff", .012));
+    // spalle nude abbronzate
+    const corpo = P(); corpo.moveTo(cx - 1.05 * r, cy + 1.05 * r); corpo.quadraticCurveTo(cx - 1.0 * r, cy + .5 * r, cx - .2 * r, cy + .42 * r); corpo.lineTo(cx + .2 * r, cy + .42 * r);
+    corpo.quadraticCurveTo(cx + 1.0 * r, cy + .5 * r, cx + 1.05 * r, cy + 1.05 * r); corpo.closePath();
+    fs(a, corpo, "#d39b74", .03);
+    // la collanina
+    a.lineWidth = .025 * r; a.strokeStyle = "#2b2b2b"; a.setLineDash([.05 * r, .03 * r]); a.beginPath(); a.moveTo(cx - .2 * r, cy + .42 * r); a.quadraticCurveTo(cx, cy + .95 * r, cx + .22 * r, cy + .42 * r); a.stroke(); a.setLineDash([]);
+    // collo e viso
+    fs(a, rett(cx - .13 * r, cy + .16 * r, .26 * r, .3 * r), "#d9a27c", .02);
+    fs(a, ellisse(cx - .32 * r, cy - .02 * r, .06 * r, .1 * r), "#d9a27c", .02); fs(a, ellisse(cx + .32 * r, cy - .02 * r, .06 * r, .1 * r), "#d9a27c", .02);
+    a.lineWidth = .02 * r; a.strokeStyle = "#c9ccd0"; a.beginPath(); a.arc(cx + .33 * r, cy + .1 * r, .05 * r, 0, Math.PI * 2); a.stroke();
+    fs(a, ellisse(cx, cy - .02 * r, .3 * r, .4 * r), "#e2ad88", .03);
+    // capelli scuri tirati all'indietro, un po' brizzolati, con le ciocche ai lati
+    const ch = P(); ch.moveTo(cx - .34 * r, cy - .02 * r); ch.quadraticCurveTo(cx - .4 * r, cy - .48 * r, cx - .05 * r, cy - .56 * r);
+    ch.quadraticCurveTo(cx + .38 * r, cy - .56 * r, cx + .36 * r, cy - .02 * r); ch.quadraticCurveTo(cx + .3 * r, cy - .28 * r, cx + .18 * r, cy - .32 * r);
+    ch.quadraticCurveTo(cx, cy - .36 * r, cx - .2 * r, cy - .3 * r); ch.quadraticCurveTo(cx - .3 * r, cy - .22 * r, cx - .34 * r, cy - .02 * r); ch.closePath();
+    fs(a, ch, "#4a3a2e", .025);
+    a.lineWidth = .012 * r; a.strokeStyle = "#a99a8a"; a.beginPath(); for (const x of [-.18, -.06, .08, .2]) { a.moveTo(cx + x * r, cy - .33 * r); a.quadraticCurveTo(cx + (x + .02) * r, cy - .45 * r, cx + (x + .06) * r, cy - .52 * r); } a.stroke();
+    // gli occhiali da sole appoggiati sulla testa
+    for (const dx of [-.15, .15]) fs(a, ellisse(cx + dx * r, cy - .47 * r, .14 * r, .07 * r, dx > 0 ? .1 : -.1), "#1f2228", .02);
+    a.lineWidth = .02 * r; a.strokeStyle = "#1f2228"; a.beginPath(); a.moveTo(cx - .02 * r, cy - .5 * r); a.lineTo(cx + .02 * r, cy - .5 * r); a.stroke();
+    fs(a, ellisse(cx - .2 * r, cy - .5 * r, .04 * r, .015 * r, -.2), "rgba(255,255,255,.5)", 0);
+    // sopracciglia aggrottate, occhi socchiusi
+    a.lineWidth = .03 * r; a.strokeStyle = "#4a3a2e"; a.lineCap = "round"; a.beginPath();
+    a.moveTo(cx - .23 * r, cy - .14 * r); a.lineTo(cx - .06 * r, cy - .11 * r); a.moveTo(cx + .06 * r, cy - .11 * r); a.lineTo(cx + .23 * r, cy - .14 * r); a.stroke();
+    for (const ox of [-.14, .14]) { fs(a, ellisse(cx + ox * r, cy - .05 * r, .05 * r, .022 * r), "#fff", .01); fs(a, cerchio(cx + ox * r, cy - .05 * r, .02 * r), "#3a2a20", 0); }
+    a.lineWidth = .012 * r; a.strokeStyle = "#b67e5c"; a.beginPath(); a.moveTo(cx - .24 * r, cy - .01 * r); a.lineTo(cx - .2 * r, cy - .04 * r); a.moveTo(cx + .24 * r, cy - .01 * r); a.lineTo(cx + .2 * r, cy - .04 * r); a.stroke();
+    // naso, baffetti, bocca seria e pizzetto
+    a.lineWidth = .02 * r; a.strokeStyle = "#b67e5c"; a.beginPath(); a.moveTo(cx, cy - .02 * r); a.quadraticCurveTo(cx - .05 * r, cy + .1 * r, cx + .03 * r, cy + .11 * r); a.stroke();
+    fs(a, poli([[cx - .12 * r, cy + .18 * r], [cx, cy + .15 * r], [cx + .12 * r, cy + .18 * r], [cx, cy + .17 * r]]), "#6b5a4c", .01);
+    a.lineWidth = .02 * r; a.strokeStyle = "#9a5a48"; a.beginPath(); a.moveTo(cx - .08 * r, cy + .22 * r); a.lineTo(cx + .08 * r, cy + .22 * r); a.stroke();
+    fs(a, poli([[cx - .06 * r, cy + .27 * r], [cx + .06 * r, cy + .27 * r], [cx + .02 * r, cy + .4 * r], [cx - .02 * r, cy + .4 * r]]), "#8a7a6c", .012);
+  }
   // Sport: Paolino Marotta, capelli grigi a spazzola, occhiali da sole trasparenti con le lenti blu, gran sorriso, maglietta bianca
   function ritrattoSport(a, cx, cy, r) {
     fs(a, cerchio(cx, cy, r), "#c9a24a", 0);
@@ -5253,7 +5292,8 @@ const BARCA_FIABA = {
     lettura: { nome: "Bibì & Cocò", ritratto: ritrattoLettura },
     cartapesta: { nome: "Leopoldo", ritratto: ritrattoCartapesta },
     musica: { nome: "Tarsia", ritratto: ritrattoMusica },
-    volley: { nome: "Paolino Marotta", ritratto: ritrattoSport }
+    volley: { nome: "Paolino Marotta", ritratto: ritrattoSport },
+    sculture: { nome: "John", ritratto: ritrattoSculture }
   };
   // il medaglione su un piccolo cavalletto, con il nome sul nastro
   function medaglione(nome, ritratto, tinta) {
@@ -5345,6 +5385,40 @@ const BARCA_FIABA = {
     fs(a, poli([[cx - s * .12, top + s * .42], [cx + s * .1, top + s * .52], [cx - s * .12, top + s * .61]]), "#b01e2a", 0);
     fs(a, rett(.1, h - .32, w - .2, .27), "#fffaf0", .025);
     testo(a, "Le diverse abilità", w / 2, h - .18, .17, '"Caveat Brush", cursive', "#1f1712", w - .3);
+  }
+  // il pupazzo di neve di polistirolo, bianco, con sciarpa rossa e cappello
+  function pupazzoNeve(a, w, h) {
+    const cx = w / 2, b = h - .34, B = "#fbfdff";
+    fs(a, cerchio(cx, b - .42, .42), B, .03); fs(a, cerchio(cx, b - 1.0, .3), B, .03); fs(a, cerchio(cx, b - 1.42, .21), B, .03);
+    a.lineWidth = .04; a.strokeStyle = "#7a5030"; a.beginPath(); a.moveTo(cx - .28, b - 1.05); a.lineTo(cx - .62, b - 1.3); a.moveTo(cx + .28, b - 1.05); a.lineTo(cx + .6, b - 1.32); a.stroke();
+    fs(a, rett(cx - .24, b - 1.24, .48, .09), "#cf2a1f", .02); fs(a, rett(cx + .08, b - 1.2, .1, .3), "#cf2a1f", .02);
+    fs(a, cerchio(cx - .07, b - 1.47, .025), INK, 0); fs(a, cerchio(cx + .07, b - 1.47, .025), INK, 0);
+    fs(a, poli([[cx, b - 1.42], [cx + .2, b - 1.38], [cx, b - 1.37]]), "#f36b1c", .012);
+    a.lineWidth = .018; a.strokeStyle = INK; a.beginPath(); a.arc(cx, b - 1.4, .08, .5, Math.PI - .5); a.stroke();
+    [.92, 1.02].forEach(y => fs(a, cerchio(cx, b - y, .03), INK, 0)); [.5, .35].forEach(y => fs(a, cerchio(cx, b - y, .03), INK, 0));
+    fs(a, rett(cx - .17, b - 1.84, .34, .22), "#1f2228", .02); fs(a, rett(cx - .26, b - 1.64, .52, .05), "#1f2228", .02);
+    [[-.25, -.2], [.3, -.6], [-.4, -.9]].forEach(([x, y]) => fs(a, cerchio(cx + x, b + y, .025), "rgba(160,190,210,.6)", 0));
+    fs(a, rett(.1, h - .3, w - .2, .26), "#fffaf0", .025);
+    testo(a, "Il pupazzo di neve", w / 2, h - .17, .16, '"Caveat Brush", cursive', "#1f1712", w - .3);
+  }
+  // le statuine bianche di polistirolo: un gatto, una stella e un omino, con i segni del taglio
+  function statuineBianche(a, w, h) {
+    const b = h - .34, B = "#fbfdff", G = "rgba(150,175,195,.55)";
+    // l'omino
+    fs(a, rett(.25, b - .55, .3, .55), B, .025); fs(a, cerchio(.4, b - .72, .17), B, .025);
+    fs(a, cerchio(.35, b - .74, .02), "#9fb2c2", 0); fs(a, cerchio(.45, b - .74, .02), "#9fb2c2", 0);
+    // la stella
+    const st = P(); for (let k = 0; k < 10; k++) { const an = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? .14 : .32; st[k ? "lineTo" : "moveTo"](.95 + Math.cos(an) * rr, b - .72 + Math.sin(an) * rr); } st.closePath();
+    fs(a, st, B, .025); fs(a, rett(.92, b - .42, .06, .42), B, .02);
+    // il gatto seduto
+    const gt = P(); gt.moveTo(1.38, b); gt.quadraticCurveTo(1.3, b - .45, 1.48, b - .6); gt.lineTo(1.44, b - .82); gt.lineTo(1.55, b - .7); gt.lineTo(1.68, b - .7); gt.lineTo(1.78, b - .82);
+    gt.lineTo(1.75, b - .6); gt.quadraticCurveTo(1.92, b - .45, 1.84, b); gt.closePath(); fs(a, gt, B, .025);
+    a.lineWidth = .04; a.strokeStyle = INK; a.beginPath(); a.moveTo(1.84, b - .05); a.quadraticCurveTo(2.05, b - .1, 1.98, b - .35); a.stroke(); a.lineWidth = .025; a.strokeStyle = B; a.stroke();
+    fs(a, cerchio(1.56, b - .6, .02), "#9fb2c2", 0); fs(a, cerchio(1.66, b - .6, .02), "#9fb2c2", 0);
+    // i puntini del polistirolo
+    [[.3, -.2], [.48, -.4], [.95, -.9], [1.5, -.3], [1.7, -.15], [1.6, -.45]].forEach(([x, y]) => fs(a, cerchio(x, b + y, .018), G, 0));
+    fs(a, rett(.1, h - .3, w - .2, .26), "#fffaf0", .025);
+    testo(a, "Le statuine di polistirolo", w / 2, h - .17, .15, '"Caveat Brush", cursive', "#1f1712", w - .3);
   }
   // una nota musicale sola, colorata, per le note che volano sul tavolo della musica
   const notaSola = (c, doppia) => (a, w, h) => {
@@ -6171,6 +6245,9 @@ const BARCA_FIABA = {
         return out.map(({ x, z }, j) => ({ w: .42, h: .58, x: 0, z: .3, o: .55 + r() * .42, scala: 1.25, d: notaSola(COL[j % COL.length], j % 3 === 0), volo: { x, z, giro: (r() - .5) * 2.2 } }));
       })() : []),
       ...(id === "musica" ? [{ w: 1.7, h: 1.9, x: 3.0, y: .125, z: 2.93, o: .9, scala: .95, d: cuoreDiverseAbilita, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.3 + .8) }] : []),
+      ...(id === "sculture" ? [
+        { w: 1.5, h: 2.25, x: 3.0, y: .125, z: 2.93, o: .9, scala: .85, d: pupazzoNeve, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.3 + .8) },
+        { w: 2.2, h: 1.4, x: -3.0, y: .125, z: 2.93, o: .92, scala: .85, d: statuineBianche, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.2) }] : []),
       ...(id === "ceramica" ? [
         { w: 2.0, h: 1.75, x: 3.0, y: .125, z: 2.93, o: .9, scala: .85, d: culumbrine, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.3 + .8) },
         { w: 2.0, h: 1.75, x: -3.0, y: .125, z: 2.93, o: .92, scala: .85, d: culumbrine, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.2) }] : [])
