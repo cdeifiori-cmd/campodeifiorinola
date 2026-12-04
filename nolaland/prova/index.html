@@ -930,6 +930,8 @@ html[data-passo="fiaba"] footer{padding-bottom:110px}
 .pop-tasti .btn[disabled]{opacity:.35;cursor:default;box-shadow:none}
 .pop-tasti .btn.vuoto{--fg:var(--inchiostro)}
 .pop-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pop-racconto{border-top:2px dashed rgba(31,23,18,.25);padding-top:12px;font-size:.92rem;line-height:1.5;color:var(--inchiostro-2)}
+.pop-racconto p{margin:0 0 .7em}.pop-racconto p:last-child{margin:0}
 .pop-chip{border:0;border-radius:999px;padding:10px 15px;font:700 .98rem/1 var(--titolo);background:var(--c);color:var(--t);cursor:pointer;box-shadow:0 4px 10px -6px rgba(31,23,18,.5);transition:transform .25s var(--ease)}
 .pop-chip:hover{transform:translateY(-2px) rotate(-2deg)}
 .pop-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1763,6 +1765,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           <p class="pop-num" id="pop-num"></p>
           <h3 class="pop-titolo" id="pop-titolo"></h3>
           <p class="pop-frase" id="pop-frase"></p>
+          <div class="pop-racconto" id="pop-racconto" hidden></div>
           <button type="button" class="pop-voce" id="pop-voce" aria-pressed="false" hidden><i data-lucide="volume-2"></i><span id="pop-voce-testo">Ascolta</span></button>
           <div class="pop-chips" id="pop-chips" hidden></div>
         </div>
@@ -2095,7 +2098,10 @@ const CONFIG = {
   // indovinello: la domanda che i bambini leggono prima di svelare il luogo
   laboratori: [
     { id: "ceramica",   tag: "Ceramica",   icona: "amphora",      x: 255, y: 555, nome: "Manine creative", chi: "Mate", luogo: "Bottega di Mate, via Anfiteatro Laterizio",
-      indovinello: "Dove il fango impara a diventare vaso?", frase: "Impasta, modella e decora l'argilla come un vero vasaio." },
+      indovinello: "Dove il fango impara a diventare vaso?", frase: "Impasta, modella e decora l'argilla come un vero vasaio.",
+      // il testo di Mate, sotto la frase nel quadro della fiaba
+      racconto: ["C’è un solo posto a Nola dove l’arte da oltre 25 anni incontra la passione, l’amore, la creatività e soprattutto l’inclusività. Questo posto è di fianco allo storico mate_atelier, è il laboratorio delle maninecreative, aperto a chiunque dai 3 ai 99 anni.",
+        "mate da sempre organizza incontri collettivi e individuali, offrendo un’esperienza immersiva, terapeutica, divertente e sempre unica… ogni volta! Lavorare l’argilla richiede concentrazione, fisicità, precisione. Praticando questa attività si vincono le paure, le ansie, accantonando del tutto ogni altro pensiero. Le maninecreative di mate raccontano quello che le parole non potrebbero spiegare. Raccontano storie, emozioni, passioni… senza filtri, senza pregiudizi."] },
     { id: "cartapesta", tag: "Cartapesta", icona: "crown",        x: 800, y: 478, nome: "Cartapesta nolana", chi: "Bottega di Leopoldo Santaniello", luogo: "Bottega Santaniello, via Merliano",
       indovinello: "Dove la carta diventa gigante?", frase: "Carta, colla e pazienza: le statue nascono così, nella bottega di un maestro nolano." },
     { id: "lettura",    tag: "Lettura",    icona: "book-open",    x: 585, y: 165, nome: "Lettura creativa", chi: "Libreria Bibì & Cocò", luogo: "Libreria per bambini, corso Tommaso Vitale",
@@ -4155,6 +4161,8 @@ const BARCA_FIABA = {
     $f("pop-num").textContent = `${etichetta}pagina ${idx + 1} di ${N}`;
     $f("pop-titolo").textContent = p.titolo;
     $f("pop-frase").textContent = p.frase;
+    const rac = $f("pop-racconto"), rt = p.tipo === "lab" && LABS[p.id] && LABS[p.id].racconto;
+    rac.hidden = !rt; rac.innerHTML = rt ? [].concat(rt).map(t => `<p>${esc(t)}</p>`).join("") : "";
     $f("pop-piazza").hidden = idx === 0;
     $f("pop-casa").hidden = idx === 0;
     $f("pop-luogo").hidden = !p.id;
@@ -4395,6 +4403,67 @@ const BARCA_FIABA = {
       p.quadraticCurveTo(x + s * .32, y - s * .1, x + s * .14, y); p.lineTo(x - s * .14, y); p.quadraticCurveTo(x - s * .32, y - s * .1, x - s * .3, y - s * .5);
       p.quadraticCurveTo(x - s * .08, y - s * .78, x - s * .12, y - s); p.closePath();
       fs(a, p, c || "#c46a3a", .025); fs(a, rett(x - s * .27, y - s * .5, s * .54, s * .08), "#24508f", 0);
+    },
+    // una carta napoletana in cartapesta (seme a turno: coppe, denari, bastoni, spade)
+    carta(a, x, y, s, c, seme) {
+      const w = s * .62, hh = s * .95, x0 = x - w / 2, y0 = y - hh;
+      const k = seme !== undefined ? seme : Math.abs(Math.round(x * 7)) % 4;
+      const p = P(); p.roundRect ? p.roundRect(x0, y0, w, hh, s * .05) : p.rect(x0, y0, w, hh);
+      fs(a, p, "#efe9de", .025); fs(a, rett(x0 + w * .08, y0 + hh * .06, w * .84, hh * .88), "#e2d9c9", 0);
+      const cx = x, cy = y0 + hh * .5, r = s * .2;
+      if (k === 0) {        // coppe
+        const cp = P(); cp.moveTo(cx - r, cy - r * .9); cp.quadraticCurveTo(cx - r, cy + r * .3, cx, cy + r * .35); cp.quadraticCurveTo(cx + r, cy + r * .3, cx + r, cy - r * .9); cp.closePath();
+        fs(a, cp, "#f5c518", .02); fs(a, rett(cx - r, cy - r * .55, r * 2, r * .3), "#cf2a1f", 0); fs(a, rett(cx - r, cy - r * .2, r * 2, r * .22), "#24508f", 0);
+        fs(a, rett(cx - r * .12, cy + r * .35, r * .24, r * .5), "#f5c518", .015); fs(a, ellisse(cx, cy + r * .9, r * .55, r * .14), "#cf2a1f", .015);
+      } else if (k === 1) { // denari
+        fs(a, cerchio(cx, cy, r * 1.05), "#f5c518", .02); fs(a, cerchio(cx, cy, r * .7), "#cf2a1f", .015); fs(a, cerchio(cx, cy, r * .35), "#2c7a57", .012);
+      } else if (k === 2) { // bastoni
+        a.save(); a.translate(cx, cy); a.rotate(-.5);
+        fs(a, rett(-r * .18, -r * 1.3, r * .36, r * 2.6), "#cf2a1f", .02); fs(a, ellisse(0, -r * 1.3, r * .3, r * .22), "#2c7a57", .015); fs(a, rett(-r * .2, r * .3, r * .4, r * .15), "#f5c518", 0);
+        a.restore();
+      } else {              // spade
+        a.save(); a.translate(cx, cy); a.rotate(.5);
+        fs(a, poli([[0, -r * 1.4], [r * .16, -r * .3], [-r * .16, -r * .3]]), "#a9d6d8", .015); fs(a, rett(-r * .55, -r * .32, r * 1.1, r * .16), "#f5c518", .012);
+        fs(a, rett(-r * .1, -r * .16, r * .2, r * .8), "#cf2a1f", .012); fs(a, cerchio(0, r * .72, r * .14), "#24508f", .01);
+        a.restore();
+      }
+    },
+    // uno schiaccianoci in cartapesta: cappello rosso alto, giacca rossa, pantaloni verdi, stivali neri, base dorata
+    schiaccianoci(a, x, y, s) {
+      const G = "#d9a21b";
+      fs(a, rett(x - s * .14, y - s * .1, s * .28, s * .1), G, .02);
+      fs(a, rett(x - s * .1, y - s * .24, s * .085, s * .14), "#151515", .015); fs(a, rett(x + s * .015, y - s * .24, s * .085, s * .14), "#151515", .015);
+      fs(a, rett(x - s * .1, y - s * .42, s * .2, s * .19), "#2c7a57", .015);
+      fs(a, rett(x - s * .17, y - s * .66, s * .07, s * .26), "#cf2a1f", .015); fs(a, rett(x + s * .1, y - s * .66, s * .07, s * .26), "#cf2a1f", .015);
+      fs(a, cerchio(x - s * .135, y - s * .39, s * .04), G, .01); fs(a, cerchio(x + s * .135, y - s * .39, s * .04), G, .01);
+      fs(a, rett(x - s * .11, y - s * .68, s * .22, s * .27), "#cf2a1f", .018);
+      fs(a, rett(x - s * .11, y - s * .44, s * .22, s * .025), "#151515", 0);
+      [.62, .56, .5].forEach(k => fs(a, rett(x - s * .06, y - s * k, s * .12, s * .014), G, 0));
+      fs(a, rett(x - s * .17, y - s * .7, s * .08, s * .05), G, .01); fs(a, rett(x + s * .09, y - s * .7, s * .08, s * .05), G, .01);
+      fs(a, ellisse(x, y - s * .76, s * .1, s * .09, 0), "#f9fafb", .015);
+      fs(a, rett(x - s * .07, y - s * .86, s * .14, s * .12), "#f2c9a8", .015);
+      fs(a, cerchio(x - s * .045, y - s * .79, s * .015), "#e88a9a", 0); fs(a, cerchio(x + s * .045, y - s * .79, s * .015), "#e88a9a", 0);
+      fs(a, cerchio(x - s * .03, y - s * .83, s * .01), "#151515", 0); fs(a, cerchio(x + s * .03, y - s * .83, s * .01), "#151515", 0);
+      fs(a, ellisse(x, y - s * .78, s * .055, s * .014, 0), "#151515", 0);
+      fs(a, rett(x - s * .085, y - s * 1.06, s * .17, s * .2), "#cf2a1f", .018); fs(a, rett(x - s * .09, y - s * .88, s * .18, s * .03), G, .01);
+      fs(a, poli([[x, y - s * 1.03], [x + s * .025, y - s * .97], [x - s * .025, y - s * .97]]), G, 0);
+    },
+    // una culumbrina di Mate: veste a campana colorata, testa nera lucida con due orecchie tonde, colatura nera sulle spalle
+    culumbrina(a, x, y, s, c) {
+      const v = P(); v.moveTo(x - s * .08, y - s * .66); v.lineTo(x + s * .08, y - s * .66);
+      v.quadraticCurveTo(x + s * .1, y - s * .3, x + s * .17, y - s * .02); v.quadraticCurveTo(x, y + s * .03, x - s * .17, y - s * .02);
+      v.quadraticCurveTo(x - s * .1, y - s * .3, x - s * .08, y - s * .66); v.closePath();
+      fs(a, v, c, .022);
+      fs(a, rett(x - s * .1, y - s * .67, s * .2, s * .05), c, .018);
+      const sp = P(); sp.moveTo(x - s * .085, y - s * .67); sp.quadraticCurveTo(x - s * .09, y - s * .76, x - s * .05, y - s * .78); sp.lineTo(x + s * .05, y - s * .78);
+      sp.quadraticCurveTo(x + s * .09, y - s * .76, x + s * .085, y - s * .67);
+      sp.lineTo(x + s * .05, y - s * .63); sp.lineTo(x + s * .03, y - s * .67); sp.lineTo(x - s * .02, y - s * .6); sp.lineTo(x - s * .05, y - s * .67); sp.closePath();
+      fs(a, sp, "#151515", 0);
+      fs(a, rett(x + s * .035, y - s * .6, s * .012, s * .14), "#151515", 0);
+      fs(a, cerchio(x - s * .065, y - s * .985, s * .035), "#151515", .012); fs(a, cerchio(x + s * .065, y - s * .985, s * .035), "#151515", .012);
+      fs(a, ellisse(x, y - s * .88, s * .085, s * .095, 0), "#151515", .015);
+      fs(a, ellisse(x - s * .03, y - s * .91, s * .018, s * .03, -.4), "rgba(255,255,255,.75)", 0);
+      fs(a, rett(x - s * .07, y - s * .5, s * .015, s * .4), "rgba(255,255,255,.35)", 0);
     },
     libro(a, x, y, s, c) { fs(a, rett(x - s * .2, y - s, s * .4, s), c || "#cf2a1f", .025); fs(a, rett(x - s * .2, y - s * .8, s * .4, s * .08), "#ffd27a", 0); fs(a, rett(x - s * .2, y - s * .3, s * .4, s * .08), "#ffd27a", 0); },
     nota(a, x, y, s) { fs(a, rett(x + s * .1, y - s, s * .07, s * .82), INK, 0); fs(a, ellisse(x, y - s * .18, s * .16, s * .12, -.4), INK, 0); fs(a, poli([[x + s * .1, y - s], [x + s * .38, y - s * .82], [x + s * .38, y - s * .7], [x + s * .17, y - s * .84]]), INK, 0); },
@@ -5056,6 +5125,28 @@ const BARCA_FIABA = {
       testo(a, nome, w / 2, .73, .48, '"Caveat Brush", cursive', tinta, tw - .3);
     };
   }
+  // le carte napoletane in cartapesta, sparse come sul tavolo della bottega
+  function carteSparse(a, w, h) {
+    [[.4, h - .36, -.22, 0], [.95, h - .5, .1, 1], [1.5, h - .34, -.08, 2], [2.03, h - .48, .2, 3]].forEach(([x, y, r, k]) => {
+      a.save(); a.translate(x, y); a.rotate(r); OGG.carta(a, 0, 0, .85, undefined, k); a.restore();
+    });
+    fs(a, rett(.15, h - .3, w - .3, .26), "#fffaf0", .025);
+    testo(a, "Le carte in cartapesta", w / 2, h - .17, .16, '"Caveat Brush", cursive', "#1f1712", w - .4);
+  }
+  // gli schiaccianoci in cartapesta
+  function schiaccianoci(a, w, h) {
+    OGG.schiaccianoci(a, .5, h - .32, 1.45); OGG.schiaccianoci(a, 1.2, h - .32, 1.2);
+    fs(a, rett(.1, h - .3, w - .2, .26), "#fffaf0", .025);
+    testo(a, "Gli schiaccianoci", w / 2, h - .17, .16, '"Caveat Brush", cursive', "#1f1712", w - .3);
+  }
+  // le culumbrine di Mate, in fila come nella foto, con il cartellino
+  function culumbrine(a, w, h) {
+    const base = h - .32;
+    [[.32, .95, "#e3241b"], [.68, 1.25, "#f36b1c"], [1.0, .7, "#8e5bb5"], [1.32, 1.25, "#f5c518"], [1.68, .95, "#a9d6d8"]]
+      .forEach(([x, s, c]) => OGG.culumbrina(a, x, base, s, c));
+    fs(a, rett(.15, h - .3, w - .3, .26), "#fffaf0", .025);
+    testo(a, "Le culumbrine di Mate", w / 2, h - .17, .17, '"Caveat Brush", cursive', "#1f1712", w - .4);
+  }
   const CENTRI = {
     ceramica(a, w, h) {
       fs(a, rett(.3, h - .7, w - .6, .1), "#a5703f", .03); fs(a, rett(.45, h - .6, .12, .6), "#8a5a2b", .025); fs(a, rett(w - .57, h - .6, .12, .6), "#8a5a2b", .025);
@@ -5145,7 +5236,7 @@ const BARCA_FIABA = {
   }
   const SCENA_LAB = {
     ceramica: { cose: ["vaso", "vaso", "pennello"], bimbi: ["pennello", "festa"] },
-    cartapesta: { cose: ["maschera", "corona", "pennello"], bimbi: ["pennello", "festa"] },
+    cartapesta: { cose: ["carta", "schiaccianoci", "carta"], bimbi: ["pennello", "festa"] },
     lettura: { cose: ["libro", "libro", "libro"], bimbi: ["libro", "festa"] },
     musica: { cose: ["nota", "tamburo", "nota"], bimbi: ["chitarra", "festa"] },
     teatro: { cose: ["maschera", "stella", "maschera"], bimbi: ["festa", "festa"] },
@@ -5786,7 +5877,12 @@ const BARCA_FIABA = {
         ? { w: 1.6, h: 2.3, x: -2.65, z: .45, o: .6, scala: 1.5, d: medaglione(FORMATORI[id].nome, FORMATORI[id].ritratto, tinta), lab: id, anim: (m, t) => m.rotation.z = .015 * Math.sin(t * 1.1) }
         : { w: 1.0, h: 1.65, x: -2.85, z: .6, o: .6, scala: 1.3, d: bimbo(bimboDi(pagina.i, 0), sp.bimbi[0]), anim: (m, t) => m.position.y = m.userData.y0 + Math.max(0, Math.sin(t * 2.2)) * .06 },
       { w: 1.0, h: 1.65, x: 2.85, z: .6, o: .65, scala: 1.3, d: bimbo(bimboDi(pagina.i, 1), sp.bimbi[1]), anim: (m, t) => m.position.y = m.userData.y0 + Math.max(0, Math.sin(t * 2.2 + 1.6)) * .06 },
-      { w: 3.2, h: 1.3, x: 0, z: 1.8, o: .85, scala: 1.5, d: tavolino(sp.cose, tinta, pagina.i) }
+      { w: 3.2, h: 1.3, x: 0, z: 1.8, o: .85, scala: 1.5, d: tavolino(sp.cose, tinta, pagina.i) },
+      ...(id === "cartapesta" ? [
+        { w: 2.4, h: 1.5, x: -2.2, z: 2.4, o: .88, scala: 1.15, d: carteSparse, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.2) },
+        { w: 1.7, h: 1.9, x: 2.3, z: 2.4, o: .92, scala: 1.25, d: schiaccianoci, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.3 + .8) }
+      ] : []),
+      ...(id === "ceramica" ? [{ w: 2.0, h: 1.75, x: 2.25, z: 2.4, o: .9, scala: 1.3, d: culumbrine, anim: (m, t) => m.rotation.z = .012 * Math.sin(t * 1.3 + .8) }] : [])
     ];
   }
 
