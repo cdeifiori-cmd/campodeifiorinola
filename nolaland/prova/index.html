@@ -1524,7 +1524,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           <form id="f-figlio" novalidate>
             <div class="campi2">
               <label><span class="con-n"><span class="guida-n" data-n="1" aria-hidden="true"><b>1</b></span>Nome del bambino o della bambina</span><input id="fg-nome" autocomplete="off" required placeholder="Per esempio: Marco"></label>
-              <label><span class="con-n"><span class="guida-n" data-n="2" aria-hidden="true"><b>2</b></span>Data di nascita</span><input id="fg-nascita" type="date"></label>
+              <label><span class="con-n"><span class="guida-n" data-n="2" aria-hidden="true"><b>2</b></span>Data di nascita</span><input id="fg-nascita" type="date" aria-describedby="fg-eta-avviso"><span class="errore" id="fg-eta-avviso" role="alert" style="margin:6px 0 0;font-size:.95rem"></span></label>
             </div>
             <div>
               <h3 class="con-n" style="margin:10px 0 4px"><span class="guida-n" data-n="3" aria-hidden="true"><b>3</b></span>Ora scegli il tuo timbro: disegno e colore</h3>
@@ -3188,6 +3188,12 @@ function battiTimbro(t) {
   const v = document.createElement("div"); v.className = "timbro-volante"; v.innerHTML = timbroHTML(t, 180);
   document.body.appendChild(v); icone(); setTimeout(() => v.remove(), 1600);
 }
+function avvisoEta(nascita, nome) {
+  const a = etaBimbo(nascita);
+  if (!nascita || isNaN(a) || (a >= CONFIG.etaMin && a <= CONFIG.etaMax)) return "";
+  const chi = nome ? nome : "il bambino";
+  return a < 0 ? "Controlla la data di nascita: è nel futuro." : `Non si può iscrivere: Nola Land è per bambini e ragazzi dai ${CONFIG.etaMin} ai ${CONFIG.etaMax} anni, e a dicembre ${chi} avrà ${a} ${a === 1 ? "anno" : "anni"}. Controlla la data di nascita.`;
+}
 function etaBimbo(nascita) {
   const r = new Date(CONFIG.dataRiferimento), n = new Date(nascita);
   if (isNaN(n)) return NaN;
@@ -3541,7 +3547,7 @@ DISEGNA.figlio = () => {
     disegno: DISEGNI.filter(d => !presi.has(d))[Math.floor(Math.random() * 8)] || DISEGNI.find(d => !presi.has(d)),
     colore: INK_TIMBRO[FAM.figli.length % INK_TIMBRO.length][0], iniziali: "", rot: -10 + Math.round(Math.random() * 8)
   };
-  $("fg-iniziali").value = bozza.iniziali; $("fg-errore").textContent = "";
+  $("fg-iniziali").value = bozza.iniziali; $("fg-errore").textContent = ""; $("fg-eta-avviso").textContent = "";
   timbroScelto = !!f;
   disegnaBozza(false);
   guidaFiglio();
@@ -3564,6 +3570,7 @@ $("fg-nome").addEventListener("input", () => {
 $("fg-iniziali").addEventListener("input", e => { e.target.dataset.toccate = "1"; bozza.iniziali = e.target.value.toUpperCase().replace(/[^A-ZÀ-Ü]/g, "").slice(0, 3); const ti = $("fg-anteprima").querySelector(".t-iniz"); if (ti) ti.textContent = bozza.iniziali; });
 $("fg-disegni").addEventListener("click", e => { const b = e.target.closest("[data-disegno]"); if (!b || b.disabled) return; bozza.disegno = b.dataset.disegno; timbroScelto = true; disegnaBozza(true); guidaFiglio(); });
 $("fg-inchiostri").addEventListener("click", e => { const b = e.target.closest("[data-colore]"); if (!b) return; bozza.colore = b.dataset.colore; timbroScelto = true; disegnaBozza(true); guidaFiglio(); });
+$("fg-nascita").addEventListener("change", () => { const t = avvisoEta($("fg-nascita").value, $("fg-nome").value.trim()); $("fg-eta-avviso").textContent = t; if (!t) $("fg-errore").textContent = ""; });
 $("f-figlio").addEventListener("submit", e => {
   e.preventDefault();
   const nascita = $("fg-nascita").value, err = $("fg-errore");
@@ -3573,7 +3580,8 @@ $("f-figlio").addEventListener("submit", e => {
   if (!figlioInModifica && FAM.figli.length >= MAX_FIGLI) { err.textContent = `Si possono iscrivere al massimo ${MAX_FIGLI} bambini per famiglia. Per iscriverne di più chiama gli organizzatori al ${CONFIG.contatti.telefono}.`; return; }
   const a = etaBimbo(nascita);
   if (!nascita || isNaN(a)) { err.textContent = "Scrivi la data di nascita."; return; }
-  if (a < CONFIG.etaMin || a > CONFIG.etaMax) { err.textContent = `Nola Land è per bambini e ragazzi dai ${CONFIG.etaMin} ai ${CONFIG.etaMax} anni: a dicembre ${nome} avrà ${a} anni.`; return; }
+  const fuori = avvisoEta(nascita, nome);
+  if (fuori) { err.textContent = fuori; $("fg-eta-avviso").textContent = fuori; $("fg-nascita").focus(); return; }
   if (!bozza.iniziali) bozza.iniziali = $("fg-nome").value.trim() ? iniziali(nome) : `F${posto + 1}`;
   if (FAM.figli.some(f => f.id !== figlioInModifica && f.timbro.disegno === bozza.disegno)) { err.textContent = "Questo disegno lo ha già scelto un fratello o una sorella: scegline un altro."; return; }
   const f = FAM.figli.find(x => x.id === figlioInModifica);
@@ -3753,7 +3761,7 @@ function controllaScheda(sk) {
     if (!d.luogoNascita) segnaErr(q("luogoNascita"), "Scrivi il luogo di nascita.");
     const a = etaBimbo(d.dataNascita);
     if (!d.dataNascita || isNaN(a)) segnaErr(q("dataNascita"), "Scrivi la data di nascita.");
-    else if (a < CONFIG.etaMin || a > CONFIG.etaMax) segnaErr(q("dataNascita"), `Nola Land è dai ${CONFIG.etaMin} ai ${CONFIG.etaMax} anni.`);
+    else if (a < CONFIG.etaMin || a > CONFIG.etaMax) segnaErr(q("dataNascita"), avvisoEta(d.dataNascita, d.nome));
     if (!RE_CF.test(d.cf)) segnaErr(q("cf"), "Controlla il codice fiscale: 16 caratteri.");
     else if (cfVisti.has(d.cf)) segnaErr(q("cf"), "Questo codice fiscale è già scritto sopra.");
     cfVisti.add(d.cf);
