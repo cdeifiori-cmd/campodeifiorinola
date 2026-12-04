@@ -1388,6 +1388,24 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
 /* fiaba: in basso a destra i foglietti del calendario con il giorno del laboratorio */
 .pop-date{position:absolute;right:2.5%;bottom:4%;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto}
 .pop-date[hidden]{display:none}
+/* la Barca: un "Scegli!" sotto ogni laboratorio e, a destra, i giorni dei tre laboratori */
+.pop-scegli-barca{position:absolute;inset:auto 0 4.5% 0;height:0;z-index:3}
+.pop-scegli-barca[hidden]{display:none}
+html:not([data-passo="fiaba"]) .pop-scegli-barca{display:none}
+html[data-passo="fiaba"] .pop-scegli-barca{bottom:96px}
+html .pop-scegli-barca .pop-scegli{bottom:0;padding:5px 16px 5px 10px;column-gap:7px}
+.pop-scegli-barca .pop-scegli .ps-testo{font-size:clamp(1.1rem,1.6vw,1.45rem)}
+.pop-scegli-barca .pop-scegli .ps-sotto{font-size:.62rem;max-width:150px}
+.pop-scegli-barca .pop-scegli svg{width:20px;height:20px}
+.pop-scegli-barca.piegato .pop-scegli{transform:translateX(-50%) perspective(500px) rotateX(-90deg);opacity:0;pointer-events:none;transition:transform .35s ease-in,opacity .3s ease-in}
+.pd-gruppi{display:flex;gap:6px;align-items:flex-end}
+.pop-date.barca .foglietto{width:clamp(62px,4.8vw,78px);padding:10px 3px 6px}
+.pop-date.barca .foglietto .fg-n{font-size:clamp(1.8rem,2.4vw,2.4rem)}
+.pop-date.barca .foglietto .fg-gg{font-size:.66rem}
+.pop-date.barca .foglietto .fg-ora{font-size:.74rem}
+.pop-date.barca .pd-lab{max-width:80px;font-size:.62rem;padding:3px 6px}
+.pd-gruppo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pd-lab{margin:0;max-width:112px;text-align:center;font:800 .72rem/1.15 var(--titolo);color:#fff;background:var(--c);padding:4px 8px;border-radius:999px;border:2px solid #fff;box-shadow:0 3px 8px -4px rgba(0,0,0,.5)}
 html:not([data-passo="fiaba"]) .pop-date{display:none}
 .pd-titolo{max-width:225px;text-align:right;margin:0;font:400 1.15rem/1 var(--pennello);color:var(--inchiostro);background:#fffaf0;padding:4px 10px;border-radius:8px;box-shadow:0 4px 10px -6px rgba(0,0,0,.5);rotate:-2deg}
 .pd-fogli{display:flex;gap:10px}
@@ -1778,6 +1796,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <canvas id="pop-canvas" aria-hidden="true"></canvas>
         <p class="pop-tocca" id="pop-tocca" aria-hidden="true"><i data-lucide="mouse-pointer-click"></i><span id="pop-tocca-testo">Tocca un giglio o la Barca · trascina per girare il libro</span></p>
         <button type="button" class="pop-scegli" id="pop-scegli" hidden aria-pressed="false"><i data-lucide="stamp"></i><span class="ps-testo">Scegli!</span><small class="ps-sotto">tocca per mettere il tuo timbro</small></button>
+        <div class="pop-scegli-barca" id="pop-scegli-barca" hidden></div>
         <div class="pop-date" id="pop-date" hidden></div>
         <button type="button" class="pop-casa" id="pop-casa" hidden><i data-lucide="landmark"></i><span>Torna in piazza</span></button>
         <p class="pop-ripiego" id="pop-ripiego" hidden>Su questo dispositivo il libro in 3D non si apre, ma la fiaba si legge qui accanto.</p>
@@ -4092,8 +4111,8 @@ icone();
 const BARCA_FIABA_LAB = "api";
 // sulla Barca viaggiano anche questi laboratori, con il nome scritto sulla targhetta
 const BARCA_FIABA_ALTRI = [
-  { id: "archeo", nome: "Centro storico di Nola" },
-  { id: "riciclo", nome: "Riciclo creativo" }
+  { id: "archeo", nome: "Centro storico di Nola", cura: "Meridies" },
+  { id: "riciclo", nome: "Riciclo creativo", cura: "Gina Graziano" }
 ];
 const GIGLI_FIABA = ["ceramica", "cartapesta", "lettura", "musica", "volley", "sculture", "cinema", "cucina"];
 // la frase scritta sulla parete di ogni bottega ("|" va a capo)
@@ -4122,8 +4141,9 @@ const PIAZZA_FIABA = {
 const BARCA_FIABA = {
   titolo: "La Barca",
   nome: "Ambiente",          // il nome scritto sulla Barca
-  nomeLab: "Laboratorio delle api",   // la targhetta del primo laboratorio sulla Barca
-  frase: "Nella festa dei Gigli la Barca porta San Paolino che torna a Nola dal mare. Nella nostra fiaba porta l'Ambiente: il Laboratorio delle api, il Viaggio nel centro storico di Nola e il Riciclo creativo."
+  nomeLab: "La collina di Cicala",   // la targhetta del primo laboratorio sulla Barca
+  cura: "Il Papavero",               // chi lo cura, scritto sotto la targhetta (per gli altri: "cura" in BARCA_FIABA_ALTRI)
+  frase: "Nella festa dei Gigli la Barca porta San Paolino che torna a Nola dal mare. Nella nostra fiaba porta l'Ambiente: la Collina di Cicala, il Viaggio nel centro storico di Nola e il Riciclo creativo."
 };
 
 (() => {
@@ -4133,7 +4153,7 @@ const BARCA_FIABA = {
   const LABS = typeof LAB !== "undefined" ? LAB : {};
   const idGigli = GIGLI_FIABA.filter(id => LABS[id]).slice(0, 8);
   const idBarca = LABS[BARCA_FIABA_LAB] && !idGigli.includes(BARCA_FIABA_LAB) ? [BARCA_FIABA_LAB] : [];
-  const paginaBarca = () => { const l = LABS[idBarca[0]]; return { tipo: "barca", id: idBarca[0], titolo: l.nome, frase: `${BARCA_FIABA.frase} ${l.frase || ""} Con ${l.chi}.` }; };
+  const paginaBarca = () => { const l = LABS[idBarca[0]]; return { tipo: "barca", id: idBarca[0], titolo: BARCA_FIABA.nomeLab || l.nome, frase: `${BARCA_FIABA.frase} ${l.frase || ""} Con ${l.chi}.` }; };
   const PAGINE = [
     { tipo: "piazza", ...PIAZZA_FIABA },
     // le pagine: la piazza, 3 gigli, la Barca (pagina 5), poi gli altri gigli
@@ -4170,11 +4190,15 @@ const BARCA_FIABA = {
     $f("pop-piazza").hidden = idx === 0;
     $f("pop-casa").hidden = idx === 0;
     $f("pop-luogo").hidden = !p.id;
-    $f("pop-scegli").hidden = !p.id;
+    const suBarca = p.tipo === "barca";
+    $f("pop-scegli").hidden = !p.id || suBarca;
+    const sb = $f("pop-scegli-barca"); sb.hidden = !suBarca;
+    sb.innerHTML = suBarca ? labBarcaTesto(p.id).map(a => `<button type="button" class="pop-scegli" data-lab-scegli="${a.id}" aria-pressed="false" style="--c:${LABS[a.id].c};--t:${LABS[a.id].t || "#fff"}"><i data-lucide="stamp"></i><span class="ps-testo">Scegli!</span><small class="ps-sotto"></small></button>`).join("") : "";
+    if (suBarca) icone();
     if (p.id && LABS[p.id]) { $f("pop-scegli").style.setProperty("--c", LABS[p.id].c); $f("pop-scegli").style.setProperty("--t", LABS[p.id].t || "#fff"); }
     aggiornaVoglio();
     const chips = $f("pop-chips"), altri = BARCA_FIABA_ALTRI.filter(a => LABS[a.id]);
-    chips.hidden = p.tipo !== "barca" || !altri.length;
+    chips.hidden = true;   // sulla Barca ogni laboratorio ha il suo "Scegli!" sotto la targhetta
     if (!chips.hidden) chips.innerHTML = altri.map(a => `<button type="button" class="pop-chip" data-lab-fiaba="${a.id}" style="--c:${LABS[a.id].c};--t:${LABS[a.id].t}">${a.nome}</button>`).join("");
     $f("pop-tocca-testo").textContent = idx === 0 ? "Tocca un giglio o la Barca · trascina per girare il libro" : "Tocca i bambini per sfogliare · trascina per girare il libro";
     aggiornaTabella();
@@ -4263,7 +4287,37 @@ const BARCA_FIABA = {
   $f("pop-casa").addEventListener("click", e => { e.stopPropagation(); tornaInPiazza(); });
   for (const ev of ["pointerdown", "pointerup", "pointermove"]) $f("pop-casa").addEventListener(ev, e => e.stopPropagation());
   // "Lo voglio fare!": la stella sul laboratorio della pagina (e sugli altri della Barca)
+  // i laboratori della Barca per i bottoni e i giorni (lo stesso ordine delle targhette)
+  const labBarcaTesto = id => [{ id, nome: BARCA_FIABA.nomeLab || LABS[id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])];
+  // lo stato di un laboratorio per il bambino che sta scegliendo
+  function statoLab(id) {
+    const on = !!window.labScelto && window.labScelto(id), fc = figlioCorrente();
+    const fuoriEta = !on && !!window.perEta && !window.perEta(id, fc);
+    const liberi = window.postiPerBimbo ? window.postiPerBimbo(id, fc) : null, finito = !on && !fuoriEta && liberi === 0;
+    return { on, fuoriEta, liberi, finito };
+  }
+  function scriviScegli(sg, id) {
+    const { on, fuoriEta, liberi, finito } = statoLab(id);
+    sg.setAttribute("aria-pressed", on); sg.classList.toggle("finito", finito); sg.classList.toggle("eta", fuoriEta);
+    sg.querySelector(".ps-testo").textContent = on ? "Scelto!" : fuoriEta ? "Non per la tua età" : finito ? "Sold out" : "Scegli!";
+    sg.querySelector(".ps-sotto").textContent = on ? "c'è il tuo timbro · tocca per togliere" : fuoriEta ? `è per bambini di ${window.etaLab(id)}` : finito ? "i posti sono finiti" : liberi === null ? "tocca per mettere il tuo timbro" : `${liberi === 1 ? "resta 1 posto" : `restano ${liberi} posti`} · tocca per il timbro`;
+  }
+  function htmlFoglietti(giorni) {
+    const miei = giorni.filter(x => !x.altraEta);
+    return giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}${x.altraEta ? " altra-eta" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}${x.altraEta ? ` · solo per ${x.fascia.replace("-", "–")} anni` : ""}"${x.altraEta ? " disabled" : ""}${miei.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.altraEta ? `<span class="fg-ok fg-eta">${x.fascia.replace("-", "–")} anni</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("");
+  }
   function aggiornaVoglio() {
+    const p0 = PAGINE[idx];
+    if (p0.tipo === "barca") {
+      const tt = labBarcaTesto(p0.id);
+      $f("pop-scegli-barca").querySelectorAll("[data-lab-scegli]").forEach(b => scriviScegli(b, b.dataset.labScegli));
+      const lu = $f("pop-luogo"), onB = !!window.labScelto && window.labScelto(p0.id); lu.setAttribute("aria-pressed", onB);
+      const tl = lu.querySelector(".z-testo"); if (tl) tl.textContent = onB ? "Timbrato! (tocca per togliere)" : "Ci metto il mio timbro!";
+      const dt = $f("pop-date"), gruppi = tt.map(a => ({ a, giorni: window.dateFiaba ? window.dateFiaba(a.id) : [] })).filter(x => x.giorni.length);
+      dt.hidden = !gruppi.length; dt.classList.add("barca");
+      if (gruppi.length) dt.innerHTML = `<p class="pd-titolo">${gruppi.some(x => x.giorni.some(g => g.scelto)) ? "I tuoi giorni sulla Barca" : "Tocca il giorno del laboratorio"}</p><div class="pd-gruppi">${gruppi.map(({ a, giorni }) => `<div class="pd-gruppo" data-lab-date="${a.id}" style="--c:${LABS[a.id].c}"><p class="pd-lab">${esc(a.nome)}</p><div class="pd-fogli">${htmlFoglietti(giorni)}</div></div>`).join("")}</div>`;
+      return;
+    }
     const p = PAGINE[idx], b = $f("pop-luogo"), on = !!p.id && !!window.labScelto && window.labScelto(p.id);
     b.setAttribute("aria-pressed", on);
     const sg = $f("pop-scegli"); sg.setAttribute("aria-pressed", on);
@@ -4274,6 +4328,7 @@ const BARCA_FIABA = {
     sg.classList.toggle("eta", fuoriEta);
     // in basso a destra: i foglietti del calendario con il giorno (o i giorni) del laboratorio
     const dt = $f("pop-date"), giorni = p.id && window.dateFiaba ? window.dateFiaba(p.id) : [];
+    dt.classList.remove("barca");
     dt.hidden = !giorni.length;
     const tutti = giorni, miei = giorni.filter(x => !x.altraEta);
     if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${miei.length < tutti.length ? (miei.length ? (miei.some(x => x.scelto) ? "Il tuo orario: è quello per la tua età" : "Il tuo orario è quello per la tua età") : "Non è per la tua età") : giorni.length > 1 ? (new Set(giorni.map(x => x.n)).size === 1 ? (giorni.some(x => x.scelto) ? "Il tuo orario · tocca l'altro per cambiare" : "Tocca l'orario che preferisci") : giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}${x.altraEta ? " altra-eta" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}${x.altraEta ? ` · solo per ${x.fascia.replace("-", "–")} anni` : ""}"${x.altraEta ? " disabled" : ""}${miei.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.altraEta ? `<span class="fg-ok fg-eta">${x.fascia.replace("-", "–")} anni</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
@@ -4286,8 +4341,10 @@ const BARCA_FIABA = {
   $f("pop-scegli").addEventListener("click", e => { e.stopPropagation(); const p = PAGINE[idx]; if (p.id && window.scegliLab) Promise.resolve(window.scegliLab(p.id)).then(aggiornaVoglio); });
   ["pointerdown", "mousedown", "touchstart"].forEach(t => $f("pop-scegli").addEventListener(t, e => e.stopPropagation(), { passive: true }));
   $f("pop-luogo").addEventListener("click", () => { const p = PAGINE[idx]; if (p.id && window.scegliLab) Promise.resolve(window.scegliLab(p.id)).then(aggiornaVoglio); });
-  $f("pop-date").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-giorno-fiaba]"), p = PAGINE[idx]; if (b && p.id && window.sceltaGiorno) Promise.resolve(window.sceltaGiorno(p.id, b.dataset.giornoFiaba)).then(aggiornaVoglio); });
+  $f("pop-date").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-giorno-fiaba]"), p = PAGINE[idx], g = b && b.closest("[data-lab-date]"), lab = g ? g.dataset.labDate : p.id; if (b && lab && window.sceltaGiorno) Promise.resolve(window.sceltaGiorno(lab, b.dataset.giornoFiaba)).then(aggiornaVoglio); });
   ["pointerdown", "mousedown", "touchstart"].forEach(t => $f("pop-date").addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  $f("pop-scegli-barca").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-lab-scegli]"); if (b && window.scegliLab) Promise.resolve(window.scegliLab(b.dataset.labScegli)).then(aggiornaVoglio); });
+  ["pointerdown", "mousedown", "touchstart"].forEach(t => $f("pop-scegli-barca").addEventListener(t, e => e.stopPropagation(), { passive: true }));
   $f("pop-chips").addEventListener("click", e => { const b = e.target.closest("[data-lab-fiaba]"); if (b && window.scegliLab) Promise.resolve(window.scegliLab(b.dataset.labFiaba)).then(aggiornaVoglio); });
   $f("pop-sr").addEventListener("click", e => { const b = e.target.closest("[data-pagina-fiaba]"); if (b) andareA(+b.dataset.paginaFiaba); });
   palco.addEventListener("keydown", e => {
@@ -4656,6 +4713,16 @@ const BARCA_FIABA = {
     };
   }
   // la targhetta col nome, ai piedi del giglio
+  // i laboratori della Barca, nell'ordine delle targhette
+  const labBarca = id => [{ id, nome: BARCA_FIABA.nomeLab || LABS[id].tag, cura: BARCA_FIABA.cura }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])];
+  // il cartellino scritto a mano con chi cura il laboratorio
+  function cartellinoCura(nome, col) {
+    return (a, w, h) => {
+      const p = P(); p.roundRect ? p.roundRect(.02, .02, w - .04, h - .04, .08) : p.rect(.02, .02, w - .04, h - .04);
+      fs(a, p, "#fffaf0", .025);
+      testo(a, nome, w / 2, h / 2 + .02, h * .62, '"Caveat Brush", cursive', col, w - .14);
+    };
+  }
   function targa(nome, col) {
     return (a, w, h) => {
       const p = P(); p.roundRect ? p.roundRect(0, 0, w, h, h * .45) : p.rect(0, 0, w, h);
@@ -5909,7 +5976,12 @@ const BARCA_FIABA = {
         return {
           w, h: .5, x: (i - (tt.length - 1) / 2) * (w + .15), z: .5, o: .78 + i * .03,
           d: targa(a.nome, ["#2c7a57", "#7b5fc0", "#c47800", "#cf2a1f"][i % 4]), lab: a.id };
-      }))([{ id: pagina.id, nome: BARCA_FIABA.nomeLab || LABS[pagina.id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])])
+      }))(labBarca(pagina.id)),
+      // sotto ogni targhetta, chi cura il laboratorio
+      ...((tt) => tt.filter(a => a.cura).map(a => {
+        const i = tt.indexOf(a), w = Math.min(2.7, 7.4 / tt.length - .15);
+        return { w: w * .8, h: .42, x: (i - (tt.length - 1) / 2) * (w + .15), z: 1.35, o: .86 + i * .03, d: cartellinoCura(a.cura, ["#2c7a57", "#7b5fc0", "#c47800", "#cf2a1f"][i % 4]), lab: a.id };
+      }))(labBarca(pagina.id))
     ];
     const id = pagina.id, tinta = TINTE_GIGLI[pagina.i], sp = SCENA_LAB[id] || { cose: ["stella", "stella", "stella"], bimbi: ["festa", "festa"] };
     return [
@@ -6055,6 +6127,20 @@ const BARCA_FIABA = {
     giro.el += (giro.elObj - giro.el) * (pocoMoto ? 1 : .18);
     posizionaCamera();
     renderer.render(scena, camera);
+    posizionaScegliBarca();
+  }
+  // i "Scegli!" della Barca stanno ciascuno sotto la sua targhetta
+  function posizionaScegliBarca() {
+    const sb = document.getElementById("pop-scegli-barca"), sc = S[idx];
+    if (sb.hidden || !sc) return;
+    const pr = palco.getBoundingClientRect(), sr = sb.getBoundingClientRect();
+    sb.querySelectorAll("[data-lab-scegli]").forEach(b => {
+      const c = sc.carte.find(k => k.lab === b.dataset.labScegli);
+      if (!c) return;
+      const v = new T.Vector3(0, 0, 0); c.mesh.localToWorld(v); v.project(camera);
+      const x = Math.round(pr.left - sr.left + (v.x + 1) / 2 * pr.width);
+      if (b._x !== x) { b._x = x; b.style.left = x + "px"; }
+    });
   }
   function ciclo(now) {
     if (!visibile) { raf = 0; return; }
@@ -6074,6 +6160,7 @@ const BARCA_FIABA = {
     if (occupato || n < 0 || n >= N || n === idx || !S[idx]) return;
     occupato = true; sopra = null; palco.style.cursor = "";
     document.getElementById("pop-scegli").classList.add("piegato");   // il bottone si piega con la pagina
+    document.getElementById("pop-scegli-barca").classList.add("piegato");
     chiudiLettura();
     const vecchio = idx, dir = n > idx ? 1 : -1;
     prepara(n);
@@ -6093,6 +6180,7 @@ const BARCA_FIABA = {
     [matF, matR, pagSx.material, pagDx.material].forEach(m => m.needsUpdate = true);
     foglio.visible = false;
     document.getElementById("pop-scegli").classList.remove("piegato");   // e si rialza con il pop-up nuovo
+    document.getElementById("pop-scegli-barca").classList.remove("piegato");
     await tween(.8, k => S[n].p = k);
     occupato = false;
     if (!visibile) disegnaFrame();
