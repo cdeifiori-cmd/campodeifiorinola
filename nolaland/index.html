@@ -1507,7 +1507,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <p class="sopra-titolo">La mia famiglia</p>
         <h2>Ciao <span id="fam-nome"></span>!</h2>
         <p class="intro-passo" id="fam-intro"></p>
-        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> per ora ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Vi avviseremo quando si aprirà la possibilità di sceglierne un secondo o un terzo.</span></p>
+        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 5 al 10 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dall’11 al 15 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 16 al 18 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
         <div class="tessere" id="tessere"></div>
         <div class="fam-azioni" id="fam-azioni"></div>
       </div>
@@ -1551,8 +1551,8 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           <p class="sopra-titolo">La scelta dei laboratori</p>
           <h2>Tocca a te, <span id="fb-titolo-nome"></span>!</h2>
         </div>
-        <p class="fb-aiuto">Sfoglia il libro della città invisibile: tocca un giglio o la Barca, apri il quadro con la storia e premi il bottone <b>«Scegli!»</b> sulle botteghe che vuoi provare. Per ora puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max" hidden></b>. Non sai decidere? Sotto il libro c'è il gioco «Che artista sei?».</p>
-        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Per ora puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>.</p>
+        <p class="fb-aiuto">Sfoglia il libro della città invisibile: tocca un giglio o la Barca, apri il quadro con la storia e premi il bottone <b>«Scegli!»</b> sulle botteghe che vuoi provare. Dal 5 al 10 dicembre puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max" hidden></b>; dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti). Non sai decidere? Sotto il libro c'è il gioco «Che artista sei?».</p>
+        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Dal 5 al 10 dicembre puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>; dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti).</p>
         <div class="scelta-cell" id="scelta-cell"></div>
       </div>
       <div class="barra-scelta" id="barra-scelta">
@@ -1643,7 +1643,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   </section>
   <section class="calendario primo solo-genitori" id="calendario" aria-labelledby="t-cal">
     <div class="wrap">
-      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> per ora ogni bambino può iscriversi a <b>Sport + un solo laboratorio</b>. Vi avviseremo quando si aprirà la possibilità di sceglierne un secondo o un terzo.</span></p>
+      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 5 al 10 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dall’11 al 15 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 16 al 18 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
       <div class="cal-iscrivi"><a class="btn giallo grande" href="#iscriviti" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</a></div>
       <div class="testa">
         <div>
@@ -2253,7 +2253,7 @@ async function scegliLab(id, giornoScelto) {
   if (i >= 0) { f.scelte.splice(i, 1); if (f.giorni) delete f.giorni[id]; }
   else {
     if (!perEta(id, f)) { avvisa(`${LAB[id].tag} è per bambini di ${etaLab(id)}: ${f.nome} ha ${etaBimbo(f.nascita)} anni. Scegli un altro laboratorio.`); return; }
-    if (soloUnoPiuSport && !LAB[id].sport && altroLab(f)) { avvisa(`Per ora si può scegliere Sport + un solo laboratorio. ${f.nome} ha già scelto ${LAB[altroLab(f)].tag}: toglilo se vuoi cambiarlo.`); return; }
+    if (soloUnoPiuSport && !LAB[id].sport && altroLab(f)) { avvisa(`Dal 5 al 10 dicembre si può scegliere Sport + un solo laboratorio (dall’11 dicembre se ne potrà aggiungere un secondo). ${f.nome} ha già scelto ${LAB[altroLab(f)].tag}: toglilo se vuoi cambiarlo.`); return; }
     if (f.scelte.length >= MAX_LAB) { avvisa(`Hai già messo ${MAX_LAB} timbri. Togline uno per sceglierne un altro.`); return; }
     if (postiPerBimbo(id, f) === 0) { avvisa(`${LAB[id].tag}: sold out! I posti sono finiti. Scegli un altro laboratorio.`); return; }
     // il giorno: se per la sua età ci sono più giorni, lo sceglie; se ce n'è uno solo, è quello
@@ -3429,7 +3429,7 @@ DISEGNA.famiglia = () => {
       <div class="scelti">${f.scelte.length ? f.scelte.filter(id => LAB[id]).map(id => { const gb = giornoBreve(f, id), piu = sessioniPer(id, f).length > 1; return `<span class="${senzaGiorno(f, id) ? "manca-giorno" : ""}">${esc(LAB[id].tag)}${gb ? `<small>${esc(gb)}</small>` : ""}${piu ? `<button type="button" class="cambia-giorno" data-giorno="${esc(f.id)}|${esc(id)}">${gb ? "cambia giorno" : "scegli il giorno"}</button>` : ""}</span>`; }).join("") : "<em>Non ha ancora scelto i laboratori</em>"}</div>
       ${f.scelte.length && f.scelte.length < MAX_LAB ? `<button type="button" class="btn giallo aggiungi-lab" data-gioca="${esc(f.id)}"><i data-lucide="plus"></i>${altroLab(f) ? "Aggiungi lo Sport" : "Aggiungi un altro laboratorio"}</button>` : ""}
       <button type="button" class="btn ${f.scelte.length ? "vuoto" : "giallo"}" data-gioca="${esc(f.id)}"><i data-lucide="book-open"></i>${f.scelte.length ? "Cambia le scelte" : "Scegli i laboratori"}</button>
-      ${f.scelte.length >= MAX_LAB ? `<p class="pieno-lab">Ha già scelto Sport + un laboratorio, il massimo per ora</p>` : ""}
+      ${f.scelte.length >= MAX_LAB ? `<p class="pieno-lab">Ha già scelto Sport + un laboratorio. Dall’11 dicembre potrà aggiungerne un secondo, dal 16 un terzo (se ci sono posti).</p>` : ""}
       <div class="piede-tessera"><button type="button" class="link-btn" data-modifica="${esc(f.id)}">Modifica</button><button type="button" class="link-btn" data-togli="${esc(f.id)}">Togli</button></div>
     </article>`).join("") + `
     <button type="button" class="tessera nuova" data-aggiungi><span class="piu"><i data-lucide="plus"></i></span><b>${n ? "Aggiungi un altro figlio" : "Aggiungi un figlio"}</b><span class="piccolo">nome, data di nascita e timbro</span></button>`;
