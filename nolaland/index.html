@@ -3683,7 +3683,6 @@ DISEGNA.conferma = () => {
         <label>Cognome <span class="req">*</span><input data-c="cognome" value="${esc(d.cognome !== undefined ? d.cognome : (sk.genitore.cognome || ""))}"></label>
         <label>Luogo di nascita <span class="req">*</span><input data-c="luogoNascita" value="${esc(d.luogoNascita || "")}"></label>
         <label>Data di nascita <span class="req">*</span><input data-c="dataNascita" type="date" value="${esc(d.dataNascita || f.nascita || "")}"></label>
-        <label>Codice fiscale <span class="req">*</span><input data-c="cf" class="maiusc" maxlength="16" autocomplete="off" value="${esc(d.cf || "")}"></label>
         <label>Ha bisogno di un educatore dedicato?<select data-c="supporto"><option value="No"${d.supporto === "Sì" ? "" : " selected"}>No</option><option value="Sì"${d.supporto === "Sì" ? " selected" : ""}>Sì, ne parliamo insieme</option></select></label>
         <label class="largo spunta"><input type="checkbox" data-c="stessaRes"${d.stessaRes === false ? "" : " checked"}><span>Abita con me (stessa residenza)</span></label>
         <label class="largo" data-res${d.stessaRes === false ? "" : " hidden"}>Residenza del bambino <span class="req">*</span><input data-c="via" value="${esc(d.via || "")}" placeholder="Via, numero e comune"></label>
@@ -3711,7 +3710,7 @@ function leggiScheda() {
   document.querySelectorAll("#sk-figli [data-figlio]").forEach(el => {
     const d = sk.figli[el.dataset.figlio] = sk.figli[el.dataset.figlio] || {};
     el.querySelectorAll("[data-c]").forEach(i => { d[i.dataset.c] = i.type === "checkbox" ? i.checked : i.value.trim(); });
-    d.cf = (d.cf || "").toUpperCase();
+    delete d.cf;
     const fi = FAM.figli.find(x => x.id === el.dataset.figlio);
     if (fi && d.nome && nomeProvvisorio(fi.nome)) fi.nome = d.nome;
     el.querySelector("[data-res]").hidden = d.stessaRes;
@@ -3753,7 +3752,6 @@ function controllaScheda(sk) {
   if (!RE_CF.test(g.cf)) segnaErr($("sk-g-cf"), "Controlla il codice fiscale: 16 caratteri.");
   if (g.telefono.replace(/\D/g, "").length < 9) segnaErr($("sk-g-tel"), "Scrivi un numero di cellulare.");
   if (g.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g.email)) segnaErr($("sk-g-email"), "Controlla l'email.");
-  const cfVisti = new Set([g.cf]);
   document.querySelectorAll("#sk-figli [data-figlio]").forEach(el => {
     const d = sk.figli[el.dataset.figlio], q = c => el.querySelector(`[data-c="${c}"]`);
     if (!d.nome) segnaErr(q("nome"), "Scrivi il nome: sul foglio di iscrizione serve.");
@@ -3762,9 +3760,6 @@ function controllaScheda(sk) {
     const a = etaBimbo(d.dataNascita);
     if (!d.dataNascita || isNaN(a)) segnaErr(q("dataNascita"), "Scrivi la data di nascita.");
     else if (a < CONFIG.etaMin || a > CONFIG.etaMax) segnaErr(q("dataNascita"), avvisoEta(d.dataNascita, d.nome));
-    if (!RE_CF.test(d.cf)) segnaErr(q("cf"), "Controlla il codice fiscale: 16 caratteri.");
-    else if (cfVisti.has(d.cf)) segnaErr(q("cf"), "Questo codice fiscale è già scritto sopra.");
-    cfVisti.add(d.cf);
     if (!d.stessaRes && !d.via) segnaErr(q("via"), "Scrivi la residenza.");
   });
   const autOk = v => v.perFiglio ? iscritti().every(f => (sk.aut[v.k] || []).includes(f.id)) : !!sk.aut[v.k];
@@ -3792,7 +3787,7 @@ $("f-conferma").addEventListener("submit", async e => {
   const minori = iscritti().map(f => {
     const d = sk.figli[f.id];
     return {
-      nome: d.nome, cognome: d.cognome, luogoNascita: d.luogoNascita, dataNascita: d.dataNascita, eta: etaBimbo(d.dataNascita), cf: d.cf,
+      nome: d.nome, cognome: d.cognome, luogoNascita: d.luogoNascita, dataNascita: d.dataNascita, eta: etaBimbo(d.dataNascita), cf: "",
       residenza: d.stessaRes ? `${g.via}, ${g.comune}` : d.via, supporto: d.supporto, note: d.note,
       laboratori: f.scelte.filter(id => LAB[id]).map(id => labConGiorno(f, id)),
       consensoFoto: sk.aut.foto.includes(f.id), consensoPubblicazione: sk.aut.pubblica.includes(f.id)
@@ -3854,7 +3849,7 @@ function foglioHTML(f) {
     <h4>Chi iscrive</h4>
     <table>${riga("Nome e cognome", `${g.nome} ${g.cognome}`)}${riga("Nato/a a", `${g.luogoNascita}, il ${dataIt(g.dataNascita)}`)}${riga("Codice fiscale", g.cf)}${riga("In qualità di", g.ruolo)}${riga("Residenza", `${g.via}, ${g.comune}`)}${riga("Cellulare per le comunicazioni", g.telefono)}${riga("Altro numero per le urgenze", g.telefono2)}${riga("Email", g.email)}</table>
     <h4>Il bambino o la bambina</h4>
-    <table>${riga("Nome e cognome", `${d.nome} ${d.cognome}`)}${riga("Nato/a a", `${d.luogoNascita}, il ${dataIt(d.dataNascita)} (${etaBimbo(d.dataNascita)} anni a dicembre)`)}${riga("Codice fiscale", d.cf)}${riga("Residenza", d.stessaRes ? `${g.via}, ${g.comune}` : d.via)}${riga("Educatore dedicato", d.supporto)}${riga("Allergie, intolleranze, note", d.note)}</table>
+    <table>${riga("Nome e cognome", `${d.nome} ${d.cognome}`)}${riga("Nato/a a", `${d.luogoNascita}, il ${dataIt(d.dataNascita)} (${etaBimbo(d.dataNascita)} anni a dicembre)`)}${riga("Residenza", d.stessaRes ? `${g.via}, ${g.comune}` : d.via)}${riga("Educatore dedicato", d.supporto)}${riga("Allergie, intolleranze, note", d.note)}</table>
     <h4>Laboratori scelti</h4>
     <table>${f.scelte.filter(id => LAB[id]).map(id => { const ss = sessioneDi(f, id); return riga(LAB[id].tag, ss ? `${LAB[id].nome} · ${quandoS(ss)} · ${ss.dove}` : `${LAB[id].nome} · ${LAB[id].luogo || ""}`); }).join("")}</table>
     <h4>Persone che possono riprenderlo, oltre al genitore</h4>
