@@ -1473,7 +1473,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <div class="foglio-area stretto">
           <p class="sopra-titolo">Accesso del genitore</p>
           <h2>Iscrivi tuo figlio</h2>
-          <p class="intro-passo">Scrivi i tuoi dati: ti mandiamo un codice su WhatsApp. Con lo stesso numero ritroverai sempre la tua famiglia, anche da un altro dispositivo.</p>
+          <p class="intro-passo">Scrivi i tuoi dati ed entra. Il tuo cellulare ci serve per avvisarti su WhatsApp. Quando invii l'iscrizione ti mandiamo per email il tuo codice famiglia.</p>
           <form id="f-accesso" novalidate>
             <div class="campi2">
               <label>Nome<input id="a-nome" autocomplete="given-name"></label>
@@ -1483,9 +1483,8 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
             <label class="spunta"><input type="checkbox" id="a-privacy"><span>Ho letto l'<button type="button" class="link-btn" id="a-apri-info">informativa sulla privacy</button> e acconsento al trattamento dei dati per l'iscrizione.</span></label>
             <div class="info-privacy" id="a-info" hidden></div>
             <p class="errore" id="a-errore" role="alert"></p>
-            <button class="btn giallo grande" type="submit"><i data-lucide="message-circle"></i>Mandami il codice su WhatsApp</button>
+            <button class="btn giallo grande" type="submit"><i data-lucide="log-in"></i>Entra</button>
           </form>
-          <p class="salta-prova"><button type="button" class="link-btn" id="a-salta"><i data-lucide="fast-forward"></i>Versione di prova: entra senza cellulare</button></p>
         </div>
       </div>
 
@@ -1595,7 +1594,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
               <label>In qualità di <span class="req">*</span><select id="sk-g-ruolo"><option value="">Scegli…</option><option>Madre</option><option>Padre</option><option>Tutore legale</option><option>Affidatario</option><option>Altra persona con responsabilità genitoriale</option></select></label>
               <label class="largo">Indirizzo di residenza (via e numero) <span class="req">*</span><input id="sk-g-via" autocomplete="street-address"></label>
               <label>Comune <span class="req">*</span><input id="sk-g-comune" autocomplete="address-level2"></label>
-              <label>Email <small class="facoltativo">(facoltativa)</small><input id="sk-g-email" type="email" autocomplete="email"></label>
+              <label>Email <small class="facoltativo">(facoltativa: ti mandiamo il codice famiglia e la scheda)</small><input id="sk-g-email" type="email" autocomplete="email"></label>
               <label>Cellulare per le comunicazioni <span class="req">*</span><input id="sk-g-tel" type="tel" inputmode="tel" autocomplete="tel"><small class="sk-aiuto">Qui ti mandiamo avvisi e cambi di programma, anche su WhatsApp.</small></label>
               <label>Un altro numero per le urgenze <small class="facoltativo">(facoltativo)</small><input id="sk-g-tel2" type="tel" inputmode="tel"><small class="sk-aiuto">Per esempio l'altro genitore o un nonno.</small></label>
             </div>
@@ -3401,9 +3400,9 @@ $("f-accesso").addEventListener("submit", e => {
   const stessoNumero = FAM && FAM.genitore && FAM.genitore.cell === cell;
   if (!stessoNumero) FAM = { genitore: { nome, cognome, cell }, verificato: false, figli: [], confermata: false };
   else Object.assign(FAM.genitore, { nome, cognome });
-  FAM.verificato = false; salvaFam();
-  nuovoCodice();
-  vai("codice");
+  // niente codice di 6 cifre: si entra subito (il codice famiglia arriva per email dopo l'invio)
+  FAM.verificato = true; salvaFam();
+  vai("famiglia");
 });
 DISEGNA.accesso = () => {
   if (FAM && FAM.genitore) { $("a-nome").value = FAM.genitore.nome; $("a-cognome").value = FAM.genitore.cognome; $("a-cell").value = FAM.genitore.cell; }
@@ -3414,13 +3413,6 @@ DISEGNA.codice = () => {
   $("c-input").value = ""; $("c-errore").textContent = "";
   setTimeout(() => $("c-input").focus(), 100);
 };
-// solo nella versione di prova: si entra senza cellulare e senza codice
-$("a-salta").addEventListener("click", () => {
-  const nome = $("a-nome").value.trim() || "Genitore", cognome = $("a-cognome").value.trim() || "di prova";
-  if (!(FAM && FAM.genitore)) FAM = { genitore: { nome, cognome, cell: "" }, verificato: true, figli: [], confermata: false };
-  else Object.assign(FAM, { verificato: true });
-  salvaFam(); vai("famiglia");
-});
 $("c-rimanda").addEventListener("click", () => { nuovoCodice(); avvisa("Ti abbiamo mandato un nuovo codice."); });
 $("c-cambia").addEventListener("click", () => vai("accesso"));
 $("f-codice").addEventListener("submit", e => {
@@ -3781,7 +3773,7 @@ $("f-conferma").addEventListener("submit", async e => {
     }
     // il nome vero sostituisce quello provvisorio ("Figlio 1")
     iscritti().forEach(f => { f.nome = sk.figli[f.id].nome; if (!f.numero) f.numero = `NL-${CONFIG.anno}-${String(Math.floor(1000 + Math.random() * 9000))}`; f.visti = f.visti || {}; });
-    FAM.inviata = { codice, quando: new Date().toISOString(), prova: !CONFIG.endpoint };
+    FAM.inviata = { codice, quando: new Date().toISOString(), prova: !CONFIG.endpoint, email: (sk.genitore.email || "").trim() };
     FAM.confermata = true; salvaFam();
     vai("foglio");
   } catch (err) {
@@ -3825,7 +3817,8 @@ function foglioHTML(f) {
 }
 DISEGNA.foglio = () => {
   const n = iscritti().length, inv = FAM.inviata || {};
-  $("fo-intro").innerHTML = (inv.prova ? `<b>Versione di prova:</b> la scheda non è stata spedita davvero. ` : `Abbiamo ricevuto la scheda: il codice della tua famiglia è <b>${esc(inv.codice || "")}</b>. `)
+  $("fo-intro").innerHTML = (inv.prova ? `<b>Versione di prova:</b> la scheda non è stata spedita davvero. ` : `Abbiamo ricevuto la scheda: il codice della tua famiglia è <b>${esc(inv.codice || "")}</b>. `
+      + (inv.email ? `Te l'abbiamo mandato anche per email a <b>${esc(inv.email)}</b> (se non lo trovi, guarda nello spam). ` : `Scrivilo da qualche parte o fai una foto allo schermo: ti servirà per vedere le foto dei laboratori. `))
     + `Qui sotto c'è il foglio di iscrizione già compilato${n > 1 ? ", uno per ogni figlio" : ""}. <b>Lo firmerai al primo laboratorio</b>: non serve stamparlo, lo prepariamo noi. Puoi salvarlo in PDF per tenerne una copia.`;
   $("fogli").innerHTML = iscritti().map(foglioHTML).join("");
 };
