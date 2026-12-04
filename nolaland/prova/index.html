@@ -2126,7 +2126,7 @@ const CONFIG = {
     { g: "sabato", n: 26, cose: [["16:00", "Riciclo creativo", "Campo dei Fiori, via Saviano 7", "riciclo"], ["17:00", "Pizza Lab", "Campo dei Fiori, via Saviano 7", "cucina"]] },
     { g: "domenica", n: 27, cose: [["10:00", "Laboratorio delle api", "Campo dei Fiori, via Saviano 7", "api"]] },
     { g: "lunedì", n: 28, evidenza: "Tutti insieme!", cose: [["10:00", "Raduno degli iscritti al Nola Land per «Le cose che pensano»: realizza il tuo negozietto dell'usato", "Atrio del Comune"]] },
-    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica"], ["16:30", "Ceramica 6–10 anni", "Mate, via Anfiteatro Laterizio 270", "ceramica", "6-10"], ["17:30", "Ceramica 11–14 anni", "Mate, via Anfiteatro Laterizio 270", "ceramica", "11-14"]] },
+    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica"], ["16:30", "Ceramica (primo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica"], ["17:30", "Ceramica (secondo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica"]] },
     { g: "mercoledì", n: 30, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Corso di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta"], ["17:30", "Lettura creativa", "Libreria Bibì e Cocò", "lettura"]] }
   ]
 };
@@ -2218,8 +2218,9 @@ const perEta = (lab, f) => !f || !sessioniLab(lab).length || sessioniPer(lab, f)
 function chiediGiorno(f, lab, sess) {
   return new Promise(fatto => {
     const d = $("dlg-giorno"), l = LAB[lab];
-    $("dg-titolo").textContent = `${l.tag}: in che giorno?`;
-    $("dg-testo").textContent = `${f.nome} può fare ${l.nome} in ${sess.length === 2 ? "due giorni" : sess.length + " giorni"}. Scegli quello che preferite.`;
+    const unGiorno = new Set(sess.map(s => s.n)).size === 1, quanti = sess.length === 2 ? "due" : String(sess.length);
+    $("dg-titolo").textContent = unGiorno ? `${l.tag}: a che ora?` : `${l.tag}: in che giorno?`;
+    $("dg-testo").textContent = unGiorno ? `${l.nome} si fa ${sess[0].g} ${sess[0].n} dicembre in ${quanti} orari. Scegli quello che preferite per ${f.nome}.` : `${f.nome} può fare ${l.nome} in ${quanti} giorni. Scegli quello che preferite.`;
     $("dg-scelte").innerHTML = sess.map(s => { const p = postiLiberi(s.k, f.id); return `<button type="button" class="dg-giorno" data-k="${esc(s.k)}"${p <= 0 ? " disabled" : ""}><span class="dg-data"><b>${esc(s.n)}</b>${esc(s.g)}</span><span class="dg-info"><b>ore ${esc(s.ora)}${s.fascia ? ` · ${esc(s.fascia.replace("-", "–"))} anni` : ""}</b><small>${esc(s.dove)}</small></span><span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}">${testoPosti(p)}</span></button>`; }).join("");
     const chiudi = k => { d.hidden = true; d.removeEventListener("click", clic); document.removeEventListener("keydown", tasto); fatto(k); };
     const clic = e => { const b = e.target.closest(".dg-giorno"); if (b && !b.disabled) chiudi(b.dataset.k); else if (e.target.closest("[data-dg-annulla]") || e.target === d) chiudi(null); };
@@ -2283,7 +2284,7 @@ async function scegliLab(id, giornoScelto) {
     // il giorno: se per la sua età ci sono più giorni, lo sceglie; se ce n'è uno solo, è quello
     const sess = sessioniPer(id, f);
     let k = null;
-    if (giornoScelto && sess.some(s => s.k === giornoScelto)) { if (postiLiberi(giornoScelto, f.id) <= 0) { avvisa("Quel giorno è sold out: scegli l'altro."); return; } k = giornoScelto; }
+    if (giornoScelto && sess.some(s => s.k === giornoScelto)) { if (postiLiberi(giornoScelto, f.id) <= 0) { avvisa("Lì i posti sono finiti: scegli l'altro."); return; } k = giornoScelto; }
     else if (sess.length > 1) { k = await chiediGiorno(f, id, sess); if (!k) return; }
     else if (sess.length === 1) k = sess[0].k;
     if (f.scelte.includes(id)) return;
@@ -3778,7 +3779,7 @@ $("f-conferma").addEventListener("submit", async e => {
   e.preventDefault();
   if (!iscritti().length) { $("cf-errore").textContent = "Nessun figlio ha scelto laboratori."; return; }
   const manca = iscritti().flatMap(f => f.scelte.filter(id => LAB[id] && senzaGiorno(f, id)).map(id => `${f.nome} (${LAB[id].tag})`));
-  if (manca.length) { $("cf-errore").textContent = `Manca il giorno per: ${manca.join(", ")}. Tocca «Scegli il giorno» qui sopra.`; return; }
+  if (manca.length) { $("cf-errore").textContent = `Manca il giorno o l'orario per: ${manca.join(", ")}. Tocca «Scegli il giorno» qui sopra.`; return; }
   const sk = leggiScheda();
   const errori = controllaScheda(sk);
   if (errori.length) {
@@ -4252,7 +4253,7 @@ const BARCA_FIABA = {
     // in basso a destra: i foglietti del calendario con il giorno (o i giorni) del laboratorio
     const dt = $f("pop-date"), giorni = p.id && window.dateFiaba ? window.dateFiaba(p.id) : [];
     dt.hidden = !giorni.length;
-    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${giorni.length > 1 ? (giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}"${giorni.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? '<span class="fg-ok">il tuo giorno</span>' : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
+    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${giorni.length > 1 ? (new Set(giorni.map(x => x.n)).size === 1 ? (giorni.some(x => x.scelto) ? "Il tuo orario · tocca l'altro per cambiare" : "Tocca l'orario che preferisci") : giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}"${giorni.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
     sg.querySelector(".ps-testo").textContent = on ? "Scelto!" : fuoriEta ? "Non per la tua età" : finito ? "Sold out" : "Scegli!";
     sg.querySelector(".ps-sotto").textContent = on ? "c'è il tuo timbro · tocca per togliere" : fuoriEta ? `è per bambini di ${window.etaLab(p.id)}` : finito ? "i posti sono finiti" : liberi === null ? "tocca per mettere il tuo timbro" : `${liberi === 1 ? "resta 1 posto" : `restano ${liberi} posti`} · tocca per il timbro`;
     $f("pop-chips").querySelectorAll("[data-lab-fiaba]").forEach(c => c.setAttribute("aria-pressed", !!window.labScelto && window.labScelto(c.dataset.labFiaba)));
@@ -4573,7 +4574,7 @@ const BARCA_FIABA = {
     fs(a, rett(w - .16, .03, .14, h - .06), "#cf2a1f", .02);
     testo(a, "Nola Land", w / 2, h / 2 + .03, h * .78, '"Caveat Brush", cursive', "#cf2a1f", w - .4);
   }
-  // la Barca: il disegno in img/barca.webp; se non si carica, quella disegnata nel codice
+  // la Barca: il disegno in ../img/barca.webp; se non si carica, quella disegnata nel codice
   let IMG_BARCA = null;
   function formaBarca(h) {
     if (IMG_BARCA) { const w = h * IMG_BARCA.naturalWidth / IMG_BARCA.naturalHeight; return { w, h, d: (a, ww, hh) => a.drawImage(IMG_BARCA, 0, 0, ww, hh) }; }
