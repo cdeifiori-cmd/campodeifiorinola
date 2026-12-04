@@ -116,7 +116,7 @@ p{text-wrap:pretty}
 .top-bottoni{position:relative;display:flex;gap:10px;align-items:center}
 .top .btn-natale{--fg:currentColor;gap:7px;padding:11px 16px}
 .top .btn-natale svg{width:18px;height:18px}
-html[data-vista="area"] .top-bottoni{display:none}
+html[data-vista="area"] .top .solo-area{margin-left:auto}   /* Admin resta sempre in alto a destra, anche nell'area famiglia e nella fiaba */
 @media (max-width:600px){.top .solo-largo{display:none}.top-bottoni{gap:5px}.top .btn-natale{padding:8px 10px;font-size:.76rem}.top .btn-iscrivi{padding:13px 16px;font-size:1rem}.top .btn-natale>span{display:none}.top .btn-natale{gap:4px}.top .btn-natale svg{width:15px;height:15px}}
 @media (max-width:400px){.top .wrap{gap:8px}.top .logo{font-size:1.35rem}}
 @media (max-width:820px){.top nav{display:none}}
@@ -609,6 +609,14 @@ details .testo-info p{margin:0 0 8px}
 .top.scorsa .admin-top{text-shadow:none}
 .admin-top:hover{background:rgba(255,255,255,.18)}
 .admin-top svg{width:15px;height:15px}
+/* Admin anche sulla schermata d'ingresso (il cuore), sempre in alto a destra; il pulsante del suono si sposta a sinistra */
+.ingresso .admin-top{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:2;padding:9px 14px;color:var(--inchiostro);background:#fff;border-width:2.5px;text-shadow:none;box-shadow:0 10px 20px -14px rgba(31,23,18,.6)}
+.ingresso .admin-top:hover{background:#fff3cf}
+.ingresso .ing-suono{right:calc(max(16px,env(safe-area-inset-right)) + 118px)}
+@media (max-width:420px){.ingresso .ing-suono span{display:none}.ingresso .ing-suono{padding:10px 12px}}
+/* sul telefono, nell'area famiglia, lo spazio è poco: Admin diventa solo il lucchetto e "Torna al sito" solo la freccia (il testo resta per i lettori di schermo) */
+@media (max-width:600px){html[data-vista="area"] .top .admin-top{font-size:0;gap:0;padding:8px;border-width:2px}html[data-vista="area"] .top .admin-top svg{width:17px;height:17px}}
+@media (max-width:440px){html[data-vista="area"] .top .solo-area .btn[data-vai=""]{font-size:0;gap:0;padding:9px 10px}}
 @media (max-width:760px){.contatti{grid-template-columns:1fr}}
 
 /* ---------- due siti dalla stessa pagina: genitori (normale) e ragazzi (data-sito="ragazzi") ---------- */
@@ -1392,6 +1400,9 @@ html:not([data-passo="fiaba"]) .pop-date{display:none}
 .foglietto .fg-so{background:#e2321f}
 .foglietto.scelto{box-shadow:0 0 0 4px var(--verde),0 14px 20px -10px rgba(31,23,18,.7)}
 .foglietto.finito{opacity:.6;cursor:not-allowed}
+.foglietto.altra-eta{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
+.foglietto.altra-eta:hover{transform:none}
+.foglietto .fg-eta{background:#6b5d52}
 .foglietto.finito .fg-n{text-decoration:line-through}
 /* sopra la barra "Sta scegliendo" e, sui computer larghi, a sinistra del biglietto di aiuto */
 html[data-passo="fiaba"] .pop-date{bottom:104px}
@@ -1401,6 +1412,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 </head>
 <body>
 <div class="ingresso" id="ingresso" role="dialog" aria-modal="true" aria-labelledby="ing-titolo">
+  <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
   <button type="button" class="ing-suono" id="ing-suono" aria-pressed="false"><i data-lucide="volume-x" class="no"></i><i data-lucide="volume-2" class="si"></i><span id="ing-suono-testo">Ascolta il battito</span></button>
   <button type="button" class="cuore-btn" id="ing-cuore" aria-label="Entra in Nola Land">
         <svg viewBox="0 0 240 220" aria-hidden="true">
@@ -1442,12 +1454,12 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
       <a href="#gioco">Che artista sei?</a>
       <a class="altro-sito" href="../">Per i genitori</a>
     </nav>
-    <div class="top-bottoni">
-      <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
-    </div>
     <div class="solo-area">
       <button type="button" class="btn giallo" data-vai="famiglia" id="top-famiglia" hidden><i data-lucide="users"></i>La mia famiglia</button>
       <button type="button" class="btn vuoto" data-vai="" style="--fg:var(--inchiostro)"><i data-lucide="arrow-left"></i>Torna al sito</button>
+    </div>
+    <div class="top-bottoni">
+      <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
     </div>
   </div>
 </header>
@@ -2125,7 +2137,7 @@ const CONFIG = {
     { g: "sabato", n: 26, cose: [["16:00", "Riciclo creativo", "Campo dei Fiori, via Saviano 7", "riciclo", "", "Gina Graziano"], ["17:00", "Pizza Lab", "Campo dei Fiori, via Saviano 7", "cucina", "", "Paolino Piatti"]] },
     { g: "domenica", n: 27, cose: [["10:00", "Laboratorio delle api", "In cammino per la Collina di Cicala", "api", "", "associazione Il Papavero"]] },
     { g: "lunedì", n: 28, evidenza: "Tutti insieme!", cose: [["10:00", "Raduno degli iscritti al Nola Land per «Le cose che pensano»: realizza il tuo negozietto dell'usato", "Atrio del Comune"]] },
-    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica", "", "Le diverse abilità"], ["16:30", "Ceramica (primo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica", "", "Le manine creative di Mate"], ["17:30", "Ceramica (secondo turno)", "Mate, via Anfiteatro Laterizio 270", "ceramica", "", "Le manine creative di Mate"]] },
+    { g: "martedì", n: 29, cose: [["11:00", "Musicoterapia", "Campo dei Fiori, via Saviano 7", "musica", "", "Le diverse abilità"], ["16:30", "Ceramica 6–10 anni", "Mate, via Anfiteatro Laterizio 270", "ceramica", "6-10", "Le manine creative di Mate"], ["17:30", "Ceramica 11–14 anni", "Mate, via Anfiteatro Laterizio 270", "ceramica", "11-14", "Le manine creative di Mate"]] },
     { g: "mercoledì", n: 30, cose: [["10:00", "Attività in palestra 11–14 anni", "Palestra Life Feel, via Stella 23", "volley", "11-14"], ["11:00", "Corso di cartapesta nolana", "Sede Campo dei Fiori, via Saviano 7", "cartapesta", "", "Leopoldo Santaniello"], ["17:30", "Lettura creativa", "Libreria Bibì e Cocò, corso Tommaso Vitale", "lettura"]] }
   ]
 };
@@ -2232,11 +2244,14 @@ window.chiediGiorno = chiediGiorno;
 // per la fiaba: i giorni del laboratorio adatti al bambino, come foglietti del calendario
 window.dateFiaba = lab => {
   const f = figlioCorrente(), sc = f && f.scelte.includes(lab), mio = sc ? f.giorni && f.giorni[lab] : null;
-  return sessioniPer(lab, f).map(s => ({ k: s.k, g: s.g, n: s.n, ora: s.ora, dove: s.dove, scelto: s.k === mio, finito: s.k !== mio && postiLiberi(s.k, f && f.id) <= 0 }));
+  const a = f ? etaBimbo(f.nascita) : NaN;
+  return sessioniLab(lab).map(s => ({ k: s.k, g: s.g, n: s.n, ora: s.ora, dove: s.dove, fascia: s.fascia, altraEta: !isNaN(a) && !nellaFascia(s.fascia, a), scelto: s.k === mio, finito: s.k !== mio && postiLiberi(s.k, f && f.id) <= 0 }));
 };
 // tocco su un foglietto: se il laboratorio è già scelto cambia il giorno, altrimenti lo sceglie in quel giorno
 window.sceltaGiorno = async (lab, k) => {
   const f = figlioCorrente(); if (!f) { avvisa("Per scegliere i laboratori, entra dall'iscrizione della tua famiglia."); return; }
+  const sk = SESSIONI.find(x => x.k === k);
+  if (sk && !nellaFascia(sk.fascia, etaBimbo(f.nascita))) { avvisa(`Questo orario è per bambini di ${sk.fascia.replace("-", "–")} anni.`); return; }
   if (f.scelte.includes(lab)) {
     if (f.giorni && f.giorni[lab] === k) return;
     if (postiLiberi(k, f.id) <= 0) { avvisa("Quel giorno è sold out: resta quello che avevi scelto."); return; }
@@ -4247,7 +4262,8 @@ const BARCA_FIABA = {
     // in basso a destra: i foglietti del calendario con il giorno (o i giorni) del laboratorio
     const dt = $f("pop-date"), giorni = p.id && window.dateFiaba ? window.dateFiaba(p.id) : [];
     dt.hidden = !giorni.length;
-    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${giorni.length > 1 ? (new Set(giorni.map(x => x.n)).size === 1 ? (giorni.some(x => x.scelto) ? "Il tuo orario · tocca l'altro per cambiare" : "Tocca l'orario che preferisci") : giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}"${giorni.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
+    const tutti = giorni, miei = giorni.filter(x => !x.altraEta);
+    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${miei.length < tutti.length ? (miei.length ? (miei.some(x => x.scelto) ? "Il tuo orario: è quello per la tua età" : "Il tuo orario è quello per la tua età") : "Non è per la tua età") : giorni.length > 1 ? (new Set(giorni.map(x => x.n)).size === 1 ? (giorni.some(x => x.scelto) ? "Il tuo orario · tocca l'altro per cambiare" : "Tocca l'orario che preferisci") : giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}${x.altraEta ? " altra-eta" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}${x.altraEta ? ` · solo per ${x.fascia.replace("-", "–")} anni` : ""}"${x.altraEta ? " disabled" : ""}${miei.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.altraEta ? `<span class="fg-ok fg-eta">${x.fascia.replace("-", "–")} anni</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
     sg.querySelector(".ps-testo").textContent = on ? "Scelto!" : fuoriEta ? "Non per la tua età" : finito ? "Sold out" : "Scegli!";
     sg.querySelector(".ps-sotto").textContent = on ? "c'è il tuo timbro · tocca per togliere" : fuoriEta ? `è per bambini di ${window.etaLab(p.id)}` : finito ? "i posti sono finiti" : liberi === null ? "tocca per mettere il tuo timbro" : `${liberi === 1 ? "resta 1 posto" : `restano ${liberi} posti`} · tocca per il timbro`;
     $f("pop-chips").querySelectorAll("[data-lab-fiaba]").forEach(c => c.setAttribute("aria-pressed", !!window.labScelto && window.labScelto(c.dataset.labFiaba)));
