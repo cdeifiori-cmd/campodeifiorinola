@@ -1473,17 +1473,18 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <div class="foglio-area stretto">
           <p class="sopra-titolo">Accesso del genitore</p>
           <h2>Iscrivi tuo figlio</h2>
-          <p class="intro-passo">Scrivi i tuoi dati ed entra. Il tuo cellulare ci serve per avvisarti su WhatsApp. Quando invii l'iscrizione ti mandiamo per email il tuo codice famiglia.</p>
+          <p class="intro-passo">Scrivi i tuoi dati: ti mandiamo per email un codice per entrare. Il cellulare ci serve per avvisarti su WhatsApp.</p>
           <form id="f-accesso" novalidate>
             <div class="campi2">
               <label>Nome<input id="a-nome" autocomplete="given-name"></label>
               <label>Cognome<input id="a-cognome" autocomplete="family-name"></label>
             </div>
             <label>Cellulare (con WhatsApp)<span class="prefisso"><span>+39</span><input id="a-cell" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="333 123 4567"></span></label>
+            <label>La tua email<input id="a-email" type="email" inputmode="email" autocomplete="email" placeholder="nome@esempio.it"></label>
             <label class="spunta"><input type="checkbox" id="a-privacy"><span>Ho letto l'<button type="button" class="link-btn" id="a-apri-info">informativa sulla privacy</button> e acconsento al trattamento dei dati per l'iscrizione.</span></label>
             <div class="info-privacy" id="a-info" hidden></div>
             <p class="errore" id="a-errore" role="alert"></p>
-            <button class="btn giallo grande" type="submit"><i data-lucide="log-in"></i>Entra</button>
+            <button class="btn giallo grande" type="submit"><i data-lucide="mail"></i>Mandami il codice per email</button>
           </form>
         </div>
       </div>
@@ -1492,15 +1493,15 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
       <div class="passo" id="p-codice" hidden>
         <div class="foglio-area stretto">
           <p class="sopra-titolo">Accesso del genitore</p>
-          <h2>Controlla WhatsApp</h2>
-          <p class="intro-passo">Abbiamo mandato un codice di 6 cifre al <b id="c-numero"></b>.</p>
-          <p class="avviso-prova-area"><i data-lucide="flask-conical"></i><span>Versione di prova: nessun messaggio parte davvero. Il tuo codice è <b id="c-demo"></b></span></p>
+          <h2>Controlla la tua email</h2>
+          <p class="intro-passo">Abbiamo mandato un codice di 6 cifre a <b id="c-numero"></b>. Se non lo trovi entro un minuto, guarda nella cartella spam o posta indesiderata.</p>
+          <p class="avviso-prova-area" id="c-prova"><i data-lucide="flask-conical"></i><span>Versione di prova: nessun messaggio parte davvero. Il tuo codice è <b id="c-demo"></b></span></p>
           <form id="f-codice" novalidate>
             <label>Il codice<input id="c-input" class="codice" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
             <p class="errore" id="c-errore" role="alert"></p>
             <button class="btn giallo grande" type="submit"><i data-lucide="log-in"></i>Entra</button>
           </form>
-          <p class="piccolo"><button type="button" class="link-btn" id="c-rimanda">Mandami un nuovo codice</button> · <button type="button" class="link-btn" id="c-cambia">Cambia numero</button></p>
+          <p class="piccolo"><button type="button" class="link-btn" id="c-rimanda">Mandami un nuovo codice</button> · <button type="button" class="link-btn" id="c-cambia">Cambia email</button></p>
         </div>
       </div>
 
@@ -1594,7 +1595,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
               <label>In qualità di <span class="req">*</span><select id="sk-g-ruolo"><option value="">Scegli…</option><option>Madre</option><option>Padre</option><option>Tutore legale</option><option>Affidatario</option><option>Altra persona con responsabilità genitoriale</option></select></label>
               <label class="largo">Indirizzo di residenza (via e numero) <span class="req">*</span><input id="sk-g-via" autocomplete="street-address"></label>
               <label>Comune <span class="req">*</span><input id="sk-g-comune" autocomplete="address-level2"></label>
-              <label>Email <small class="facoltativo">(facoltativa: ti mandiamo il codice famiglia e la scheda)</small><input id="sk-g-email" type="email" autocomplete="email"></label>
+              <label>Email <small class="facoltativo">(quella con cui sei entrato: lì ti mandiamo il codice famiglia e la scheda)</small><input id="sk-g-email" type="email" autocomplete="email"></label>
               <label>Cellulare per le comunicazioni <span class="req">*</span><input id="sk-g-tel" type="tel" inputmode="tel" autocomplete="tel"><small class="sk-aiuto">Qui ti mandiamo avvisi e cambi di programma, anche su WhatsApp.</small></label>
               <label>Un altro numero per le urgenze <small class="facoltativo">(facoltativo)</small><input id="sk-g-tel2" type="tel" inputmode="tel"><small class="sk-aiuto">Per esempio l'altro genitore o un nonno.</small></label>
             </div>
@@ -2253,7 +2254,10 @@ function leggiFam() {
   try { const v = JSON.parse(localStorage.getItem(CHIAVE_FAM) || "null"); if (v && typeof v === "object" && Array.isArray(v.figli)) return v; } catch (e) {}
   return null;
 }
+const MAX_FIGLI = 4; // lo stesso limite è nel foglio Google (MAX_BAMBINI_PER_FAMIGLIA)
 let FAM = leggiFam();
+// dal 4 dicembre si entra con il codice per email: chi era entrato prima senza codice deve rientrare
+if (CONFIG.endpoint && FAM && FAM.verificato && !FAM.token) FAM.verificato = false;
 function salvaFam() { try { localStorage.setItem(CHIAVE_FAM, JSON.stringify(FAM)); } catch (e) {} }
 let figlioAttivo = null;   // chi sta scegliendo con la fiaba
 const figlioCorrente = () => (FAM && FAM.figli.find(f => f.id === figlioAttivo)) || null;
@@ -3395,30 +3399,62 @@ $("f-accesso").addEventListener("submit", e => {
   const err = $("a-errore");
   if (!nome || !cognome) { err.textContent = "Scrivi il tuo nome e il tuo cognome."; return; }
   if (!/^3\d{8,9}$/.test(cell)) { err.textContent = "Scrivi un numero di cellulare italiano valido, per esempio 333 123 4567."; return; }
+  const email = $("a-email").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Scrivi la tua email: ti mandiamo lì il codice per entrare."; return; }
   if (!$("a-privacy").checked) { err.textContent = "Per continuare serve il consenso alla privacy."; return; }
   err.textContent = "";
-  const stessoNumero = FAM && FAM.genitore && FAM.genitore.cell === cell;
-  if (!stessoNumero) FAM = { genitore: { nome, cognome, cell }, verificato: false, figli: [], confermata: false };
-  else Object.assign(FAM.genitore, { nome, cognome });
-  // niente codice di 6 cifre: si entra subito (il codice famiglia arriva per email dopo l'invio)
-  FAM.verificato = true; salvaFam();
-  vai("famiglia");
+  const stessaFamiglia = FAM && FAM.genitore && (FAM.genitore.email === email || (!FAM.genitore.email && FAM.genitore.cell === cell));
+  if (!stessaFamiglia) FAM = { genitore: { nome, cognome, cell, email }, verificato: false, figli: [], confermata: false };
+  else Object.assign(FAM.genitore, { nome, cognome, cell, email });
+  FAM.verificato = false; delete FAM.token; salvaFam();
+  mandaCodiceEmail(e.submitter || $("f-accesso").querySelector("button[type=submit]"), err).then(ok => { if (ok) vai("codice"); });
 });
+// chiede al foglio Google di mandare il codice di 6 cifre all'email del genitore
+async function mandaCodiceEmail(btn, err) {
+  if (!CONFIG.endpoint) { nuovoCodice(); return true; }
+  const testo = btn.innerHTML; btn.disabled = true; btn.textContent = "Invio del codice…";
+  try {
+    const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify({ azione: "codice", email: FAM.genitore.email, nome: FAM.genitore.nome }) });
+    const j = await r.json();
+    if (!j.ok) { err.textContent = j.errore || "Non siamo riusciti a mandare il codice. Riprova."; return false; }
+    return true;
+  } catch (x) {
+    err.textContent = `Non siamo riusciti a mandare il codice (problema di connessione). Riprova tra poco; se non funziona chiamaci al ${CONFIG.contatti.telefono}.`;
+    return false;
+  } finally { btn.disabled = false; btn.innerHTML = testo; icone(); }
+}
 DISEGNA.accesso = () => {
-  if (FAM && FAM.genitore) { $("a-nome").value = FAM.genitore.nome; $("a-cognome").value = FAM.genitore.cognome; $("a-cell").value = FAM.genitore.cell; }
+  if (FAM && FAM.genitore) { $("a-nome").value = FAM.genitore.nome; $("a-cognome").value = FAM.genitore.cognome; $("a-cell").value = FAM.genitore.cell; $("a-email").value = FAM.genitore.email || ""; }
 };
 DISEGNA.codice = () => {
-  $("c-numero").textContent = cellBello(FAM.genitore.cell);
-  if (!codiceProva) nuovoCodice();
+  $("c-numero").textContent = FAM.genitore.email || "";
+  $("c-prova").hidden = !!CONFIG.endpoint;
+  if (!CONFIG.endpoint && !codiceProva) nuovoCodice();
   $("c-input").value = ""; $("c-errore").textContent = "";
   setTimeout(() => $("c-input").focus(), 100);
 };
-$("c-rimanda").addEventListener("click", () => { nuovoCodice(); avvisa("Ti abbiamo mandato un nuovo codice."); });
+$("c-rimanda").addEventListener("click", async e => { if (await mandaCodiceEmail(e.currentTarget, $("c-errore"))) { $("c-errore").textContent = ""; avvisa("Ti abbiamo mandato un nuovo codice."); } });
 $("c-cambia").addEventListener("click", () => vai("accesso"));
-$("f-codice").addEventListener("submit", e => {
+$("f-codice").addEventListener("submit", async e => {
   e.preventDefault();
-  if ($("c-input").value.replace(/\D/g, "") !== codiceProva) { $("c-errore").textContent = "Il codice non è giusto. Controlla il messaggio su WhatsApp e riprova."; return; }
-  FAM.verificato = true; salvaFam(); codiceProva = "";
+  const scritto = $("c-input").value.replace(/\D/g, ""), err = $("c-errore");
+  if (scritto.length !== 6) { err.textContent = "Il codice ha 6 cifre: lo trovi nell'email che ti abbiamo mandato."; return; }
+  if (!CONFIG.endpoint) {
+    if (scritto !== codiceProva) { err.textContent = "Il codice non è giusto. Controlla l'email e riprova."; return; }
+    FAM.token = "prova";
+  } else {
+    const btn = e.submitter || $("f-codice").querySelector("button[type=submit]"), testo = btn.innerHTML;
+    btn.disabled = true; btn.textContent = "Controllo…";
+    try {
+      const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify({ azione: "verifica", email: FAM.genitore.email, codice: scritto }) });
+      const j = await r.json();
+      if (!j.ok) { err.textContent = j.errore || "Il codice non è giusto. Riprova."; return; }
+      FAM.token = j.token; FAM.genitore.email = j.email;
+    } catch (x) {
+      err.textContent = "Problema di connessione: riprova tra poco."; return;
+    } finally { btn.disabled = false; btn.innerHTML = testo; icone(); }
+  }
+  err.textContent = ""; FAM.verificato = true; salvaFam(); codiceProva = "";
   vai("famiglia");
 });
 
@@ -3533,6 +3569,7 @@ $("f-figlio").addEventListener("submit", e => {
   const posto = figlioInModifica ? FAM.figli.findIndex(x => x.id === figlioInModifica) : FAM.figli.length;
   const nome = $("fg-nome").value.trim();
   if (!nome) { err.textContent = "Scrivi il nome del bambino o della bambina."; $("fg-nome").focus(); return; }
+  if (!figlioInModifica && FAM.figli.length >= MAX_FIGLI) { err.textContent = `Si possono iscrivere al massimo ${MAX_FIGLI} bambini per famiglia. Per iscriverne di più chiama gli organizzatori al ${CONFIG.contatti.telefono}.`; return; }
   const a = etaBimbo(nascita);
   if (!nascita || isNaN(a)) { err.textContent = "Scrivi la data di nascita."; return; }
   if (a < CONFIG.etaMin || a > CONFIG.etaMax) { err.textContent = `Nola Land è per bambini e ragazzi dai ${CONFIG.etaMin} ai ${CONFIG.etaMax} anni: a dicembre ${nome} avrà ${a} anni.`; return; }
@@ -3624,6 +3661,7 @@ DISEGNA.conferma = () => {
       </div>
     </article>`).join("");
   Object.entries(CAMPI_G).forEach(([k, id]) => { $(id).value = sk.genitore[k] || ""; });
+  if (FAM.genitore.email) { $("sk-g-email").value = FAM.genitore.email; $("sk-g-email").readOnly = true; }
   $("sk-delegati").value = sk.delegati || "";
   // i dati di ogni bambino iscritto
   $("sk-figli").innerHTML = iscritti().map(f => {
@@ -3757,7 +3795,8 @@ $("f-conferma").addEventListener("submit", async e => {
   CONFIG.calendario.flatMap(d => d.cose).forEach(c => { if (!c[3]) return; const t = LAB[c[3]] ? LAB[c[3]].tag.toLowerCase() : c[3]; (fasce[t] = fasce[t] || []); if (!fasce[t].includes(c[4] || "")) fasce[t].push(c[4] || ""); });
   // se la famiglia aveva già inviato l'iscrizione, il foglio Google la aggiorna (stesso codice) invece di farne una nuova
   const codicePrecedente = FAM.inviata && !FAM.inviata.prova ? FAM.inviata.codice : "";
-  const dati = { genitore: g, minori, delegati: sk.delegati, codicePrecedente, consensoPrivacy: !!sk.aut.privacy, autorizzazioni, posti: CONFIG.postiPerAttivita || 10, sito_web: "", inviatoIl: new Date().toISOString() };
+  if (FAM.genitore.email) g.email = FAM.genitore.email;
+  const dati = { genitore: g, minori, delegati: sk.delegati, codicePrecedente, token: FAM.token || "", consensoPrivacy: !!sk.aut.privacy, autorizzazioni, posti: CONFIG.postiPerAttivita || 10, sito_web: "", inviatoIl: new Date().toISOString() };
   const btn = $("sk-invia"), testo = btn.innerHTML;
   btn.disabled = true; btn.textContent = "Invio in corso…";
   try {
@@ -3765,7 +3804,7 @@ $("f-conferma").addEventListener("submit", async e => {
     if (CONFIG.endpoint) {
       const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(dati) });
       const j = await r.json();
-      if (!j.ok) { const e = new Error(j.errore || "errore"); e.pieni = j.pieni; throw e; }
+      if (!j.ok) { const e = new Error(j.errore || "errore"); e.pieni = j.pieni; e.rientra = j.rientra; e.dalServer = !!j.errore; throw e; }
       codice = j.codice;
     } else {
       await new Promise(r => setTimeout(r, 500));
@@ -3782,6 +3821,8 @@ $("f-conferma").addEventListener("submit", async e => {
       $("cf-errore").textContent = `Mentre compilavate, altri bambini hanno preso gli ultimi posti: ${err.pieni.join(", ")} è sold out. Torna alla famiglia e fai scegliere un altro laboratorio, poi invia di nuovo.`;
       return;
     }
+    if (err.rientra) { FAM.verificato = false; delete FAM.token; salvaFam(); avvisa("Rientra con la tua email: ti mandiamo un nuovo codice."); vai("accesso"); return; }
+    if (err.dalServer) { $("cf-errore").textContent = `La scheda non è stata inviata: ${err.message}`; return; }
     $("cf-errore").textContent = `La scheda non è stata inviata (problema di connessione o del servizio). Riprova tra qualche minuto; se non funziona chiamaci al ${CONFIG.contatti.telefono}.`;
   } finally { btn.disabled = false; btn.innerHTML = testo; icone(); }
 });
