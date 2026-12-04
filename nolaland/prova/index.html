@@ -1552,8 +1552,8 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           <p class="sopra-titolo">La scelta dei laboratori</p>
           <h2>Tocca a te, <span id="fb-titolo-nome"></span>!</h2>
         </div>
-        <p class="fb-aiuto">Sfoglia il libro della città invisibile: tocca un giglio o la Barca, apri il quadro con la storia e premi il bottone <b>«Scegli!»</b> sulle botteghe che vuoi provare. Dal 5 al 10 dicembre puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max" hidden></b>; dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti). Non sai decidere? Sotto il libro c'è il gioco «Che artista sei?».</p>
-        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Dal 5 al 10 dicembre puoi scegliere <b>Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>; dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti).</p>
+        <p class="fb-aiuto">Sfoglia il libro della città invisibile: tocca un giglio o la Barca, apri il quadro con la storia e premi il bottone <b>«Scegli!»</b> sulle botteghe che vuoi provare. Per ora puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max" hidden></b>. <span class="fase-poi">Dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti).</span> Non sai decidere? Sotto il libro c'è il gioco «Che artista sei?».</p>
+        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Per ora puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>. <span class="fase-poi">Dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti).</span></p>
         <div class="scelta-cell" id="scelta-cell"></div>
       </div>
       <div class="barra-scelta" id="barra-scelta">
@@ -2180,10 +2180,28 @@ $("nastro").innerHTML = `<ul>${voci}</ul><ul>${voci}</ul>`;
 // La famiglia (versione di prova: resta salvata solo in questo browser).
 // FAM = { genitore: {nome, cognome, cell}, verificato, figli: [{id, nome, nascita, timbro: {disegno, colore, iniziali, rot}, scelte: [], numero, visti: {lab: data}}], confermata }
 const CHIAVE_FAM = "nolaland-famiglia-prova";
-// per ora: lo Sport più un solo altro laboratorio (MAX_LAB = 2 in tutto)
-const MAX_LAB = 2;
-const soloUnoPiuSport = true;
+// le tre fasi delle iscrizioni (le stesse date sono in apps-script.gs, che le controlla di nuovo):
+// fino al 10 dicembre Sport + 1 laboratorio, dall'11 al 15 Sport + 2, dal 16 Sport + 3 (se ci sono posti)
+const FASI_ISCRIZIONE = [["1216", 3], ["1211", 2]];   // [dal giorno (MMgg), laboratori oltre lo Sport]
+function laboratoriConsentiti() {
+  // per provare in locale: ?fase=2 o ?fase=3
+  const prova = /^(localhost|127\.)/.test(location.hostname) && /[?&]fase=([123])/.exec(location.search);
+  if (prova) return Number(prova[1]);
+  const p = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const oggi = p.find(x => x.type === "month").value + p.find(x => x.type === "day").value;
+  for (const [dal, n] of FASI_ISCRIZIONE) if (oggi >= dal) return n;
+  return 1;
+}
+const MAX_ALTRI = laboratoriConsentiti();
+const MAX_LAB = MAX_ALTRI + 1;   // lo Sport più gli altri laboratori
 const altroLab = f => f.scelte.find(x => LAB[x] && !LAB[x].sport);
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".fase-testo").forEach(b => b.textContent = testoFase(MAX_ALTRI));
+  document.querySelectorAll(".fase-poi").forEach(b => b.textContent = prossimaFase());
+});
+const altriLab = f => f.scelte.filter(x => LAB[x] && !LAB[x].sport);
+const testoFase = n => n === 1 ? "Sport + un solo laboratorio" : `Sport + ${n} laboratori`;
+const prossimaFase = () => MAX_ALTRI === 1 ? "Dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti)." : MAX_ALTRI === 2 ? "Dal 16 dicembre se ne potrà aggiungere un terzo, se ci sono posti." : "";
 // Le attività del calendario collegate a un laboratorio. Ognuna è una "sessione": un giorno, un orario, un'età, i suoi posti.
 // Se un laboratorio si fa in più giorni per la stessa età, il bambino sceglie il giorno (f.giorni = { laboratorio: chiave }).
 const SESSIONI = CONFIG.calendario.flatMap(d => d.cose.filter(c => c[3]).map(([ora, cosa, dove, lab, fascia]) => ({ k: `${lab}|${d.n}|${ora}`, lab, n: d.n, g: d.g, ora, cosa, dove, fascia: fascia || "" })));
@@ -2254,7 +2272,7 @@ async function scegliLab(id, giornoScelto) {
   if (i >= 0) { f.scelte.splice(i, 1); if (f.giorni) delete f.giorni[id]; }
   else {
     if (!perEta(id, f)) { avvisa(`${LAB[id].tag} è per bambini di ${etaLab(id)}: ${f.nome} ha ${etaBimbo(f.nascita)} anni. Scegli un altro laboratorio.`); return; }
-    if (soloUnoPiuSport && !LAB[id].sport && altroLab(f)) { avvisa(`Dal 5 al 10 dicembre si può scegliere Sport + un solo laboratorio (dall’11 dicembre se ne potrà aggiungere un secondo). ${f.nome} ha già scelto ${LAB[altroLab(f)].tag}: toglilo se vuoi cambiarlo.`); return; }
+    if (!LAB[id].sport && altriLab(f).length >= MAX_ALTRI) { avvisa(`Per ora si può scegliere ${testoFase(MAX_ALTRI)}. ${prossimaFase()} ${f.nome} ha già scelto ${altriLab(f).map(x => LAB[x].tag).join(", ").replace(/, ([^,]*)$/, " e $1")}: togline uno se vuoi cambiare.`.replace(/\s+/g, " ")); return; }
     if (f.scelte.length >= MAX_LAB) { avvisa(`Hai già messo ${MAX_LAB} timbri. Togline uno per sceglierne un altro.`); return; }
     if (postiPerBimbo(id, f) === 0) { avvisa(`${LAB[id].tag}: sold out! I posti sono finiti. Scegli un altro laboratorio.`); return; }
     // il giorno: se per la sua età ci sono più giorni, lo sceglie; se ce n'è uno solo, è quello
@@ -3428,9 +3446,9 @@ DISEGNA.famiglia = () => {
         : `<h3>${esc(f.nome)}</h3>`}
       <p class="eta">${etaBimbo(f.nascita)} anni</p>
       <div class="scelti">${f.scelte.length ? f.scelte.filter(id => LAB[id]).map(id => { const gb = giornoBreve(f, id), piu = sessioniPer(id, f).length > 1; return `<span class="${senzaGiorno(f, id) ? "manca-giorno" : ""}">${esc(LAB[id].tag)}${gb ? `<small>${esc(gb)}</small>` : ""}${piu ? `<button type="button" class="cambia-giorno" data-giorno="${esc(f.id)}|${esc(id)}">${gb ? "cambia giorno" : "scegli il giorno"}</button>` : ""}</span>`; }).join("") : "<em>Non ha ancora scelto i laboratori</em>"}</div>
-      ${f.scelte.length && f.scelte.length < MAX_LAB ? `<button type="button" class="btn giallo aggiungi-lab" data-gioca="${esc(f.id)}"><i data-lucide="plus"></i>${altroLab(f) ? "Aggiungi lo Sport" : "Aggiungi un altro laboratorio"}</button>` : ""}
+      ${f.scelte.length && f.scelte.length < MAX_LAB ? `<button type="button" class="btn giallo aggiungi-lab" data-gioca="${esc(f.id)}"><i data-lucide="plus"></i>${altriLab(f).length >= MAX_ALTRI ? "Aggiungi lo Sport" : "Aggiungi un altro laboratorio"}</button>` : ""}
       <button type="button" class="btn ${f.scelte.length ? "vuoto" : "giallo"}" data-gioca="${esc(f.id)}"><i data-lucide="book-open"></i>${f.scelte.length ? "Cambia le scelte" : "Scegli i laboratori"}</button>
-      ${f.scelte.length >= MAX_LAB ? `<p class="pieno-lab">Ha già scelto Sport + un laboratorio. Dall’11 dicembre potrà aggiungerne un secondo, dal 16 un terzo (se ci sono posti).</p>` : ""}
+      ${f.scelte.length >= MAX_LAB ? `<p class="pieno-lab">Ha già scelto ${testoFase(MAX_ALTRI)}, il massimo per ora. ${prossimaFase()}</p>` : ""}
       <div class="piede-tessera"><button type="button" class="link-btn" data-modifica="${esc(f.id)}">Modifica</button><button type="button" class="link-btn" data-togli="${esc(f.id)}">Togli</button></div>
     </article>`).join("") + `
     <button type="button" class="tessera nuova" data-aggiungi><span class="piu"><i data-lucide="plus"></i></span><b>${n ? "Aggiungi un altro figlio" : "Aggiungi un figlio"}</b><span class="piccolo">nome, data di nascita e timbro</span></button>`;
@@ -3539,7 +3557,7 @@ $("f-figlio").addEventListener("submit", e => {
 function aggiornaBarraScelta() {
   const f = figlioCorrente(); if (!f) return;
   const sc = f.scelte.filter(id => LAB[id]);
-  $("fb-scelti").innerHTML = sc.length ? sc.map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") + (sc.length < MAX_LAB ? `<em>${MAX_LAB - sc.length} ancora</em>` : "") : `<em>Nessun timbro ancora: Sport + un solo laboratorio</em>`;
+  $("fb-scelti").innerHTML = sc.length ? sc.map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") + (sc.length < MAX_LAB ? `<em>${MAX_LAB - sc.length} ancora</em>` : "") : `<em>Nessun timbro ancora: ${testoFase(MAX_ALTRI)}</em>`;
 }
 DISEGNA.fiaba = () => {
   const f = figlioCorrente();
@@ -3744,7 +3762,9 @@ $("f-conferma").addEventListener("submit", async e => {
   // le fasce d'età di ogni laboratorio del calendario: il foglio Google controlla che ci siano ancora posti
   const fasce = {};
   CONFIG.calendario.flatMap(d => d.cose).forEach(c => { if (!c[3]) return; const t = LAB[c[3]] ? LAB[c[3]].tag.toLowerCase() : c[3]; (fasce[t] = fasce[t] || []); if (!fasce[t].includes(c[4] || "")) fasce[t].push(c[4] || ""); });
-  const dati = { genitore: g, minori, delegati: sk.delegati, consensoPrivacy: !!sk.aut.privacy, autorizzazioni, posti: CONFIG.postiPerAttivita || 10, sito_web: "", inviatoIl: new Date().toISOString() };
+  // se la famiglia aveva già inviato l'iscrizione, il foglio Google la aggiorna (stesso codice) invece di farne una nuova
+  const codicePrecedente = FAM.inviata && !FAM.inviata.prova ? FAM.inviata.codice : "";
+  const dati = { genitore: g, minori, delegati: sk.delegati, codicePrecedente, consensoPrivacy: !!sk.aut.privacy, autorizzazioni, posti: CONFIG.postiPerAttivita || 10, sito_web: "", inviatoIl: new Date().toISOString() };
   const btn = $("sk-invia"), testo = btn.innerHTML;
   btn.disabled = true; btn.textContent = "Invio in corso…";
   try {
