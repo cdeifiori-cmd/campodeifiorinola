@@ -2131,7 +2131,9 @@ const CONFIG = {
     { id: "cinema",     tag: "Recitazione",     icona: "clapperboard", x: 1060, y: 330, nome: "Recitazione cinetelevisiva", chi: "Officine in Scena", luogo: "Officine in Scena, viale Francesco Napolitano",
       indovinello: "Dove qualcuno grida «Ciak, si gira!»?", frase: "Davanti alla telecamera, come i veri attori." },
     { id: "volley",     tag: "Sport",      icona: "dumbbell",     sport: true,   x: 690, y: 590, nome: "Sport in palestra", chi: "Paolino Marotta", luogo: "Palestra Life Feel, via Stella 23",
-      indovinello: "Dove si corre, si salta e si gioca in squadra?", frase: "Corse, salti e giochi di squadra: in palestra ci si muove e ci si diverte insieme." },
+      indovinello: "Dove si corre, si salta e si gioca in squadra?", frase: "Corse, salti e giochi di squadra: in palestra ci si muove e ci si diverte insieme.",
+      // il testo della palestra, sotto la frase nel quadro della fiaba
+      racconto: ["Palestra Life SSD: promozione dell’attività motoria e del benessere psicofisico. Dotata di una sala pesi di 700 metri quadrati e di ambienti dedicati alle attività di gruppo, propone diverse discipline sportive, avvalendosi di istruttori qualificati."] },
     { id: "ambiente",   tag: "Ambiente",   icona: "leaf",         x: 1060, y: 585, nome: "Laboratorio ambientale", chi: "Legambiente Nola", luogo: "Parco Paolino Avella, rione Gescal",
       indovinello: "Dove si piantano i sogni verdi?", frase: "Alberi, piante e piccoli gesti per una città più verde." },
     { id: "archeo",     tag: "Centro storico", icona: "landmark", x: 720, y: 330, nome: "Viaggio nel centro storico di Nola", chi: "Meridies", luogo: "Meridies",
@@ -4895,6 +4897,40 @@ const BARCA_FIABA = {
     libraia(cx + .36 * r, cy + .02 * r, .8 * r, "#4a2a1a", true, "#f6f3ec", "#cf2a1f", .07);
     fs(a, poli([[cx - .3 * r, cy + .85 * r], [cx, cy + .78 * r], [cx + .3 * r, cy + .85 * r], [cx + .3 * r, cy + 1.05 * r], [cx - .3 * r, cy + 1.05 * r]]), "#24508f", .02);
   }
+  // Sport: Paolino Marotta, capelli grigi a spazzola, occhiali da sole trasparenti con le lenti blu, gran sorriso, maglietta bianca
+  function ritrattoSport(a, cx, cy, r) {
+    fs(a, cerchio(cx, cy, r), "#c9a24a", 0);
+    [-.55, -.1, .35].forEach(y => fs(a, rett(cx - r, cy + y * r, 2 * r, .04 * r), "rgba(120,85,20,.35)", 0));
+    // maglietta bianca e la tracolla nera
+    const corpo = P(); corpo.moveTo(cx - 1.05 * r, cy + 1.05 * r); corpo.quadraticCurveTo(cx - .9 * r, cy + .45 * r, cx - .15 * r, cy + .42 * r); corpo.lineTo(cx + .15 * r, cy + .42 * r);
+    corpo.quadraticCurveTo(cx + .9 * r, cy + .45 * r, cx + 1.05 * r, cy + 1.05 * r); corpo.closePath();
+    fs(a, corpo, "#f7f5ef", .03);
+    fs(a, poli([[cx + .5 * r, cy + .5 * r], [cx + .68 * r, cy + .52 * r], [cx + .62 * r, cy + 1.05 * r], [cx + .42 * r, cy + 1.05 * r]]), "#1f1f24", .02);
+    // collo e viso
+    fs(a, rett(cx - .13 * r, cy + .18 * r, .26 * r, .28 * r), "#e0a985", .02);
+    a.lineWidth = .025 * r; a.strokeStyle = "#cfc9bb"; a.beginPath(); a.arc(cx, cy + .38 * r, .15 * r, .3, Math.PI - .3); a.stroke();
+    fs(a, ellisse(cx - .33 * r, cy - .02 * r, .06 * r, .1 * r), "#e0a985", .02); fs(a, ellisse(cx + .33 * r, cy - .02 * r, .06 * r, .1 * r), "#e0a985", .02);
+    fs(a, ellisse(cx, cy - .02 * r, .32 * r, .4 * r), "#e8b590", .03);
+    // capelli grigi a spazzola
+    const ch = P(); ch.moveTo(cx - .32 * r, cy - .16 * r); ch.lineTo(cx - .34 * r, cy - .36 * r);
+    [[-.3, -.5], [-.24, -.42], [-.18, -.6], [-.1, -.5], [-.04, -.64], [.04, -.52], [.1, -.66], [.16, -.52], [.24, -.6], [.28, -.44], [.34, -.48]].forEach(([x, y]) => ch.lineTo(cx + x * r, cy + y * r));
+    ch.lineTo(cx + .34 * r, cy - .16 * r); ch.quadraticCurveTo(cx + .28 * r, cy - .38 * r, cx, cy - .4 * r); ch.quadraticCurveTo(cx - .28 * r, cy - .38 * r, cx - .32 * r, cy - .16 * r); ch.closePath();
+    fs(a, ch, "#9a9894", .025);
+    a.lineWidth = .015 * r; a.strokeStyle = "#d6d4cf"; a.beginPath(); a.moveTo(cx - .15 * r, cy - .45 * r); a.lineTo(cx - .1 * r, cy - .55 * r); a.moveTo(cx + .08 * r, cy - .46 * r); a.lineTo(cx + .1 * r, cy - .58 * r); a.stroke();
+    // occhiali da sole: montatura trasparente, lenti blu
+    for (const dx of [-.16, .16]) {
+      const o = P(); o.roundRect ? o.roundRect(cx + dx * r - .14 * r, cy - .15 * r, .28 * r, .17 * r, .03 * r) : o.rect(cx + dx * r - .14 * r, cy - .15 * r, .28 * r, .17 * r);
+      const g = a.createLinearGradient(0, cy - .15 * r, 0, cy + .02 * r); g.addColorStop(0, "#5f8fe0"); g.addColorStop(1, "#1d2f8a");
+      a.fillStyle = g; a.fill(o); a.lineWidth = .045 * r; a.strokeStyle = "#e6eef2"; a.stroke(o); a.lineWidth = .012 * r; a.strokeStyle = INK; a.stroke(o);
+      fs(a, poli([[cx + dx * r - .08 * r, cy - .12 * r], [cx + dx * r - .02 * r, cy - .12 * r], [cx + dx * r - .1 * r, cy - .02 * r]]), "rgba(255,255,255,.45)", 0);
+    }
+    a.lineWidth = .04 * r; a.strokeStyle = "#e6eef2"; a.beginPath(); a.moveTo(cx - .02 * r, cy - .1 * r); a.lineTo(cx + .02 * r, cy - .1 * r); a.stroke();
+    // naso e il gran sorriso
+    a.lineWidth = .02 * r; a.strokeStyle = "#b9805e"; a.beginPath(); a.moveTo(cx, cy + .02 * r); a.quadraticCurveTo(cx - .06 * r, cy + .1 * r, cx + .03 * r, cy + .12 * r); a.stroke();
+    const bo = P(); bo.moveTo(cx - .18 * r, cy + .17 * r); bo.quadraticCurveTo(cx, cy + .2 * r, cx + .18 * r, cy + .17 * r); bo.quadraticCurveTo(cx, cy + .38 * r, cx - .18 * r, cy + .17 * r); bo.closePath();
+    fs(a, bo, "#fffaf0", .02); a.lineWidth = .015 * r; a.strokeStyle = "#a35a45"; a.beginPath(); a.moveTo(cx - .15 * r, cy + .22 * r); a.quadraticCurveTo(cx, cy + .25 * r, cx + .15 * r, cy + .22 * r); a.stroke();
+    fs(a, cerchio(cx - .24 * r, cy + .14 * r, .05 * r), "rgba(220,110,100,.35)", 0); fs(a, cerchio(cx + .24 * r, cy + .14 * r, .05 * r), "rgba(220,110,100,.35)", 0);
+  }
   // Musicoterapia: Tarsia, capelli mossi castano ramato, rossetto rosso, giacca color ruggine, la mano sotto il mento
   function ritrattoMusica(a, cx, cy, r) {
     fs(a, cerchio(cx, cy, r), "#5fcbe8", 0);
@@ -5215,7 +5251,8 @@ const BARCA_FIABA = {
     ceramica: { nome: "Mate", ritratto: ritrattoMate },
     lettura: { nome: "Bibì & Cocò", ritratto: ritrattoLettura },
     cartapesta: { nome: "Leopoldo", ritratto: ritrattoCartapesta },
-    musica: { nome: "Tarsia", ritratto: ritrattoMusica }
+    musica: { nome: "Tarsia", ritratto: ritrattoMusica },
+    volley: { nome: "Paolino Marotta", ritratto: ritrattoSport }
   };
   // il medaglione su un piccolo cavalletto, con il nome sul nastro
   function medaglione(nome, ritratto, tinta) {
@@ -5439,7 +5476,7 @@ const BARCA_FIABA = {
     danza: { cose: ["regalo", "stella", "nota"], bimbi: ["festa", "festa"] },
     cinema: { cose: ["bobina", "ciak", "stella"], bimbi: ["festa", "festa"] },
     cucina: { cose: ["pizza", "pizza", "pizza"], bimbi: ["festa", "festa"] },
-    volley: { cose: ["stella", "regalo", "stella"], bimbi: ["festa", "festa"] },
+    volley: { cose: ["stella", "regalo", "stella"], bimbi: ["festa", "corda"] },
     riciclo: { cose: ["regalo", "pennello", "regalo"], bimbi: ["pennello", "festa"] },
     sculture: { cose: ["stella", "pennello", "regalo"], bimbi: ["pennello", "festa"] }
   };
@@ -5476,8 +5513,9 @@ const BARCA_FIABA = {
       fs(a, rett(cx - .14, h - .46, .1, .42), b.gonna ? b.pelle : b.gambe, .025); fs(a, rett(cx + .04, h - .46, .1, .42), b.gonna ? b.pelle : b.gambe, .025);
       fs(a, ellisse(cx - .11, h - .04, .1, .045), b.scarpe, .02); fs(a, ellisse(cx + .11, h - .04, .1, .045), b.scarpe, .02);
       const braccio = (x1, y1, x2, y2) => { a.lineWidth = .11; a.strokeStyle = INK; a.beginPath(); a.moveTo(x1, y1); a.lineTo(x2, y2); a.stroke(); a.lineWidth = .07; a.strokeStyle = b.veste; a.stroke(); fs(a, cerchio(x2, y2, .05), b.pelle, .02); };
-      const mani = { pennello: [[cx + .42, .55], [cx - .36, 1.0]], chitarra: [[cx + .22, 1.05], [cx - .3, .95]], libro: [[cx + .22, .92], [cx - .22, .92]], festa: [[cx + .4, .3], [cx - .4, .3]] }[cosa];
-      const dietro = cosa === "festa" || cosa === "pennello";
+      const mani = { pennello: [[cx + .42, .55], [cx - .36, 1.0]], chitarra: [[cx + .22, 1.05], [cx - .3, .95]], libro: [[cx + .22, .92], [cx - .22, .92]], festa: [[cx + .4, .3], [cx - .4, .3]],
+        pesi: [[cx + .33, .24], [cx - .33, .24]], palla: [[cx + .22, .2], [cx - .22, .2]], manubri: [[cx + .46, .66], [cx - .46, .66]], corda: [[cx + .42, 1.08], [cx - .42, 1.08]] }[cosa];
+      const dietro = ["festa", "pennello", "pesi", "palla", "manubri"].includes(cosa);
       if (dietro) { braccio(cx + .16, .85, ...mani[0]); braccio(cx - .16, .85, ...mani[1]); }
       maglia(a, b, poli([[cx - .19, .78], [cx + .19, .78], [cx + .27, h - .42], [cx - .27, h - .42]]), cx, .78, h - .42);
       if (b.gonna) fs(a, poli([[cx - .25, h - .7], [cx + .25, h - .7], [cx + .36, h - .38], [cx - .36, h - .38]]), b.gambe, .03);
@@ -5504,6 +5542,18 @@ const BARCA_FIABA = {
         fs(a, rett(-.03, -.62, .06, .5), "#7a4f2a", .02);
         fs(a, cerchio(0, 0, .17), "#d08a3a", .03); fs(a, cerchio(0, -.17, .13), "#d08a3a", .03);
         fs(a, cerchio(0, -.06, .05), "#3d2b1c", 0); a.restore();
+      }
+      // gli esercizi in palestra: il bilanciere sopra la testa, la palla, i manubri, la corda
+      if (cosa === "pesi") {
+        fs(a, rett(cx - .5, .21, 1.0, .05), "#6b6b70", .02);
+        for (const sx of [-1, 1]) { fs(a, rett(cx + sx * .46 - .045, .1, .09, .27), "#2b2b30", .02); fs(a, rett(cx + sx * .38 - .03, .14, .06, .19), "#cf2a1f", .015); }
+      }
+      if (cosa === "palla") { fs(a, cerchio(cx, .13, .12), "#f4a01c", .03); a.lineWidth = .02; a.strokeStyle = INK; a.beginPath(); a.arc(cx, .13, .12, -1.2, 1.2); a.moveTo(cx - .12, .13); a.lineTo(cx + .12, .13); a.stroke(); }
+      if (cosa === "manubri") for (const [hx, hy] of mani) { fs(a, rett(hx - .02, hy - .1, .04, .2), "#6b6b70", .015); fs(a, rett(hx - .06, hy - .14, .12, .06), "#24508f", .015); fs(a, rett(hx - .06, hy + .08, .12, .06), "#24508f", .015); }
+      if (cosa === "corda") {
+        const [[rx, ry], [lx, ly]] = mani;
+        a.lineWidth = .035; a.strokeStyle = "#cf2a1f"; a.beginPath(); a.moveTo(lx, ly); a.bezierCurveTo(lx - .1, .0, rx + .1, .0, rx, ry); a.stroke();
+        fs(a, rett(lx - .03, ly - .02, .06, .14), "#f4a01c", .015); fs(a, rett(rx - .03, ry - .02, .06, .14), "#f4a01c", .015);
       }
       if (cosa === "libro") {
         fs(a, poli([[cx, .82], [cx - .3, .76], [cx - .3, 1.12], [cx, 1.18]]), "#cf2a1f", .03);
@@ -5569,6 +5619,19 @@ const BARCA_FIABA = {
         else fs(a, rett(x - .23, h - .56, .46, .18), b.gambe, .025);
         braccio(b, x + verso * .14, .62, x + verso * .38, piano - .02);
         testa(b, x, .36, .18);
+      });
+    };
+  }
+  // la palestra: un tappeto blu e quattro bambini che fanno esercizi (bilanciere, corda, manubri, palla)
+  function palestra(i0) {
+    return (a, w, h) => {
+      const t = P(); t.roundRect ? t.roundRect(.15, h - .32, w - .3, .26, .08) : t.rect(.15, h - .32, w - .3, .26);
+      fs(a, t, "#3f7cc4", .03);
+      a.lineWidth = .02; a.strokeStyle = "rgba(255,255,255,.5)"; a.beginPath(); a.moveTo(.3, h - .19); a.lineTo(w - .3, h - .19); a.stroke();
+      ["pesi", "corda", "manubri", "palla"].forEach((cosa, k) => {
+        a.save(); a.translate(.2 + k * (w - .4) / 4, h - 1.65 * .76 - .1); a.scale(.76, .76);
+        bimbo(bimboDi(i0, 2 + k), cosa)(a, (w - .4) / 4 / .76, 1.65);
+        a.restore();
       });
     };
   }
@@ -6078,7 +6141,9 @@ const BARCA_FIABA = {
         ? { w: 1.6, h: 2.3, x: -2.65, z: .45, o: .6, scala: 1.5, d: medaglione(FORMATORI[id].nome, FORMATORI[id].ritratto, tinta), lab: id, anim: (m, t) => m.rotation.z = .015 * Math.sin(t * 1.1) }
         : { w: 1.0, h: 1.65, x: -2.85, z: .6, o: .6, scala: 1.3, d: bimbo(bimboDi(pagina.i, 0), sp.bimbi[0]), anim: (m, t) => m.position.y = m.userData.y0 + Math.max(0, Math.sin(t * 2.2)) * .06 },
       { w: 1.0, h: 1.65, x: 2.85, z: .6, o: .65, scala: 1.3, d: bimbo(bimboDi(pagina.i, 1), sp.bimbi[1]), anim: (m, t) => m.position.y = m.userData.y0 + Math.max(0, Math.sin(t * 2.2 + 1.6)) * .06 },
-      { w: 3.2, h: 1.3, x: 0, z: 1.8, o: .85, scala: 1.5, d: tavolino(sp.cose, tinta, pagina.i) },
+      id === "volley"
+        ? { w: 3.2, h: 1.35, x: 0, z: 1.8, o: .85, scala: 1.5, d: palestra(pagina.i), anim: (m, t) => m.position.y = m.userData.y0 + Math.max(0, Math.sin(t * 2.4)) * .04 }
+        : { w: 3.2, h: 1.3, x: 0, z: 1.8, o: .85, scala: 1.5, d: tavolino(sp.cose, tinta, pagina.i) },
       // le carte napoletane volano fuori dal libro e cadono sul tavolo, due a sinistra e due a destra
       // tanti libri che escono dal libro e atterrano sul tavolo, a destra e a sinistra
       ...(id === "lettura" ? [[-4.8, -2.5], [-5.7, -1.9], [-6.6, -2.7], [-7.0, -1.2], [-7.0, .4], [-4.8, 2.5], [-5.7, 2.95], [-6.5, 2.1], [-4.6, 3.35], [-6.3, 3.45],
