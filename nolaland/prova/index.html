@@ -605,9 +605,11 @@ details .testo-info p{margin:0 0 8px}
 .contatti b svg{width:20px;height:20px}
 .contatti a{color:#fff}
 .piede{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;font-size:.88rem;color:#bfae97}
-.piede .link-admin{color:inherit;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
-.piede .link-admin:hover{color:#fff}
-.piede .link-admin svg{width:14px;height:14px}
+/* in alto a destra: il cruscotto per chi organizza */
+.admin-top{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:700;font-size:.88rem;padding:7px 14px;border:2px solid currentColor;border-radius:999px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.top.scorsa .admin-top{text-shadow:none}
+.admin-top:hover{background:rgba(255,255,255,.18)}
+.admin-top svg{width:15px;height:15px}
 @media (max-width:760px){.contatti{grid-template-columns:1fr}}
 
 /* ---------- due siti dalla stessa pagina: genitori (normale) e ragazzi (data-sito="ragazzi") ---------- */
@@ -1442,6 +1444,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
       <a class="altro-sito" href="../">Per i genitori</a>
     </nav>
     <div class="top-bottoni">
+      <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
     </div>
     <div class="solo-area">
       <button type="button" class="btn giallo" data-vai="famiglia" id="top-famiglia" hidden><i data-lucide="users"></i>La mia famiglia</button>
@@ -2010,7 +2013,6 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
     <div class="piede">
       <span>Associazione Campo dei Fiori ODV · Nola, dal 1993</span>
       <span>Progetto finanziato dal Comune di Nola · attività gratuite</span>
-      <a class="link-admin" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener"><i data-lucide="lock"></i>Area organizzatori</a>
     </div>
   </div>
 </footer>
