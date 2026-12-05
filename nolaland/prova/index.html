@@ -5984,8 +5984,8 @@ const BARCA_FIABA = {
   ];
 
   /* ---------- il cielo della piazza: sole, aereo con lo striscione, uccelli ---------- */
-  function cartaVolante(w, h, d, seg = 1) {
-    const m = .06, tex = texture(ritaglio(w, h, d, m));
+  function cartaVolante(w, h, d, seg = 1, m = .06) {
+    const tex = texture(ritaglio(w, h, d, m));
     const mesh = new T.Mesh(new T.PlaneGeometry(w + 2 * m, h + 2 * m, seg, 1), new T.MeshStandardMaterial({ map: tex, alphaTest: .5, side: T.DoubleSide, roughness: .9 }));
     mesh.castShadow = true;
     mesh.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: tex, alphaTest: .5 });
@@ -6106,6 +6106,164 @@ const BARCA_FIABA = {
       fs(a, cerchio(.34, .1, .022), "#fffaf0", 0); fs(a, cerchio(.345, .1, .011), INK, 0);
     };
   }
+  // il cameriere di Pizza Lab: giacca bianca, papillon, il piatto con la pizza in alto su una mano
+  function cameriere(fase) {
+    return (a, w, h) => {
+      a.lineCap = "round"; a.lineJoin = "round";
+      // le gambe nere che camminano
+      [[.42, fase ? .08 : -.08], [.56, fase ? -.08 : .08]].forEach(([x, d]) => {
+        a.lineWidth = .1; a.strokeStyle = INK; a.beginPath(); a.moveTo(x, 1.0); a.lineTo(x + d, 1.36); a.stroke();
+        a.lineWidth = .07; a.strokeStyle = "#2a2a2a"; a.stroke();
+        fs(a, ellisse(x + d + .04, 1.39, .07, .035), "#1f1712", .015);
+      });
+      // la giacca bianca e il grembiule
+      fs(a, poli([[.32, .56], [.66, .56], [.7, 1.02], [.28, 1.02]]), "#fffaf0", .03);
+      fs(a, poli([[.36, .8], [.64, .8], [.66, 1.12], [.34, 1.12]]), "#e2231a", .025);
+      [.62, .7, .78].forEach(y => fs(a, cerchio(.49, y, .016), "#c9a24a", 0));
+      // il braccio piegato con il tovagliolo
+      a.lineWidth = .09; a.strokeStyle = INK; a.beginPath(); a.moveTo(.36, .62); a.lineTo(.3, .8); a.lineTo(.42, .86); a.stroke();
+      a.lineWidth = .065; a.strokeStyle = "#fffaf0"; a.stroke();
+      fs(a, poli([[.38, .84], [.48, .84], [.46, 1.0], [.4, .98]]), "#69b3de", .015);
+      // il braccio alzato che regge il piatto
+      a.lineWidth = .09; a.strokeStyle = INK; a.beginPath(); a.moveTo(.62, .62); a.lineTo(.78, .5); a.lineTo(.8, .3); a.stroke();
+      a.lineWidth = .065; a.strokeStyle = "#fffaf0"; a.stroke();
+      fs(a, cerchio(.8, .29, .04), "#f2c49b", .02);
+      // il piatto con la pizza: bordo dorato, pomodoro, mozzarella e basilico
+      a.save(); a.translate(.8, .24); a.rotate(fase ? .04 : -.04);
+      fs(a, ellisse(0, 0, .34, .07), "#e8eef2", .025);
+      fs(a, ellisse(0, -.03, .27, .07), "#e7b35a", .022);
+      fs(a, ellisse(0, -.04, .22, .05), "#cf2a1f", 0);
+      [[-.12, -.04], [.02, -.05], [.13, -.03], [-.04, -.02]].forEach(([x, y]) => fs(a, ellisse(x, y, .035, .018), "#fffaf0", 0));
+      [[-.06, -.06], [.08, -.04]].forEach(([x, y]) => fs(a, ellisse(x, y, .025, .012, .5), "#2c7a57", 0));
+      a.lineWidth = .012; a.strokeStyle = "rgba(255,255,255,.8)"; [[-.08, -.14], [.04, -.16], [.14, -.13]].forEach(([x, y]) => { a.beginPath(); a.moveTo(x, -.08); a.quadraticCurveTo(x + .03, y + .03, x, y); a.stroke(); });
+      a.restore();
+      // il papillon, la testa, i baffi e i capelli
+      fs(a, poli([[.43, .54], [.49, .57], [.43, .6]]), INK, 0); fs(a, poli([[.55, .54], [.49, .57], [.55, .6]]), INK, 0);
+      fs(a, cerchio(.49, .42, .13), "#f2c49b", .03);
+      fs(a, poli([[.36, .4], [.38, .3], [.5, .27], [.62, .32], [.62, .38], [.52, .33], [.42, .36]]), "#3b2a20", .02);
+      fs(a, cerchio(.55, .41, .018), INK, 0);
+      fs(a, ellisse(.57, .47, .06, .02), "#3b2a20", 0);
+      a.lineWidth = .015; a.strokeStyle = INK; a.beginPath(); a.arc(.57, .49, .03, .3, 2.6); a.stroke();
+      fs(a, cerchio(.53, .45, .025), "rgba(236,90,110,.5)", 0);
+    };
+  }
+  // il gelataio della piazza: spinge il carrettino con l'ombrellone a strisce e i coni in fila
+  function gelataio(fase) {
+    return (a, w, h) => {
+      a.lineCap = "round"; a.lineJoin = "round";
+      // le gambe che camminano
+      [[.3, fase ? .08 : -.08], [.42, fase ? -.08 : .08]].forEach(([x, d]) => {
+        a.lineWidth = .1; a.strokeStyle = INK; a.beginPath(); a.moveTo(x, 1.12); a.lineTo(x + d, 1.46); a.stroke();
+        a.lineWidth = .07; a.strokeStyle = "#24508f"; a.stroke();
+        fs(a, ellisse(x + d + .04, 1.49, .07, .035), "#7a4f2a", .015);
+      });
+      // il gelataio: camice bianco a righe azzurre, cappello da marinaio
+      fs(a, poli([[.22, .72], [.5, .72], [.54, 1.16], [.18, 1.16]]), "#fffaf0", .03);
+      a.lineWidth = .02; a.strokeStyle = "#69b3de"; [.28, .36, .44].forEach(x => { a.beginPath(); a.moveTo(x, .74); a.lineTo(x + .01, 1.14); a.stroke(); });
+      a.lineWidth = .09; a.strokeStyle = INK; a.beginPath(); a.moveTo(.44, .8); a.lineTo(.66, .92); a.stroke();
+      a.lineWidth = .065; a.strokeStyle = "#fffaf0"; a.stroke();
+      fs(a, cerchio(.67, .92, .04), "#f2c49b", .02);
+      fs(a, cerchio(.37, .58, .13), "#f2c49b", .03);
+      fs(a, cerchio(.43, .56, .018), INK, 0);
+      fs(a, ellisse(.45, .63, .06, .02), "#3b2a20", 0);
+      a.lineWidth = .015; a.strokeStyle = INK; a.beginPath(); a.arc(.44, .65, .03, .3, 2.6); a.stroke();
+      fs(a, cerchio(.41, .62, .025), "rgba(236,90,110,.5)", 0);
+      fs(a, poli([[.22, .5], [.52, .5], [.48, .42], [.26, .42]]), "#fffaf0", .025);
+      fs(a, rett(.23, .48, .28, .035), "#24508f", 0);
+      // il carrettino con la ruota grande
+      fs(a, rett(.62, .86, .9, .5), "#ffd27a", .03);
+      fs(a, rett(.62, .86, .9, .1), "#ec7c9a", .025);
+      a.save(); a.font = `400 .17px "Caveat Brush", cursive`; a.textAlign = "center"; a.textBaseline = "middle"; a.fillStyle = "#cf2a1f"; a.fillText("Gelati", 1.07, 1.14); a.restore();
+      fs(a, rett(.6, .9, .06, .06), "#7a4f2a", .015);
+      ruota(a, 1.32, 1.42, .14, fase); fs(a, cerchio(.8, 1.46, .05), "#7a4f2a", .015);
+      // i coni sopra il carretto
+      [[.76, "#ec7c9a"], [.94, "#f4f0e0"], [1.12, "#7a4f2a"], [1.3, "#2c7a57"]].forEach(([x, col], i) => {
+        fs(a, poli([[x - .06, .78], [x + .06, .78], [x, .9]]), "#e7b35a", .02);
+        fs(a, cerchio(x, .74, .07), col, .02);
+      });
+      // l'ombrellone a strisce sul palo
+      a.lineWidth = .03; a.strokeStyle = "#6b4a2a"; a.beginPath(); a.moveTo(1.4, .86); a.lineTo(1.4, .32); a.stroke();
+      const ombr = P(); ombr.moveTo(.9, .38); ombr.quadraticCurveTo(1.4, -.02, 1.9, .38); ombr.closePath();
+      fs(a, ombr, "#fffaf0", .03);
+      a.save(); a.clip(ombr);
+      for (let i = 0; i < 5; i += 2) { const s0 = .9 + i * .2; fs(a, poli([[1.4, .1], [s0, .4], [s0 + .2, .4]]), "#cf2a1f", 0); }
+      a.restore();
+      a.lineWidth = .03; a.strokeStyle = INK; a.stroke(ombr);
+      [1.0, 1.2, 1.4, 1.6, 1.8].forEach(x => fs(a, cerchio(x, .39, .025), "#cf2a1f", .01));
+    };
+  }
+  // la «pizza» del cinema: la bobina che rotola e srotola la pellicola, poi la riavvolge
+  function flangiaBobina(a, w, h) {
+    const c = .5, gr = a.createLinearGradient(0, 0, 1, 1); gr.addColorStop(0, "#eef1f4"); gr.addColorStop(.5, "#aeb6c0"); gr.addColorStop(1, "#dfe3e8");
+    fs(a, cerchio(c, c, .5), gr, .03);
+    a.lineWidth = .02; a.strokeStyle = "#7d8794"; a.beginPath(); a.arc(c, c, .44, 0, Math.PI * 2); a.stroke();
+    a.save(); a.globalCompositeOperation = "destination-out";
+    for (let k = 0; k < 5; k++) { const an = k / 5 * Math.PI * 2 - Math.PI / 2; a.fill(cerchio(c + Math.cos(an) * .27, c + Math.sin(an) * .27, .115)); }
+    a.restore();
+    a.lineWidth = .02; a.strokeStyle = INK;
+    for (let k = 0; k < 5; k++) { const an = k / 5 * Math.PI * 2 - Math.PI / 2; a.stroke(cerchio(c + Math.cos(an) * .27, c + Math.sin(an) * .27, .115)); }
+    fs(a, cerchio(c, c, .09), "#6b7480", .02);
+    fs(a, rett(c - .03, c - .03, .06, .06), INK, 0);
+  }
+  function rotoloPellicola(a, w, h) {
+    fs(a, cerchio(.5, .5, .5), "#3b2a20", .02);
+    a.lineWidth = .015; a.strokeStyle = "rgba(255,210,122,.35)";
+    for (let r = .14; r < .5; r += .06) { a.beginPath(); a.arc(.5, .5, r, 0, Math.PI * 2); a.stroke(); }
+  }
+  function pellicolaTex() {
+    const c = tela(512, 112), g = c.getContext("2d");
+    g.fillStyle = "#1f1712"; g.fillRect(0, 0, 512, 112);
+    g.fillStyle = "#fffaf0";
+    for (let x = 6; x < 512; x += 32) { g.fillRect(x, 7, 18, 12); g.fillRect(x, 93, 18, 12); }
+    [["#ffd27a", "#cf2a1f"], ["#bfe3f5", "#7b3fbf"]].forEach(([fondo, col], i) => {
+      const x0 = i * 256 + 14; g.fillStyle = fondo; g.fillRect(x0, 26, 228, 60);
+      g.fillStyle = col; g.beginPath();
+      if (i === 0) { for (let k = 0; k < 10; k++) { const an = k / 10 * Math.PI * 2 - Math.PI / 2, r = k % 2 ? 11 : 25; g.lineTo(x0 + 114 + Math.cos(an) * r, 56 + Math.sin(an) * r); } }
+      else { g.arc(x0 + 104, 50, 12, Math.PI, 0); g.arc(x0 + 124, 50, 12, Math.PI, 0); g.lineTo(x0 + 114, 78); }
+      g.closePath(); g.fill();
+    });
+    const t = texture(c); t.wrapS = T.RepeatWrapping; return t;
+  }
+  let BOBINA = null;
+  function costruisciBobina() {
+    const g = new T.Group(), giro = new T.Group(), D = .9;
+    const fl = cartaVolante(D, D, flangiaBobina, 1, .02), ro = cartaVolante(D, D, rotoloPellicola, 1, .02);
+    ro.position.z = -.02; giro.add(ro); giro.add(fl); giro.position.y = D / 2; g.add(giro);
+    g.visible = false; scena.add(g);
+    const tex = pellicolaTex(), L = .9;
+    const geo = new T.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
+    const striscia = new T.Mesh(geo, new T.MeshStandardMaterial({ map: tex, roughness: .8 }));
+    striscia.receiveShadow = true; striscia.visible = false; scena.add(striscia);
+    BOBINA = { g, giro, ro, striscia, tex, R: D / 2, L };
+  }
+  function nascondiBobina() { if (BOBINA) BOBINA.g.visible = BOBINA.striscia.visible = false; }
+  const liscio = q => q * q * (3 - 2 * q);
+  function aggiornaBobina(P0, t, kv) {
+    const B = BOBINA, e = t - P0.t0, k = e / P0.dur, v = P0.verso, xa = -v * 3.3, xb = v * 2.9;
+    let x = xa, avv = 1, s = 1, extra = 0, hop = 0;
+    if (k < .08) { const q = k / .08, c = 2.2; s = 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2); hop = .3 * Math.sin(q * Math.PI) * (1 - q); }
+    else if (k < .5) { const q = liscio((k - .08) / .42); x = xa + (xb - xa) * q; avv = 1 - .55 * q; }
+    else if (k < .58) { x = xb; avv = .45; extra = .15 * Math.sin((k - .5) / .08 * Math.PI * 2); }
+    else if (k < .9) { const q = liscio((k - .58) / .32); x = xb + (xa - xb) * q; avv = .45 + .55 * q; }
+    else { const q = Math.max(0, (1 - k) / .1); s = liscio(q) * (1 + .3 * Math.sin(q * Math.PI)); extra = -v * (1 - q) * 9; }
+    if (kv > 0) s = Math.min(s, 1 - kv * kv);
+    s = Math.max(s, .001);
+    const sc = P0.sc, R = B.R * sc;
+    B.g.visible = true;
+    B.g.position.set(x, TOP + .01 + hop, P0.z);
+    B.g.scale.set(sc * s, sc * s, sc * s);
+    B.giro.rotation.z = -(x - xa) / R + extra;
+    B.ro.scale.setScalar(.48 + .44 * avv);
+    // la pellicola srotolata sta stesa sul foglio, dal punto di partenza fino alla bobina
+    const len = Math.abs(x - xa) * (kv > 0 ? 1 - kv : 1);
+    B.striscia.visible = len > .02;
+    if (B.striscia.visible) {
+      const sx = Math.min(x, xa), larg = .34 * sc;
+      B.striscia.scale.set(len, 1, larg);
+      B.striscia.position.set(sx + len / 2, TOP + .012, P0.z);
+      B.tex.repeat.x = len / B.L; B.tex.offset.x = (sx - xa) / B.L;
+    }
+  }
   const ANIMALI = [], PESCI = [], SPRUZZI = [];
   let animaleTurno = 0, prossimaPasseggiata = 6, passeggiata = null, paginaAnimale = -1;
   function spruzzo(a, w, h) {
@@ -6113,12 +6271,13 @@ const BARCA_FIABA = {
     fs(a, ellisse(.2, .21, .18, .035), "#e9f6fc", .015);
   }
   function costruisciAnimali() {
-    for (const [w, h, d, lento] of [[1.0, .72, gattino], [1.12, .78, cagnolino], [1.48, 1.26, pinocchioPescecane, true]]) {
+    for (const [w, h, d, lento] of [[1.0, .72, gattino], [1.12, .78, cagnolino], [1.48, 1.26, pinocchioPescecane, true], [1.12, 1.45, cameriere], [1.95, 1.55, gelataio]]) {
       const g = new T.Group(), pose = [cartaVolante(w, h, d(0)), cartaVolante(w, h, d(1))];
       pose.forEach(m => { m.position.y = h / 2; g.add(m); });
       g.visible = false; scena.add(g);
       ANIMALI.push({ g, pose, lento });
     }
+    try { costruisciBobina(); } catch (e) { console.error(e); }
     const COL = [["#f4a01c", "#cf2a1f"], ["#ec7c9a", "#fffaf0"], ["#7b5fc0", "#ffd27a"], ["#2c7a57", "#ffd27a"], ["#cf2a1f", "#fffaf0"], ["#ffd27a", "#24508f"], ["#69b3de", "#24508f"]];
     for (let i = 0; i < 18; i++) {
       const [c, r] = COL[i % COL.length], m = cartaVolante(.42, .24, pesciolino(c, r));
@@ -6167,25 +6326,31 @@ const BARCA_FIABA = {
   }
   function aggiornaAnimali(t) {
     if (!ANIMALI.length) return;
-    if (pocoMoto) { ANIMALI.forEach(a => a.g.visible = false); return; }
+    if (pocoMoto) { ANIMALI.forEach(a => a.g.visible = false); nascondiBobina(); return; }
     aggiornaPesci(t);
     // su ogni foglio, appena si apre, passa il gatto o il cane; sulla Barca passa Pinocchio sul pescecane
     if (occupato) paginaAnimale = -1;
     if (!passeggiata) {
-      ANIMALI.forEach(a => a.g.visible = false);
+      ANIMALI.forEach(a => a.g.visible = false); nascondiBobina();
       if (occupato || !S[idx] || S[idx].p < .98) return;
       if (paginaAnimale !== idx) { paginaAnimale = idx; prossimaPasseggiata = t + 1.2; }
       if (t < prossimaPasseggiata) return;
-      const barca = PAGINE[idx].tipo === "barca";
-      passeggiata = { a: barca ? ANIMALI[2] : ANIMALI[animaleTurno % 2], t0: t, verso: Math.random() < .5 ? 1 : -1, z: 2.25 + Math.random() * .2, dur: barca ? 11 : 9, sc: barca ? 1.35 : 1.6 };
-      if (!barca) animaleTurno++;
+      // sulla Barca Pinocchio, in Recitazione la bobina del film, in Pizza Lab il cameriere; negli altri il gatto o il cane
+      const pg = PAGINE[idx], barca = pg.tipo === "barca", lab = pg.tipo === "lab" ? pg.id : "";
+      const verso = Math.random() < .5 ? 1 : -1, z = 2.25 + Math.random() * .2;
+      if (lab === "cinema" && BOBINA) passeggiata = { bobina: true, a: BOBINA, t0: t, verso, z, dur: 14, sc: 1.35 };
+      else if (lab === "cucina") passeggiata = { a: ANIMALI[3], t0: t, verso, z, dur: 10, sc: 1.35 };
+      else if (pg.tipo === "piazza") passeggiata = { a: ANIMALI[4], t0: t, verso, z, dur: 12, sc: 1.1, lento: true };
+      else if (barca) passeggiata = { a: ANIMALI[2], t0: t, verso, z, dur: 11, sc: 1.35 };
+      else { passeggiata = { a: ANIMALI[animaleTurno % 2], t0: t, verso, z, dur: 9, sc: 1.6 }; animaleTurno++; }
     }
     const P0 = passeggiata, a = P0.a;
     // se il foglio si gira mentre cammina, si rimpicciolisce in fretta e va via
     if (occupato && P0.via == null) P0.via = t;
     const kv = P0.via == null ? 0 : (t - P0.via) / .35;
     const k = (t - P0.t0) / P0.dur;
-    if (k >= 1 || kv >= 1) { a.g.visible = false; passeggiata = null; prossimaPasseggiata = t + 10 + Math.random() * 6; return; }
+    if (k >= 1 || kv >= 1) { a.g.visible = false; nascondiBobina(); passeggiata = null; prossimaPasseggiata = t + 10 + Math.random() * 6; return; }
+    if (P0.bobina) { aggiornaBobina(P0, t, kv); return; }
     // entra con uno zoom che rimbalza e un saltello, esce rimpicciolendosi dopo un ultimo saltello
     const e = t - P0.t0, r = P0.dur - e, ENTRA = .8, ESCE = 1;
     let s = 1, hop = 0;
@@ -6309,11 +6474,20 @@ const BARCA_FIABA = {
     const th = pocoMoto ? .6 : t * .16;
     const x = 2.6 * Math.sin(th), z = .6 - .8 * Math.cos(th), y = 4.4 + .1 * Math.cos(th), zoom = .62 - .24 * Math.cos(th);
     const verso = Math.cos(th) >= 0 ? 1 : -1;
+    // quando l'aereo gira e cambia verso non scatta: si rimpicciolisce fino a sparire e rientra con uno zoom che rimbalza
+    let fz = 1;
+    if (!pocoMoto) {
+      const c = Math.cos(th), q = Math.abs(c) / .3;
+      if (q < 1) {
+        const esce = c * -Math.sin(th) < 0;
+        fz = esce ? q * q * (3 - 2 * q) * (1 + .3 * Math.sin(q * Math.PI)) : 1 + 3.2 * Math.pow(q - 1, 3) + 2.2 * Math.pow(q - 1, 2);
+      }
+    }
     for (const g of aerei) {
-      g.visible = g.userData.verso === verso;
+      g.visible = g.userData.verso === verso && fz > .01;
       if (!g.visible) continue;
       g.position.set(x, y, z);
-      g.scale.setScalar(zoom);
+      g.scale.setScalar(zoom * fz);
       g.rotation.z = pocoMoto ? 0 : .04 * Math.sin(t * 1.4);
       const { st, base: bs } = g.userData, pos = st.geometry.attributes.position;
       for (let k = 0; k < pos.count; k++) {
