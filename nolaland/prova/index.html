@@ -6193,7 +6193,9 @@ const BARCA_FIABA = {
     };
   }
   // la «pizza» del cinema: la bobina che rotola e srotola la pellicola, poi la riavvolge
+  // disegnate in un quadrato di lato 1, poi ridotte alla misura vera: così il cerchio resta intero
   function flangiaBobina(a, w, h) {
+    a.save(); a.scale(w, h);
     const c = .5, gr = a.createLinearGradient(0, 0, 1, 1); gr.addColorStop(0, "#eef1f4"); gr.addColorStop(.5, "#aeb6c0"); gr.addColorStop(1, "#dfe3e8");
     fs(a, cerchio(c, c, .5), gr, .03);
     a.lineWidth = .02; a.strokeStyle = "#7d8794"; a.beginPath(); a.arc(c, c, .44, 0, Math.PI * 2); a.stroke();
@@ -6204,11 +6206,14 @@ const BARCA_FIABA = {
     for (let k = 0; k < 5; k++) { const an = k / 5 * Math.PI * 2 - Math.PI / 2; a.stroke(cerchio(c + Math.cos(an) * .27, c + Math.sin(an) * .27, .115)); }
     fs(a, cerchio(c, c, .09), "#6b7480", .02);
     fs(a, rett(c - .03, c - .03, .06, .06), INK, 0);
+    a.restore();
   }
   function rotoloPellicola(a, w, h) {
+    a.save(); a.scale(w, h);
     fs(a, cerchio(.5, .5, .5), "#3b2a20", .02);
     a.lineWidth = .015; a.strokeStyle = "rgba(255,210,122,.35)";
     for (let r = .14; r < .5; r += .06) { a.beginPath(); a.arc(.5, .5, r, 0, Math.PI * 2); a.stroke(); }
+    a.restore();
   }
   function pellicolaTex() {
     const c = tela(512, 112), g = c.getContext("2d");
