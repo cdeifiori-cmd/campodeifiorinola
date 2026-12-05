@@ -2190,7 +2190,7 @@ const CONFIG = {
       indovinello: "Dove i rifiuti tornano a vivere?", frase: "Tappi, scatole e cartoni diventano giochi e opere d'arte." },
     { id: "danza",      tag: "Danza",      icona: "footprints",   x: 870, y: 170, nome: "Passi di danza con le canzoni di Natale", chi: "Luisa Albano", luogo: "Parrocchia di San Biagio",
       indovinello: "Dove i piedi imparano a cantare?", frase: "Passi e coreografie sulle canzoni di Natale." },
-    { id: "musica",     tag: "Musica",     icona: "music",        x: 775, y: 235, nome: "Musicoterapia", chi: "Le diverse abilità", luogo: "Campo dei Fiori, via Saviano 7",
+    { id: "musica",     tag: "Musicoterapia", tagFoglio: "Musica", icona: "music",        x: 775, y: 235, nome: "Musicoterapia", chi: "Le diverse abilità", luogo: "Campo dei Fiori, via Saviano 7",
       indovinello: "Dove l'aria si trasforma in ritmo?", frase: "Ritmo, voce e strumenti per stare bene insieme.",
       // il testo di Le diverse abilità, sotto la frase nel quadro della fiaba
       racconto: ["Un percorso artistico ed espressivo volto a valorizzare le capacità individuali, riconoscendo nella diversità una risorsa. Attraverso il linguaggio dell’arte e della creatività, l’esperienza intende favorire l’inclusione, la partecipazione e la scoperta delle potenzialità di ciascuno."] },
@@ -2344,7 +2344,7 @@ const senzaGiorno = (f, lab) => !sessioneDi(f, lab) && sessioniPer(lab, f).lengt
 // per i dati vecchi: se il giorno possibile è uno solo, lo segna da solo
 function completaGiorni(f) { f.scelte.forEach(lab => { if (!sessioneDi(f, lab)) { const ss = sessioniPer(lab, f); if (ss.length === 1) { f.giorni = f.giorni || {}; f.giorni[lab] = ss[0].k; } } }); }
 // "Ceramica – Manine creative · Martedì 29 dicembre, ore 16:30": così arriva al foglio Google
-const labConGiorno = (f, id) => { const s = sessioneDi(f, id); return `${LAB[id].tag} – ${LAB[id].nome}${s ? ` · ${quandoS(s)}` : ""}`; };
+const labConGiorno = (f, id) => { const s = sessioneDi(f, id); return `${LAB[id].tagFoglio || LAB[id].tag} – ${LAB[id].nome}${s ? ` · ${quandoS(s)}` : ""}`; };
 function leggiFam() {
   try { const v = JSON.parse(localStorage.getItem(CHIAVE_FAM) || "null"); if (v && typeof v === "object" && Array.isArray(v.figli)) return v; } catch (e) {}
   return null;
@@ -2439,7 +2439,7 @@ $("df-form").addEventListener("submit", async e => {
   try {
     let j;
     if (CONFIG.endpoint) {
-      const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify({ azione: "foto", tag: l.tag, codice, nome }) });
+      const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify({ azione: "foto", tag: l.tagFoglio || l.tag, codice, nome }) });
       j = await r.json();
     } else {
       await new Promise(r => setTimeout(r, 400));
@@ -2823,7 +2823,7 @@ async function leggiPosti() {
   try {
     const r = await fetch(CONFIG.endpoint + (CONFIG.endpoint.includes("?") ? "&" : "?") + "azione=posti");
     const j = await r.json(); if (!j.ok) return;
-    const perTag = Object.fromEntries(CONFIG.laboratori.map(l => [l.tag.toLowerCase(), l.id]));
+    const perTag = Object.fromEntries(CONFIG.laboratori.flatMap(l => [[l.tag.toLowerCase(), l.id], [(l.tagFoglio || l.tag).toLowerCase(), l.id]]));
     CONTEGGI = {};
     for (const [chiave, n] of Object.entries(j.posti || {})) { const [tag, ...resto] = chiave.split("|"); if (!resto.length) continue; CONTEGGI[[perTag[tag] || tag, ...resto].join("|")] = Number(n) || 0; }
     disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
@@ -2884,7 +2884,7 @@ function schedaBambino() {
     </div>
     <p class="sotto">Luoghi da raggiungere (laboratori) <span class="req">*</span></p>
     <div class="scelte">${Object.values(LAB).map(l =>
-      `<div class="scelta"><input type="checkbox" id="b${k}_lab_${l.id}" class="lab" data-id="${esc(l.id)}" value="${esc(l.tag + " – " + l.nome)}"><label for="b${k}_lab_${l.id}" style="--c:${l.c};--t:${l.t}"><span class="dot"><i data-lucide="${esc(l.icona)}"></i></span><b>${esc(l.tag)}</b><small>${esc(l.nome)}</small></label></div>`).join("")}</div>
+      `<div class="scelta"><input type="checkbox" id="b${k}_lab_${l.id}" class="lab" data-id="${esc(l.id)}" value="${esc((l.tagFoglio || l.tag) + " – " + l.nome)}"><label for="b${k}_lab_${l.id}" style="--c:${l.c};--t:${l.t}"><span class="dot"><i data-lucide="${esc(l.icona)}"></i></span><b>${esc(l.tag)}</b><small>${esc(l.nome)}</small></label></div>`).join("")}</div>
     <span class="err err-lab"></span>`;
   el.querySelector(".togli").addEventListener("click", () => { el.remove(); aggiorna(); });
   const data = el.querySelector('[data-f="dataNascita"]');
@@ -3890,7 +3890,7 @@ $("f-conferma").addEventListener("submit", async e => {
   const autorizzazioni = {}; VOCI.filter(v => !v.perFiglio).forEach(v => { autorizzazioni[v.k] = !!sk.aut[v.k]; });
   // le fasce d'età di ogni laboratorio del calendario: il foglio Google controlla che ci siano ancora posti
   const fasce = {};
-  CONFIG.calendario.flatMap(d => d.cose).forEach(c => { if (!c[3]) return; const t = LAB[c[3]] ? LAB[c[3]].tag.toLowerCase() : c[3]; (fasce[t] = fasce[t] || []); if (!fasce[t].includes(c[4] || "")) fasce[t].push(c[4] || ""); });
+  CONFIG.calendario.flatMap(d => d.cose).forEach(c => { if (!c[3]) return; const t = LAB[c[3]] ? (LAB[c[3]].tagFoglio || LAB[c[3]].tag).toLowerCase() : c[3]; (fasce[t] = fasce[t] || []); if (!fasce[t].includes(c[4] || "")) fasce[t].push(c[4] || ""); });
   // se la famiglia aveva già inviato l'iscrizione, il foglio Google la aggiorna (stesso codice) invece di farne una nuova
   const codicePrecedente = FAM.inviata && !FAM.inviata.prova ? FAM.inviata.codice : "";
   if (FAM.genitore.email) g.email = FAM.genitore.email;
