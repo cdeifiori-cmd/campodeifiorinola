@@ -4338,7 +4338,14 @@ const BARCA_FIABA = {
   var registrazione = null;   // l'audio registrato della pagina, se c'è
   /* ---------- la canzoncina di sottofondo, a volume basso, con la radietta in copertina per spegnerla ---------- */
   var MUSICA_VOL = .16, musica = new Audio("audio/saltimbanchi.mp3");
-  musica.loop = true; musica.preload = "none"; musica.volume = MUSICA_VOL;
+  musica.loop = false; musica.preload = "none"; musica.volume = MUSICA_VOL;
+  // suona due volte di fila; poi si ferma e la radietta si spegne: per risentirla bisogna toccarla
+  let giriMusica = 0;
+  musica.addEventListener("ended", () => {
+    giriMusica++;
+    if (giriMusica < 2) { musica.currentTime = 0; aggiornaMusica(); }
+    else { musicaSi = false; scriviRadio(); }
+  });
   let musicaSi = true; try { musicaSi = localStorage.getItem("nolaland-musica") !== "no"; } catch (e) {}
   const radio = $f("pop-radio");
   function scriviRadio() { radio.setAttribute("aria-pressed", musicaSi); radio.querySelector(".pr-testo").textContent = musicaSi ? "Musica sì" : "Musica no"; radio.setAttribute("aria-label", musicaSi ? "Spegni la musica" : "Accendi la musica"); }
@@ -4348,7 +4355,7 @@ const BARCA_FIABA = {
     else if (!musica.paused) musica.pause();
   }
   radio.hidden = false; scriviRadio();
-  radio.addEventListener("click", e => { e.stopPropagation(); musicaSi = !musicaSi; try { localStorage.setItem("nolaland-musica", musicaSi ? "si" : "no"); } catch (er) {} scriviRadio(); aggiornaMusica(); });
+  radio.addEventListener("click", e => { e.stopPropagation(); musicaSi = !musicaSi; if (musicaSi && giriMusica >= 2) { giriMusica = 0; musica.currentTime = 0; } try { localStorage.setItem("nolaland-musica", musicaSi ? "si" : "no"); } catch (er) {} scriviRadio(); aggiornaMusica(); });
   ["pointerdown", "mousedown", "touchstart"].forEach(t => radio.addEventListener(t, e => e.stopPropagation(), { passive: true }));
   // parte quando si entra nel libro e si ferma quando si esce; se il browser la blocca, parte al primo tocco
   new MutationObserver(aggiornaMusica).observe(document.documentElement, { attributes: true, attributeFilter: ["data-passo"] });
