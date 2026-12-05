@@ -4340,7 +4340,8 @@ const BARCA_FIABA = {
   const storia = [];
   const occupatoOra = () => typeof occupato !== "undefined" && occupato;
   function andareA(n) { if (n < 0 || n >= N || n === idx || occupatoOra()) return; storia.push(idx); vaiA(n); }
-  function avanti() { andareA(idx + 1); }
+  // dall'ultima pagina (Pizza Lab) «Avanti!» riporta in piazza
+  function avanti() { if (idx === N - 1) { tornaInPiazza(); return; } andareA(idx + 1); }
   function indietro() {
     if (occupatoOra()) return;
     if (storia.length) { vaiA(storia.pop()); return; }
@@ -6525,7 +6526,7 @@ const BARCA_FIABA = {
   }
   function aggiornaOmini(t) {
     for (const c of OMINI) {
-      const spento = c.omino < 0 ? idx === 0 : idx === N - 1;
+      const spento = c.omino < 0 && idx === 0;
       c.mesh.material.color.setScalar(spento ? .55 : 1);
       const su = sopra === c && !spento ? 1 : 0;
       c.alza += (su - c.alza) * .2;
