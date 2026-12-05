@@ -1392,11 +1392,20 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
 .pop-scegli-barca{position:absolute;inset:auto 0 4.5% 0;height:0;z-index:3}
 .pop-scegli-barca[hidden]{display:none}
 html:not([data-passo="fiaba"]) .pop-scegli-barca{display:none}
-html[data-passo="fiaba"] .pop-scegli-barca{bottom:96px}
-html .pop-scegli-barca .pop-scegli{bottom:0;padding:5px 16px 5px 10px;column-gap:7px}
-.pop-scegli-barca .pop-scegli .ps-testo{font-size:clamp(1.1rem,1.6vw,1.45rem)}
-.pop-scegli-barca .pop-scegli .ps-sotto{font-size:.62rem;max-width:150px}
-.pop-scegli-barca .pop-scegli svg{width:20px;height:20px}
+html[data-passo="fiaba"] .pop-scegli-barca{bottom:82px}
+html .pop-scegli-barca .pop-scegli{bottom:0}
+.pop-scegli-barca .pop-scegli{grid-template-rows:auto auto auto;grid-template-columns:1fr;width:var(--larg,220px);box-sizing:border-box;padding:6px 8px 7px;column-gap:8px;border-width:4px;border-radius:22px;text-align:center}
+.pop-scegli-barca .pop-scegli .ps-nome{font:800 clamp(.82rem,.95vw,.98rem)/1.1 var(--titolo);white-space:nowrap;margin-bottom:1px}
+.pop-scegli-barca .pop-scegli .ps-testo{font-size:clamp(1.5rem,2.1vw,1.95rem)}
+.pop-scegli-barca .pop-scegli .ps-sotto{font-size:.8rem;max-width:none;margin-top:1px}
+.pop-scegli-barca .pop-scegli svg{display:none}
+html[data-fiaba-dentro] .fb-aiuto{display:none}
+.quadretto{position:relative;margin:0 0 14px;padding:12px 14px 12px;background:#fffaf0;border:6px solid #c9963f;outline:2px solid #8a5c22;outline-offset:-10px;box-shadow:0 8px 16px -10px rgba(40,20,5,.6)}
+.quadretto:last-child{margin-bottom:0}
+.quadretto h4{margin:0 0 4px;display:inline-block;padding:3px 12px 4px;border-radius:999px;background:var(--c);color:var(--t);font:800 1.02rem/1.15 var(--titolo)}
+.quadretto .q-cura{margin:0 0 6px;font:700 .8rem/1.2 var(--titolo);color:var(--rosso-scuro)}
+.quadretto p{margin:0}
+.con-tabella .pop-lato.aperta.barca{width:clamp(400px,32vw,480px)}
 .pop-scegli-barca.piegato .pop-scegli{transform:translateX(-50%) perspective(500px) rotateX(-90deg);opacity:0;pointer-events:none;transition:transform .35s ease-in,opacity .3s ease-in}
 .pd-gruppi{display:flex;gap:6px;align-items:flex-end}
 .pop-date.barca .foglietto{width:clamp(62px,4.8vw,78px);padding:10px 3px 6px}
@@ -4118,8 +4127,10 @@ icone();
 const BARCA_FIABA_LAB = "api";
 // sulla Barca viaggiano anche questi laboratori, con il nome scritto sulla targhetta
 const BARCA_FIABA_ALTRI = [
-  { id: "archeo", nome: "Centro storico di Nola", cura: "Meridies" },
-  { id: "riciclo", nome: "Riciclo creativo", cura: "Gina Graziano" }
+  { id: "archeo", nome: "Centro storico di Nola", cura: "Meridies",
+    testo: "Il centro storico di Nola custodisce un ricco patrimonio artistico, architettonico e culturale, testimonianza delle diverse epoche che hanno segnato la storia della città. Tra vicoli, palazzi storici, chiese e piazze, un viaggio alla scoperta delle proprie radici, della memoria collettiva e dell’identità nolana." },
+  { id: "riciclo", nome: "Riciclo creativo", cura: "Gina Graziano",
+    testo: "Il riciclo creativo educa al rispetto dell’ambiente attraverso il recupero e la trasformazione dei materiali di scarto. Stimola la fantasia e la manualità dei bambini, promuovendo la cultura del riuso, la riduzione degli sprechi e l’adozione di comportamenti ecosostenibili." }
 ];
 const GIGLI_FIABA = ["ceramica", "cartapesta", "lettura", "musica", "volley", "sculture", "cinema", "cucina"];
 // la frase scritta sulla parete di ogni bottega ("|" va a capo)
@@ -4149,7 +4160,8 @@ const BARCA_FIABA = {
   titolo: "La Barca",
   nome: "Ambiente",          // il nome scritto sulla Barca
   nomeLab: "La collina di Cicala",   // la targhetta del primo laboratorio sulla Barca
-  cura: "Il Papavero",               // chi lo cura, scritto sotto la targhetta (per gli altri: "cura" in BARCA_FIABA_ALTRI)
+  cura: "Il Papavero",
+  testo: "La collina di Cicala custodisce i resti dell’antico castello medievale, il borgo che diede i natali a Giordano Bruno e importanti testimonianze dell’architettura religiosa. I suoi sentieri e la ricchezza del paesaggio costituiscono un ambiente privilegiato per l’educazione ambientale, la scoperta della natura e la conoscenza della storia del territorio.",   // il testo del primo dei tre quadri               // chi lo cura, scritto sotto la targhetta (per gli altri: "cura" in BARCA_FIABA_ALTRI)
   frase: "Nella festa dei Gigli la Barca porta San Paolino che torna a Nola dal mare. Nella nostra fiaba porta l'Ambiente: la Collina di Cicala, il Viaggio nel centro storico di Nola e il Riciclo creativo."
 };
 
@@ -4194,13 +4206,22 @@ const BARCA_FIABA = {
     $f("pop-frase").textContent = p.frase;
     const rac = $f("pop-racconto"), rt = p.tipo === "lab" && LABS[p.id] && LABS[p.id].racconto;
     rac.hidden = !rt; rac.innerHTML = rt ? [].concat(rt).map(t => `<p>${esc(t)}</p>`).join("") : "";
+    // sulla Barca: tre quadri, uno per laboratorio, con il colore del suo «Scegli!»
+    if (p.tipo === "barca") {
+      rac.hidden = false;
+      rac.innerHTML = labBarcaTesto(p.id).filter(a => a.testo).map(a => `<div class="quadretto" style="--c:${LABS[a.id].c};--t:${LABS[a.id].t || "#fff"}"><h4>${esc(a.nome)}</h4>${a.cura ? `<p class="q-cura">a cura di ${esc(a.cura)}</p>` : ""}<p>${esc(a.testo)}</p></div>`).join("");
+    }
+    $f("pop-lettura").classList.toggle("barca", p.tipo === "barca");
+    if (p.tipo === "barca") { $f("pop-titolo").textContent = `${BARCA_FIABA.nome}: tre laboratori`; $f("pop-frase").textContent = "Leggi i tre quadri e scegli il laboratorio con il suo bottone colorato."; }
+    // il bigliettino «Sfoglia il libro…» solo nella prima pagina
+    document.documentElement.toggleAttribute("data-fiaba-dentro", idx !== 0);
     $f("pop-piazza").hidden = idx === 0;
     $f("pop-casa").hidden = idx === 0;
     $f("pop-luogo").hidden = !p.id;
     const suBarca = p.tipo === "barca";
     $f("pop-scegli").hidden = !p.id || suBarca;
     const sb = $f("pop-scegli-barca"); sb.hidden = !suBarca;
-    sb.innerHTML = suBarca ? labBarcaTesto(p.id).map(a => `<button type="button" class="pop-scegli" data-lab-scegli="${a.id}" aria-pressed="false" style="--c:${LABS[a.id].c};--t:${LABS[a.id].t || "#fff"}"><i data-lucide="stamp"></i><span class="ps-testo">Scegli!</span><small class="ps-sotto"></small></button>`).join("") : "";
+    sb.innerHTML = suBarca ? labBarcaTesto(p.id).map(a => `<button type="button" class="pop-scegli" data-lab-scegli="${a.id}" aria-pressed="false" style="--c:${LABS[a.id].c};--t:${LABS[a.id].t || "#fff"}"><i data-lucide="stamp"></i><small class="ps-nome">${esc(a.nome)}</small><span class="ps-testo">Scegli!</span><small class="ps-sotto"></small></button>`).join("") : "";
     if (suBarca) icone();
     if (p.id && LABS[p.id]) { $f("pop-scegli").style.setProperty("--c", LABS[p.id].c); $f("pop-scegli").style.setProperty("--t", LABS[p.id].t || "#fff"); }
     aggiornaVoglio();
@@ -4295,7 +4316,7 @@ const BARCA_FIABA = {
   for (const ev of ["pointerdown", "pointerup", "pointermove"]) $f("pop-casa").addEventListener(ev, e => e.stopPropagation());
   // "Lo voglio fare!": la stella sul laboratorio della pagina (e sugli altri della Barca)
   // i laboratori della Barca per i bottoni e i giorni (lo stesso ordine delle targhette)
-  const labBarcaTesto = id => [{ id, nome: BARCA_FIABA.nomeLab || LABS[id].tag }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])];
+  const labBarcaTesto = id => [{ id, nome: BARCA_FIABA.nomeLab || LABS[id].tag, cura: BARCA_FIABA.cura, testo: BARCA_FIABA.testo }, ...BARCA_FIABA_ALTRI.filter(a => LABS[a.id])];
   // lo stato di un laboratorio per il bambino che sta scegliendo
   function statoLab(id) {
     const on = !!window.labScelto && window.labScelto(id), fc = figlioCorrente();
@@ -4317,7 +4338,7 @@ const BARCA_FIABA = {
     const p0 = PAGINE[idx];
     if (p0.tipo === "barca") {
       const tt = labBarcaTesto(p0.id);
-      $f("pop-scegli-barca").querySelectorAll("[data-lab-scegli]").forEach(b => scriviScegli(b, b.dataset.labScegli));
+      $f("pop-scegli-barca").querySelectorAll("[data-lab-scegli]").forEach(b => { scriviScegli(b, b.dataset.labScegli); const so = b.querySelector(".ps-sotto"); so.textContent = so.textContent.replace(/ · tocca per (il|mettere il tuo) timbro$/, ""); });
       const lu = $f("pop-luogo"), onB = !!window.labScelto && window.labScelto(p0.id); lu.setAttribute("aria-pressed", onB);
       const tl = lu.querySelector(".z-testo"); if (tl) tl.textContent = onB ? "Timbrato! (tocca per togliere)" : "Ci metto il mio timbro!";
       const dt = $f("pop-date"), gruppi = tt.map(a => ({ a, giorni: window.dateFiaba ? window.dateFiaba(a.id) : [] })).filter(x => x.giorni.length);
@@ -6383,6 +6404,11 @@ const BARCA_FIABA = {
       const x = Math.round(pr.left - sr.left + (v.x + 1) / 2 * pr.width);
       if (b._x !== x) { b._x = x; b.style.left = x + "px"; }
     });
+    // ogni tasto largo quanto lo spazio fra due targhette, così non si toccano
+    const xs = [...sb.querySelectorAll("[data-lab-scegli]")].map(b => b._x).filter(x => x != null).sort((a, b) => a - b);
+    const passo = xs.length > 1 ? Math.min(...xs.slice(1).map((x, i) => x - xs[i])) : 300;
+    const larg = Math.max(150, Math.min(300, passo - 14));
+    if (sb._larg !== larg) { sb._larg = larg; sb.style.setProperty("--larg", larg + "px"); }
   }
   function ciclo(now) {
     if (!visibile) { raf = 0; return; }
@@ -6482,7 +6508,35 @@ const BARCA_FIABA = {
     for (const p of String(testo).split(/\s+/)) { const prova = riga ? riga + " " + p : p; if (g.measureText(prova).width > maxW && riga) { out.push(riga); riga = p; } else riga = prova; }
     if (riga) out.push(riga); return out;
   }
+  // sulla Barca: tre quadretti uno sotto l'altro, uno per laboratorio, appesi allo stesso chiodo
+  function disegnaCartelloBarca(a, w, h) {
+    const px = a.__px, m = a.__m, T0 = .45, gap = .12, labs = labBarcaTesto(PAGINE[idx].id);
+    a.lineWidth = .035; a.strokeStyle = "#6b4a2a"; a.lineCap = "round";
+    a.beginPath(); a.moveTo(.55, T0 + .1); a.lineTo(w / 2, .1); a.lineTo(w - .55, T0 + .1); a.stroke();
+    fs(a, cerchio(w / 2, .1, .07), "#8c8c8c", .02);
+    const hq = (h - .42 - T0 - gap * (labs.length - 1)) / labs.length;
+    labs.forEach((lb, i) => {
+      const y = T0 + i * (hq + gap), L = LABS[lb.id] || {};
+      if (i) { a.beginPath(); a.moveTo(w / 2 - .25, y - gap - .02); a.lineTo(w / 2 - .25, y + .02); a.moveTo(w / 2 + .25, y - gap - .02); a.lineTo(w / 2 + .25, y + .02); a.stroke(); }
+      const oro = a.createLinearGradient(0, y, w, y + hq); oro.addColorStop(0, "#e2b65a"); oro.addColorStop(.5, "#b9832f"); oro.addColorStop(1, "#d9a94c");
+      fs(a, rett(0, y, w, hq), oro, .04);
+      fs(a, rett(.13, y + .13, w - .26, hq - .26), "#fffaf0", .02);
+      // la fascia colorata con il nome, come il suo «Scegli!»
+      const n = P(); n.roundRect ? n.roundRect(.3, y + .24, w - .6, .3, .15) : n.rect(.3, y + .24, w - .6, .3);
+      fs(a, n, L.c || "#cf2a1f", .02);
+      const g = a; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = "center"; g.textBaseline = "middle";
+      let f = .17 * px; g.font = `800 ${f}px "Bricolage Grotesque", sans-serif`;
+      while (g.measureText(lb.nome).width > (w - .8) * px && f > 8) { f *= .93; g.font = `800 ${f}px "Bricolage Grotesque", sans-serif`; }
+      g.fillStyle = L.t || "#fff"; g.fillText(lb.nome, (w / 2 + m) * px, (y + .395 + m) * px);
+      if (lb.cura) { g.font = `700 ${.11 * px}px "Bricolage Grotesque", sans-serif`; g.fillStyle = "#a51d15"; g.fillText("a cura di " + lb.cura, (w / 2 + m) * px, (y + .7 + m) * px); }
+      g.restore();
+    });
+    const n = P(); n.roundRect ? n.roundRect(w / 2 - .62, h - .34, 1.24, .26, .13) : n.rect(w / 2 - .62, h - .34, 1.24, .26);
+    fs(a, n, "#cf2a1f", .02);
+    testo(a, "Tocca per leggere", w / 2, h - .21, .15, '"Caveat Brush", cursive', "#fffaf0", 1.1);
+  }
   function disegnaCartello(a, w, h) {
+    if (PAGINE[idx].tipo === "barca") return disegnaCartelloBarca(a, w, h);
     // un quadro appeso alla parete: chiodo, cordino, cornice dorata e il foglio dentro
     const T0 = .55, bh = h, px = a.__px, m = a.__m;
     a.lineWidth = .035; a.strokeStyle = "#6b4a2a"; a.lineCap = "round";
