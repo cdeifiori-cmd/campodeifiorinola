@@ -1414,7 +1414,7 @@ html .pop-scegli-barca .pop-scegli{bottom:0}
 .pop-scegli-barca .pop-scegli .ps-testo{font-size:clamp(1.5rem,2.1vw,1.95rem)}
 .pop-scegli-barca .pop-scegli .ps-sotto{font-size:.8rem;max-width:none;margin-top:1px}
 .pop-scegli-barca .pop-scegli svg{display:none}
-html[data-fiaba-dentro] .fb-aiuto{display:none}
+html[data-fiaba-dentro] .fb-aiuto,html[data-fiaba-dentro][data-passo="fiaba"] .area .fb-aiuto{display:none}
 .quadretto{position:relative;margin:0 0 14px;padding:12px 14px 12px;background:#fffaf0;border:6px solid #c9963f;outline:2px solid #8a5c22;outline-offset:-10px;box-shadow:0 8px 16px -10px rgba(40,20,5,.6)}
 .quadretto:last-child{margin-bottom:0}
 .quadretto h4{margin:0 0 4px;display:inline-block;padding:3px 12px 4px;border-radius:999px;background:var(--c);color:var(--t);font:800 1.02rem/1.15 var(--titolo)}
@@ -1440,6 +1440,19 @@ html[data-passo="fiaba"] .pop-date.barca{top:clamp(70px,9vh,100px);bottom:auto;r
 html:not([data-passo="fiaba"]) .pop-date{display:none}
 .pd-titolo{max-width:225px;text-align:right;margin:0;font:400 1.15rem/1 var(--pennello);color:var(--inchiostro);background:#fffaf0;padding:4px 10px;border-radius:8px;box-shadow:0 4px 10px -6px rgba(0,0,0,.5);rotate:-2deg}
 .pd-fogli{display:flex;gap:10px}
+/* nelle pagine dei laboratori le date sono grandi: riempiono un riquadro in basso a destra */
+@media (min-width:901px){
+  html[data-passo="fiaba"] .pop-date:not(.barca){--W:clamp(200px,15.5vw,290px);right:2.5%;bottom:100px;width:var(--W);align-items:stretch;gap:8px}
+  .pop-date:not(.barca) .pd-titolo{max-width:none;text-align:center;font-size:clamp(1.25rem,1.5vw,1.6rem);padding:5px 12px;align-self:center}
+  .pop-date:not(.barca) .pd-fogli{--w:min(calc(var(--W) * .78),calc((var(--W) - (var(--n) - 1) * 10px) / var(--n)));justify-content:center;align-items:flex-end}
+  .pop-date:not(.barca) .foglietto{width:var(--w);padding:calc(var(--w) * .13) 4px calc(var(--w) * .07)}
+  .pop-date:not(.barca) .foglietto .fg-buco{width:calc(var(--w) * .07);height:calc(var(--w) * .07);margin-left:calc(var(--w) * -.035);top:calc(var(--w) * .035)}
+  .pop-date:not(.barca) .foglietto .fg-gg{font-size:max(11px,calc(var(--w) * .105))}
+  .pop-date:not(.barca) .foglietto .fg-n{font-size:calc(var(--w) * .46)}
+  .pop-date:not(.barca) .foglietto .fg-mese{font-size:max(10px,calc(var(--w) * .09))}
+  .pop-date:not(.barca) .foglietto .fg-ora{font-size:max(12px,calc(var(--w) * .115))}
+  .pop-date:not(.barca) .foglietto .fg-ok{font-size:max(10px,calc(var(--w) * .085))}
+}
 .foglietto{position:relative;width:clamp(84px,6.4vw,108px);display:flex;flex-direction:column;align-items:center;gap:1px;background:linear-gradient(#fff,#f1efea);border:0;border-radius:4px 4px 6px 6px;padding:12px 6px 8px;cursor:pointer;font:inherit;color:var(--inchiostro);box-shadow:0 1px 0 #d9d4ca,0 3px 0 #ece8e0,0 5px 0 #d9d4ca,0 14px 20px -10px rgba(31,23,18,.7);rotate:2deg;transition:transform .2s,box-shadow .2s}
 .foglietto:nth-child(2){rotate:-2.5deg}
 .foglietto:hover,.foglietto:focus-visible{transform:translateY(-4px) scale(1.04);outline:none}
@@ -4383,7 +4396,7 @@ const BARCA_FIABA = {
     dt.classList.remove("barca");
     dt.hidden = !giorni.length;
     const tutti = giorni, miei = giorni.filter(x => !x.altraEta);
-    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${miei.length < tutti.length ? (miei.length ? (miei.some(x => x.scelto) ? "Il tuo orario: è quello per la tua età" : "Il tuo orario è quello per la tua età") : "Non è per la tua età") : giorni.length > 1 ? (new Set(giorni.map(x => x.n)).size === 1 ? (giorni.some(x => x.scelto) ? "Il tuo orario · tocca l'altro per cambiare" : "Tocca l'orario che preferisci") : giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}${x.altraEta ? " altra-eta" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}${x.altraEta ? ` · solo per ${x.fascia.replace("-", "–")} anni` : ""}"${x.altraEta ? " disabled" : ""}${miei.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.altraEta ? `<span class="fg-ok fg-eta">${x.fascia.replace("-", "–")} anni</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
+    if (giorni.length) dt.innerHTML = `<p class="pd-titolo">${miei.length < tutti.length ? (miei.length ? (miei.some(x => x.scelto) ? "Il tuo orario: è quello per la tua età" : "Il tuo orario è quello per la tua età") : "Non è per la tua età") : giorni.length > 1 ? (new Set(giorni.map(x => x.n)).size === 1 ? (giorni.some(x => x.scelto) ? "Il tuo orario · tocca l'altro per cambiare" : "Tocca l'orario che preferisci") : giorni.some(x => x.scelto) ? "Il tuo giorno · tocca l'altro per cambiare" : "Tocca il giorno che preferisci") : on ? "Il tuo giorno" : "Il giorno"}</p><div class="pd-fogli" style="--n:${giorni.length}">${giorni.map(x => `<button type="button" class="foglietto${x.scelto ? " scelto" : ""}${x.finito ? " finito" : ""}${x.altraEta ? " altra-eta" : ""}" data-giorno-fiaba="${x.k}" title="${x.g} ${x.n} dicembre, ore ${x.ora} · ${x.dove}${x.altraEta ? ` · solo per ${x.fascia.replace("-", "–")} anni` : ""}"${x.altraEta ? " disabled" : ""}${miei.length < 2 && !x.scelto ? ' tabindex="-1"' : ""}><span class="fg-buco" aria-hidden="true"></span><span class="fg-gg">${x.g}</span><b class="fg-n">${x.n}</b><span class="fg-mese">dicembre</span><span class="fg-ora">ore ${x.ora}</span>${x.scelto ? `<span class="fg-ok">${new Set(giorni.map(y => y.n)).size === 1 ? "il tuo orario" : "il tuo giorno"}</span>` : x.altraEta ? `<span class="fg-ok fg-eta">${x.fascia.replace("-", "–")} anni</span>` : x.finito ? '<span class="fg-ok fg-so">sold out</span>' : ""}</button>`).join("")}</div>`;
     sg.querySelector(".ps-testo").textContent = on ? "Scelto!" : fuoriEta ? "Non per la tua età" : finito ? "Sold out" : "Scegli!";
     sg.querySelector(".ps-sotto").textContent = on ? "c'è il tuo timbro · tocca per togliere" : fuoriEta ? `è per bambini di ${window.etaLab(p.id)}` : finito ? "i posti sono finiti" : liberi === null ? "tocca per mettere il tuo timbro" : `${liberi === 1 ? "resta 1 posto" : `restano ${liberi} posti`} · tocca per il timbro`;
     $f("pop-chips").querySelectorAll("[data-lab-fiaba]").forEach(c => c.setAttribute("aria-pressed", !!window.labScelto && window.labScelto(c.dataset.labFiaba)));
@@ -6415,8 +6428,21 @@ const BARCA_FIABA = {
     posizionaCamera();
     renderer.render(scena, camera);
     posizionaScegliBarca();
+    posizionaDate();
   }
   // i "Scegli!" della Barca stanno ciascuno sotto la sua targhetta
+  // le date grandi in basso a destra: larghe quanto lo spazio fra il bambino «Avanti!» e il bordo
+  function posizionaDate() {
+    const dt = document.getElementById("pop-date");
+    if (dt.hidden || dt.classList.contains("barca") || !matchMedia("(min-width: 901px)").matches) { if (dt._W) { dt._W = 0; dt.style.removeProperty("--W"); } return; }
+    const kid = OMINI.find(c => c.omino > 0);
+    if (!kid) return;
+    const v = new T.Vector3(kid.mesh.geometry.parameters.width / 2, 0, 0);
+    kid.mesh.localToWorld(v); v.project(camera);
+    const pr = palco.getBoundingClientRect(), xKid = pr.left + (v.x + 1) / 2 * pr.width;
+    const W = Math.round(Math.max(150, Math.min(290, pr.right - pr.width * .025 - xKid - 12)));
+    if (dt._W !== W) { dt._W = W; dt.style.setProperty("--W", W + "px"); }
+  }
   function posizionaScegliBarca() {
     const sb = document.getElementById("pop-scegli-barca"), sc = S[idx];
     if (sb.hidden || !sc) return;
