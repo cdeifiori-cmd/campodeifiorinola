@@ -1420,8 +1420,9 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
 @keyframes pr-note{50%{translate:4px -6px;rotate:8deg}}
 @keyframes pr-ago{to{translate:20px 0}}
 @media (prefers-reduced-motion:reduce){.pop-radio .pr-note,.pop-radio .pr-ago{animation:none!important}}
-html:not([data-passo="fiaba"]) .pop-radio,html[data-fiaba-dentro] .pop-radio{display:none}
+html:not([data-passo="fiaba"]) .pop-radio{display:none}
 @media (max-width:760px){.pop-radio{display:none}}
+@media (min-width:761px) and (max-width:1479px){.pop-radio{left:1%;bottom:80px;width:100px}}
 .pop-date{position:absolute;right:2.5%;bottom:4%;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto}
 .pop-date[hidden]{display:none}
 /* la Barca: un "Scegli!" sotto ogni laboratorio e, a destra, i giorni dei tre laboratori */
