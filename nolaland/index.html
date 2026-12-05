@@ -1404,6 +1404,20 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
   html[data-vista="area"][data-passo="fiaba"] .fiaba-scena{padding-top:164px}
 }
 /* fiaba: in basso a destra i foglietti del calendario con il giorno del laboratorio */
+/* il biglietto in copertina con il WhatsApp per le informazioni */
+.pop-info{position:absolute;right:2%;bottom:96px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(210px,15vw,270px);padding:22px 16px 16px;background:#fff3cf;border-radius:4px;box-shadow:0 14px 22px -12px rgba(40,20,5,.65);rotate:-3deg;text-align:center;color:#1f1712;text-decoration:none;pointer-events:auto;transition:transform .2s}
+.pop-info::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:4deg;background:rgba(255,236,190,.8);box-shadow:0 1px 2px rgba(40,20,5,.2)}
+.pop-info:hover{transform:scale(1.04) rotate(2deg)}
+.pop-info:focus-visible{outline:3px solid #1f5fbf;outline-offset:4px}
+.pop-info .pi-riga{font:400 clamp(1.15rem,1.35vw,1.45rem)/1.05 var(--pennello)}
+.pop-info .pi-wa{display:flex;align-items:center;justify-content:center;gap:6px;font:600 clamp(.82rem,.9vw,.95rem)/1.2 "Bricolage Grotesque",sans-serif}
+.pop-info .pi-wa>span{text-align:left}.pop-info .pi-wa svg{width:1.9em;height:1.9em;flex:none}
+.pop-info .pi-wa b{color:#128c3e}
+.pop-info .pi-num{font:400 clamp(1.6rem,2vw,2.1rem)/1 var(--pennello);color:#128c3e;-webkit-text-stroke:1px #1f1712;paint-order:stroke fill;letter-spacing:.02em}
+.pop-info .pi-nome{font:400 clamp(1.2rem,1.4vw,1.5rem)/1 var(--pennello);color:#7b3fbf}
+html:not([data-passo="fiaba"]) .pop-info,html[data-fiaba-dentro] .pop-info{display:none}
+@media (max-width:760px){.pop-info{display:none}}
+.pop-info.stretto{gap:2px;padding:16px 12px 10px}.pop-info.stretto .pi-riga{font-size:1.05rem}.pop-info.stretto .pi-wa{font-size:.78rem}.pop-info.stretto .pi-num{font-size:1.45rem}.pop-info.stretto .pi-nome{font-size:1.1rem}.pop-info.mini{gap:0;padding:13px 8px 7px}.pop-info.mini::before{height:16px;top:-8px}.pop-info.mini .pi-riga{font-size:.95rem}.pop-info.mini .pi-wa{font-size:.7rem;gap:4px}.pop-info.mini .pi-wa svg{width:1.6em;height:1.6em}.pop-info.mini .pi-num{font-size:1.3rem}.pop-info.mini .pi-nome{font-size:1rem}
 /* la radietta anni '70 in copertina: accende e spegne la canzoncina di sottofondo */
 .pop-radio{position:absolute;left:3%;bottom:118px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(120px,10vw,170px);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;rotate:-4deg;transition:transform .2s}
 .pop-radio svg{width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(40,20,5,.45))}
@@ -1865,6 +1879,12 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <button type="button" class="pop-scegli" id="pop-scegli" hidden aria-pressed="false"><i data-lucide="stamp"></i><span class="ps-testo">Scegli!</span><small class="ps-sotto">tocca per mettere il tuo timbro</small></button>
         <div class="pop-scegli-barca" id="pop-scegli-barca" hidden></div>
         <div class="pop-date" id="pop-date" hidden></div>
+        <a class="pop-info" id="pop-info" href="https://wa.me/393421774516" target="_blank" rel="noopener" aria-label="Per informazioni e chiarimenti scrivi su WhatsApp a Maria Albano, 342 177 4516">
+          <span class="pi-riga">Per <b style="color:#e2231a">informazioni</b> e <b style="color:#1f5fbf">chiarimenti</b></span>
+          <span class="pi-wa"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366" stroke="#1f1712" stroke-width="2"/><path d="M9 23l1.2-3.6A7.5 7.5 0 1 1 13 22.2z" fill="#fff" stroke="#1f1712" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.2 12.6c.3-.6.8-.6 1-.1l.6 1.3c.1.3 0 .5-.2.7l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.7-.2l1.3.6c.5.2.5.7-.1 1-.8.5-1.8.6-2.9 0-1.5-.8-2.8-2.1-3.5-3.6-.5-1-.4-1.6.8-2z" fill="#25d366"/></svg><span>invia un <b>WhatsApp</b> al numero</span></span>
+          <span class="pi-num">342 177 4516</span>
+          <span class="pi-nome">Maria Albano</span>
+        </a>
         <button type="button" class="pop-radio" id="pop-radio" aria-pressed="true" hidden title="Musica">
           <svg viewBox="0 0 160 130" aria-hidden="true">
             <path d="M40 34 L18 4" stroke="#1f1712" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="4" r="4" fill="#cf2a1f" stroke="#1f1712" stroke-width="2"/>
@@ -4356,6 +4376,39 @@ const BARCA_FIABA = {
   radio.hidden = false; scriviRadio();
   radio.addEventListener("click", e => { e.stopPropagation(); musicaSi = !musicaSi; if (musicaSi && giriMusica >= 2) { giriMusica = 0; musica.currentTime = 0; } try { localStorage.setItem("nolaland-musica", musicaSi ? "si" : "no"); } catch (er) {} scriviRadio(); aggiornaMusica(); });
   ["pointerdown", "mousedown", "touchstart"].forEach(t => radio.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  // il biglietto del WhatsApp si apre senza far girare il libro
+  ["pointerdown", "mousedown", "touchstart", "click"].forEach(t => $f("pop-info").addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  // il biglietto WhatsApp sta subito sotto il riquadro "Sfoglia il libro", senza coprirlo
+  (function () {
+    var info = $f("pop-info"), palco = $f("palco"), aiuto = document.querySelector(".area .fb-aiuto");
+    if (!info || !palco || !aiuto) return;
+    function metti() {
+      if (getComputedStyle(info).display === "none") return;
+      var a = aiuto.getBoundingClientRect(), p = (info.offsetParent || palco).getBoundingClientRect();
+      if (!a.height) return;
+      var barra = $f("barra-scelta"), br = barra && barra.getBoundingClientRect();
+      if (br && !br.width) br = null;
+      info.classList.remove("stretto", "mini"); info.style.width = "";
+      var top = a.bottom - p.top + 20, destra = Math.max(8, p.right - a.right - 6);
+      info.style.top = top + "px"; info.style.bottom = "auto"; info.style.right = destra + "px";
+      function sta() {
+        var r = info.getBoundingClientRect(), fondo = p.bottom - 8;
+        if (br && r.left < br.right + 6) fondo = Math.min(fondo, br.top - 8);
+        return r.bottom <= fondo;
+      }
+      if (sta()) return;
+      info.classList.add("stretto");
+      if (sta() || !br) return;
+      // ancora non entra: lo stringo quanto basta per stare a destra della barra in basso
+      info.classList.add("mini");
+      info.style.width = Math.max(150, p.right - destra - br.right - 16) + "px";
+      if (!sta()) info.style.top = (top - Math.min(14, info.getBoundingClientRect().bottom - p.bottom + 8)) + "px";
+    }
+    addEventListener("resize", metti);
+    if (window.ResizeObserver) new ResizeObserver(metti).observe(aiuto);
+    new MutationObserver(function () { requestAnimationFrame(metti); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-passo", "data-fiaba-dentro"] });
+    requestAnimationFrame(metti);
+  })();
   // parte quando si entra nel libro e si ferma quando si esce; se il browser la blocca, parte al primo tocco
   new MutationObserver(aggiornaMusica).observe(document.documentElement, { attributes: true, attributeFilter: ["data-passo"] });
   document.addEventListener("visibilitychange", aggiornaMusica);
