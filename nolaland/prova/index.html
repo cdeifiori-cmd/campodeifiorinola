@@ -6542,8 +6542,82 @@ const BARCA_FIABA = {
     fs(a, n, "#cf2a1f", .02);
     testo(a, "Tocca per leggere", w / 2, h - .21, .15, '"Caveat Brush", cursive', "#fffaf0", 1.1);
   }
+  // la copertina del quadro di ogni laboratorio: nome grande, chi lo fa, «Cosa si fa?» e la frase, tutto a riempire il foglio
+  const COPERTINA = {
+    ceramica:   { di: "di", chi: "Mate",                 c1: "#f39200", c2: "#e2231a" },
+    cartapesta: { di: "di", chi: "Leopoldo Santaniello", c1: "#e2231a", c2: "#1f5fbf" },
+    lettura:    { di: "di", chi: "Bibì & Cocò",          c1: "#1f8fd6", c2: "#e8308a" },
+    musica:     { di: "con", chi: "Le diverse abilità",  c1: "#1e9e4a", c2: "#7b3fbf" },
+    volley:     { di: "con", chi: "Paolino Marotta",     c1: "#e8308a", c2: "#1f5fbf" },
+    sculture:   { di: "di", chi: "John Aliperti",        c1: "#1f5fbf", c2: "#f39200" },
+    cinema:     { di: "con", chi: "Officine in Scena",   c1: "#7b3fbf", c2: "#e2231a" },
+    cucina:     { di: "con", chi: "Paolino Piatti",      c1: "#e2231a", c2: "#1e9e4a" }
+  };
+  function disegnaCartelloLab(a, w, h) {
+    const T0 = .55, px = a.__px, m = a.__m, p = PAGINE[idx], L = LABS[p.id] || {};
+    const cp = COPERTINA[p.id] || { di: "con", chi: L.chi || "", c1: "#e2231a", c2: "#1f5fbf" };
+    // chiodo, cordino e cornice dorata come gli altri quadri
+    a.lineWidth = .035; a.strokeStyle = "#6b4a2a"; a.lineCap = "round";
+    a.beginPath(); a.moveTo(.55, T0 + .12); a.lineTo(w / 2, .1); a.lineTo(w - .55, T0 + .12); a.stroke();
+    fs(a, cerchio(w / 2, .1, .07), "#8c8c8c", .02); fs(a, cerchio(w / 2 - .02, .08, .02), "rgba(255,255,255,.8)", 0);
+    const oro = a.createLinearGradient(0, T0, w, h); oro.addColorStop(0, "#e2b65a"); oro.addColorStop(.5, "#b9832f"); oro.addColorStop(1, "#d9a94c");
+    fs(a, rett(0, T0, w, h - T0), oro, .045);
+    fs(a, rett(.1, T0 + .1, w - .2, h - T0 - .2), "#9a6a2c", .02);
+    fs(a, rett(.17, T0 + .17, w - .34, h - T0 - .34), "#fffaf0", .025);
+    // coriandoli colorati negli angoli
+    const r = rng(p.id.length * 97 + 13), tinte = [cp.c1, cp.c2, "#ffd23f", "#2bb3a3"];
+    for (let i = 0; i < 26; i++) {
+      const x = .3 + r() * (w - .6), y = T0 + .3 + r() * (h - T0 - .6);
+      const bordo = Math.min(x - .17, w - .17 - x) < .28 || Math.min(y - T0 - .17, h - .17 - y) < .22;
+      if (!bordo) continue;
+      fs(a, cerchio(x, y, .025 + r() * .03), tinte[i % 4], 0);
+    }
+    const X = (w / 2 + m) * px, maxW = (w - .62) * px, yTop = (T0 + .3 + m) * px, yBot = (h - .72 + m) * px;
+    const g = a; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = "center"; g.textBaseline = "top"; g.lineJoin = "round";
+    const PEN = '"Caveat Brush", cursive', BG = '"Bricolage Grotesque", sans-serif';
+    const misura = k => {
+      const b = [
+        { t: p.titolo || L.nome, f: .5 * k, font: PEN, peso: "400", col: cp.c1, bordo: true, lh: .98 },
+        { t: cp.di, f: .2 * k, font: BG, peso: "italic 700", col: "#3b2f26", lh: 1.1 },
+        { t: cp.chi, f: .4 * k, font: PEN, peso: "400", col: cp.c2, bordo: true, lh: 1 },
+        { t: "Cosa si fa?", f: .22 * k, font: BG, peso: "800", col: "#2bb3a3", lh: 1.15, spazio: .7 },
+        { t: String(p.frase || "").replace(/\s*Con [^.]*\.\s*$/, ""), f: .165 * k, font: BG, peso: "600", col: "#3b2f26", lh: 1.3 }
+      ];
+      let alt = 0, ok = true;
+      b.forEach((x, i) => {
+        g.font = `${x.peso} ${x.f * px}px ${x.font}`;
+        x.righe = righe(g, x.t, maxW);
+        if (x.righe.some(rr => g.measureText(rr).width > maxW)) ok = false;
+        alt += x.righe.length * x.f * px * x.lh + (x.spazio || .25) * x.f * px * (i ? 1 : 0);
+      });
+      return { b, alt, ok };
+    };
+    // il più grande possibile che entra nel foglio
+    let lo = .3, hi = 2.2;
+    for (let i = 0; i < 18; i++) { const k = (lo + hi) / 2, mm = misura(k); if (mm.ok && mm.alt <= yBot - yTop) lo = k; else hi = k; }
+    const fin = misura(lo);
+    let y = yTop + (yBot - yTop - fin.alt) / 2;
+    fin.b.forEach((x, i) => {
+      if (i) y += (x.spazio || .25) * x.f * px;
+      g.font = `${x.peso} ${x.f * px}px ${x.font}`;
+      x.righe.forEach(rr => {
+        if (x.bordo) {
+          g.strokeStyle = "#1f1712"; g.lineWidth = x.f * px * .13; g.strokeText(rr, X, y + x.f * px * .05);
+          g.strokeStyle = "#fffaf0"; g.lineWidth = x.f * px * .05;
+        }
+        g.fillStyle = x.col; g.fillText(rr, X, y + x.f * px * .05);
+        y += x.f * px * x.lh;
+      });
+    });
+    g.restore();
+    // «Tocca per leggere» grande
+    const n = P(); n.roundRect ? n.roundRect(.38, h - .64, w - .76, .4, .2) : n.rect(.38, h - .64, w - .76, .4);
+    fs(a, n, "#e2231a", .03);
+    testo(a, "Tocca per leggere", w / 2, h - .44, .26, PEN, "#fffaf0", w - 1);
+  }
   function disegnaCartello(a, w, h) {
     if (PAGINE[idx].tipo === "barca") return disegnaCartelloBarca(a, w, h);
+    if (PAGINE[idx].tipo === "lab") return disegnaCartelloLab(a, w, h);
     // un quadro appeso alla parete: chiodo, cordino, cornice dorata e il foglio dentro
     const T0 = .55, bh = h, px = a.__px, m = a.__m;
     a.lineWidth = .035; a.strokeStyle = "#6b4a2a"; a.lineCap = "round";
