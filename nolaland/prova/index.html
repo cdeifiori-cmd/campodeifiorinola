@@ -1408,11 +1408,18 @@ html[data-fiaba-dentro] .fb-aiuto{display:none}
 .con-tabella .pop-lato.aperta.barca{width:clamp(400px,32vw,480px)}
 .pop-scegli-barca.piegato .pop-scegli{transform:translateX(-50%) perspective(500px) rotateX(-90deg);opacity:0;pointer-events:none;transition:transform .35s ease-in,opacity .3s ease-in}
 .pd-gruppi{display:flex;gap:6px;align-items:flex-end}
-.pop-date.barca .foglietto{width:clamp(62px,4.8vw,78px);padding:10px 3px 6px}
-.pop-date.barca .foglietto .fg-n{font-size:clamp(1.8rem,2.4vw,2.4rem)}
-.pop-date.barca .foglietto .fg-gg{font-size:.66rem}
-.pop-date.barca .foglietto .fg-ora{font-size:.74rem}
-.pop-date.barca .pd-lab{max-width:80px;font-size:.62rem;padding:3px 6px}
+/* sulla Barca le date stanno in alto a destra, grandi, una colonna per laboratorio */
+html[data-passo="fiaba"] .pop-date.barca{top:clamp(70px,9vh,100px);bottom:auto;right:2%;gap:8px}
+.pop-date.barca .pd-gruppi{gap:12px;align-items:flex-start}
+.pop-date.barca .pd-gruppo{gap:8px;width:clamp(104px,9vw,128px)}
+.pop-date.barca .foglietto{width:100%;padding:15px 4px 8px}
+.pop-date.barca .foglietto .fg-buco{width:12px;height:12px;margin-left:-6px;top:5px}
+.pop-date.barca .foglietto .fg-n{font-size:clamp(3rem,4.2vw,4rem)}
+.pop-date.barca .foglietto .fg-gg{font-size:clamp(.85rem,1vw,1rem)}
+.pop-date.barca .foglietto .fg-mese{font-size:clamp(.8rem,.95vw,.95rem)}
+.pop-date.barca .foglietto .fg-ora{font-size:clamp(1rem,1.2vw,1.2rem);margin-top:2px}
+.pop-date.barca .pd-lab{max-width:none;width:100%;box-sizing:border-box;font-size:clamp(.85rem,1vw,1rem);padding:5px 8px;border-radius:14px;border-width:3px;min-height:2.6em;display:grid;place-items:center;line-height:1.05}
+.pop-date.barca .pd-titolo{max-width:none;font-size:1.5rem;padding:6px 14px}
 .pd-gruppo{display:flex;flex-direction:column;align-items:center;gap:6px}
 .pd-lab{margin:0;max-width:112px;text-align:center;font:800 .72rem/1.15 var(--titolo);color:#fff;background:var(--c);padding:4px 8px;border-radius:999px;border:2px solid #fff;box-shadow:0 3px 8px -4px rgba(0,0,0,.5)}
 html:not([data-passo="fiaba"]) .pop-date{display:none}
