@@ -1405,6 +1405,23 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
   html[data-vista="area"][data-passo="fiaba"] .fiaba-scena{padding-top:164px}
 }
 /* fiaba: in basso a destra i foglietti del calendario con il giorno del laboratorio */
+/* la radietta anni '70 in copertina: accende e spegne la canzoncina di sottofondo */
+.pop-radio{position:absolute;left:3%;bottom:118px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(120px,10vw,170px);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;rotate:-4deg;transition:transform .2s}
+.pop-radio svg{width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(40,20,5,.45))}
+.pop-radio:hover{transform:scale(1.06) rotate(2deg)}
+.pop-radio:focus-visible{outline:3px solid #1f5fbf;outline-offset:4px;border-radius:12px}
+.pop-radio .pr-testo{font:400 clamp(1rem,1.2vw,1.3rem)/1 var(--pennello);color:#fffaf0;background:#1f1712;padding:4px 10px 5px;border-radius:999px}
+.pop-radio .pr-zitto{display:none}
+.pop-radio[aria-pressed="false"] .pr-zitto{display:inline}
+.pop-radio[aria-pressed="false"] .pr-note{display:none}
+.pop-radio[aria-pressed="false"] svg{filter:grayscale(.5) drop-shadow(0 8px 8px rgba(40,20,5,.45))}
+.pop-radio[aria-pressed="true"] .pr-note{animation:pr-note 1.6s ease-in-out infinite;transform-box:fill-box}
+.pop-radio[aria-pressed="true"] .pr-ago{animation:pr-ago 3s ease-in-out infinite alternate}
+@keyframes pr-note{50%{translate:4px -6px;rotate:8deg}}
+@keyframes pr-ago{to{translate:20px 0}}
+@media (prefers-reduced-motion:reduce){.pop-radio .pr-note,.pop-radio .pr-ago{animation:none!important}}
+html:not([data-passo="fiaba"]) .pop-radio,html[data-fiaba-dentro] .pop-radio{display:none}
+@media (max-width:760px){.pop-radio{display:none}}
 .pop-date{position:absolute;right:2.5%;bottom:4%;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto}
 .pop-date[hidden]{display:none}
 /* la Barca: un "Scegli!" sotto ogni laboratorio e, a destra, i giorni dei tre laboratori */
@@ -1848,6 +1865,25 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <button type="button" class="pop-scegli" id="pop-scegli" hidden aria-pressed="false"><i data-lucide="stamp"></i><span class="ps-testo">Scegli!</span><small class="ps-sotto">tocca per mettere il tuo timbro</small></button>
         <div class="pop-scegli-barca" id="pop-scegli-barca" hidden></div>
         <div class="pop-date" id="pop-date" hidden></div>
+        <button type="button" class="pop-radio" id="pop-radio" aria-pressed="true" hidden title="Musica">
+          <svg viewBox="0 0 160 130" aria-hidden="true">
+            <path d="M40 34 L18 4" stroke="#1f1712" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="4" r="4" fill="#cf2a1f" stroke="#1f1712" stroke-width="2"/>
+            <path d="M52 34 Q80 8 108 34" fill="none" stroke="#1f1712" stroke-width="7" stroke-linecap="round"/><path d="M52 34 Q80 8 108 34" fill="none" stroke="#7a4f2a" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="8" y="32" width="144" height="88" rx="22" fill="#f39200" stroke="#1f1712" stroke-width="4"/>
+            <rect x="14" y="38" width="132" height="12" rx="6" fill="#ffd27a" opacity=".7"/>
+            <path d="M8 98 H152 V98 Q152 120 130 120 H30 Q8 120 8 98Z" fill="#7a4f2a" stroke="#1f1712" stroke-width="4"/>
+            <circle cx="52" cy="76" r="30" fill="#fffaf0" stroke="#1f1712" stroke-width="4"/>
+            <g fill="#1f1712"><circle cx="52" cy="76" r="4"/><circle cx="40" cy="76" r="3.2"/><circle cx="64" cy="76" r="3.2"/><circle cx="52" cy="64" r="3.2"/><circle cx="52" cy="88" r="3.2"/><circle cx="43" cy="67" r="3"/><circle cx="61" cy="67" r="3"/><circle cx="43" cy="85" r="3"/><circle cx="61" cy="85" r="3"/><circle cx="30" cy="76" r="2.6"/><circle cx="74" cy="76" r="2.6"/><circle cx="52" cy="54" r="2.6"/><circle cx="52" cy="98" r="2.6"/></g>
+            <rect x="92" y="54" width="50" height="22" rx="5" fill="#fffaf0" stroke="#1f1712" stroke-width="3"/>
+            <g stroke="#1f1712" stroke-width="1.6"><path d="M98 58v8M104 58v5M110 58v8M116 58v5M122 58v8M128 58v5M134 58v8"/></g>
+            <path class="pr-ago" d="M113 56v18" stroke="#cf2a1f" stroke-width="3"/>
+            <circle cx="104" cy="92" r="9" fill="#2c7a57" stroke="#1f1712" stroke-width="3"/><path d="M104 85v6" stroke="#fffaf0" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="130" cy="92" r="9" fill="#cf2a1f" stroke="#1f1712" stroke-width="3"/><path d="M130 85v6" stroke="#fffaf0" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="pr-note" fill="#1f5fbf" stroke="#1f1712" stroke-width="1.5"><path d="M128 30 v-18 l12 -4 v18" fill="none" stroke-width="3"/><ellipse cx="125" cy="30" rx="5" ry="4"/><ellipse cx="137" cy="26" rx="5" ry="4"/></g>
+            <g class="pr-zitto" stroke="#cf2a1f" stroke-width="7" stroke-linecap="round"><path d="M22 44 L138 112"/></g>
+          </svg>
+          <span class="pr-testo">Musica sì</span>
+        </button>
         <button type="button" class="pop-casa" id="pop-casa" hidden><i data-lucide="landmark"></i><span>Torna in piazza</span></button>
         <p class="pop-ripiego" id="pop-ripiego" hidden>Su questo dispositivo il libro in 3D non si apre, ma la fiaba si legge qui accanto.</p>
       </div>
@@ -4295,9 +4331,29 @@ const BARCA_FIABA = {
   }
   function statoVoce(parla) {
     const b = $f("pop-voce"); b.setAttribute("aria-pressed", parla);
+    if (musica) musica.volume = parla ? MUSICA_VOL * .25 : MUSICA_VOL;
     $f("pop-voce-testo").textContent = parla ? "Ferma la voce" : "Ascolta";
   }
   var registrazione = null;   // l'audio registrato della pagina, se c'è
+  /* ---------- la canzoncina di sottofondo, a volume basso, con la radietta in copertina per spegnerla ---------- */
+  var MUSICA_VOL = .16, musica = new Audio("audio/saltimbanchi.mp3");
+  musica.loop = true; musica.preload = "none"; musica.volume = MUSICA_VOL;
+  let musicaSi = true; try { musicaSi = localStorage.getItem("nolaland-musica") !== "no"; } catch (e) {}
+  const radio = $f("pop-radio");
+  function scriviRadio() { radio.setAttribute("aria-pressed", musicaSi); radio.querySelector(".pr-testo").textContent = musicaSi ? "Musica sì" : "Musica no"; radio.setAttribute("aria-label", musicaSi ? "Spegni la musica" : "Accendi la musica"); }
+  const nelLibro = () => document.documentElement.dataset.passo === "fiaba" && !document.hidden && matchMedia("(min-width:761px)").matches;
+  function aggiornaMusica() {
+    if (musicaSi && nelLibro()) { if (musica.paused) { const p = musica.play(); if (p && p.catch) p.catch(() => {}); } }
+    else if (!musica.paused) musica.pause();
+  }
+  radio.hidden = false; scriviRadio();
+  radio.addEventListener("click", e => { e.stopPropagation(); musicaSi = !musicaSi; try { localStorage.setItem("nolaland-musica", musicaSi ? "si" : "no"); } catch (er) {} scriviRadio(); aggiornaMusica(); });
+  ["pointerdown", "mousedown", "touchstart"].forEach(t => radio.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  // parte quando si entra nel libro e si ferma quando si esce; se il browser la blocca, parte al primo tocco
+  new MutationObserver(aggiornaMusica).observe(document.documentElement, { attributes: true, attributeFilter: ["data-passo"] });
+  document.addEventListener("visibilitychange", aggiornaMusica);
+  ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, () => { if (musicaSi && nelLibro() && musica.paused) aggiornaMusica(); }, { passive: true }));
+  aggiornaMusica();
   function fermaVoce() {
     giroVoce++;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
