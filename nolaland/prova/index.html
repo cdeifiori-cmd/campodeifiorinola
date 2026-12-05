@@ -6669,14 +6669,25 @@ const BARCA_FIABA = {
       const oro = a.createLinearGradient(0, y, w, y + hq); oro.addColorStop(0, "#e2b65a"); oro.addColorStop(.5, "#b9832f"); oro.addColorStop(1, "#d9a94c");
       fs(a, rett(0, y, w, hq), oro, .04);
       fs(a, rett(.13, y + .13, w - .26, hq - .26), "#fffaf0", .02);
-      // la fascia colorata con il nome, come il suo «Scegli!»
-      const n = P(); n.roundRect ? n.roundRect(.3, y + .24, w - .6, .3, .15) : n.rect(.3, y + .24, w - .6, .3);
-      fs(a, n, L.c || "#cf2a1f", .02);
+      // il nome grande, scritto a pennarello con una parola per colore e il bordo scuro
       const g = a; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = "center"; g.textBaseline = "middle";
-      let f = .17 * px; g.font = `800 ${f}px "Bricolage Grotesque", sans-serif`;
-      while (g.measureText(lb.nome).width > (w - .8) * px && f > 8) { f *= .93; g.font = `800 ${f}px "Bricolage Grotesque", sans-serif`; }
-      g.fillStyle = L.t || "#fff"; g.fillText(lb.nome, (w / 2 + m) * px, (y + .395 + m) * px);
-      if (lb.cura) { g.font = `700 ${.11 * px}px "Bricolage Grotesque", sans-serif`; g.fillStyle = "#a51d15"; g.fillText("a cura di " + lb.cura, (w / 2 + m) * px, (y + .7 + m) * px); }
+      const PEN = '"Caveat Brush", cursive', parole = String(lb.nome).split(/\s+/);
+      const TINTE = [["#e2231a", "#1f5fbf", "#f39200", "#1e9e4a"], ["#7b3fbf", "#e8308a", "#1f8fd6", "#e2231a"], ["#1e9e4a", "#f39200", "#e8308a", "#1f5fbf"]][i % 3];
+      const hz = hq - .26 - (lb.cura ? .2 : 0), maxW = (w - .5) * px;
+      let f = Math.min(hz * .8, .62) * px;
+      const larg = () => { g.font = `400 ${f}px ${PEN}`; return parole.reduce((s, q) => s + g.measureText(q).width, 0) + g.measureText(" ").width * (parole.length - 1); };
+      while (larg() > maxW && f > 8) f *= .95;
+      const sp = g.measureText(" ").width, cy = (y + .13 + hz / 2 + .02 + m) * px;
+      let x = (w / 2 + m) * px - larg() / 2;
+      g.font = `400 ${f}px ${PEN}`; g.textAlign = "left"; g.lineJoin = "round";
+      parole.forEach((q, k) => {
+        const yy = cy + (k % 2 ? -1 : 1) * f * .04;
+        g.strokeStyle = "#1f1712"; g.lineWidth = f * .13; g.strokeText(q, x, yy);
+        g.fillStyle = TINTE[k % TINTE.length]; g.fillText(q, x, yy);
+        x += g.measureText(q).width + sp;
+      });
+      g.textAlign = "center";
+      if (lb.cura) { g.font = `italic 700 ${.13 * px}px "Bricolage Grotesque", sans-serif`; g.fillStyle = "#3b2f26"; g.fillText("a cura di " + lb.cura, (w / 2 + m) * px, (y + hq - .24 + m) * px); }
       g.restore();
     });
     const n = P(); n.roundRect ? n.roundRect(w / 2 - .62, h - .34, 1.24, .26, .13) : n.rect(w / 2 - .62, h - .34, 1.24, .26);
