@@ -1139,12 +1139,13 @@ html[data-vista="area"][data-passo="fiaba"] .binario.dx{display:none}
   .fb-aiuto .fa-titolo{font:400 clamp(1.65rem,2vw,2.15rem)/1 var(--pennello);color:#e2231a;text-align:center;-webkit-text-stroke:1px #1f1712;paint-order:stroke fill;letter-spacing:.01em}
   .fb-aiuto .fa-riga{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
   .fb-aiuto .fa-n{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font:900 1em/1 var(--titolo);border:2px solid #1f1712}
+  .fb-aiuto button.fa-gioco{all:unset;display:block;cursor:pointer;text-align:center;font-size:.9em}.fb-aiuto button.fa-gioco:hover{text-decoration:underline}.fb-aiuto button.fa-gioco:focus-visible{outline:2px solid #e8308a;outline-offset:3px}.fb-aiuto .fa-giu{display:inline-block;font-weight:900;color:#e8308a;animation:fa-giu 1.2s ease-in-out infinite}@keyframes fa-giu{50%{translate:0 4px}}@media (prefers-reduced-motion:reduce){.fb-aiuto .fa-giu{animation:none}}
   .fb-aiuto .fa-pen{font:400 1.4em/1 var(--pennello);color:var(--c)}
   .fb-aiuto .fa-scegli{display:inline-block;font:400 1.25em/1 var(--pennello);background:#e2231a;color:#fff;padding:2px 9px 3px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 2px #1f1712;rotate:-2deg}
   .fb-aiuto .fa-box{background:#fff3cf;border:2px dashed #f39200;border-radius:10px;padding:8px 10px;font-size:.92em;line-height:1.3}
   .fb-aiuto .fa-box .fase-testo{color:#1e9e4a;font-weight:900}
   .fb-aiuto .fa-gioco{font-size:.9em;text-align:center}
-  @media (max-height:860px){.fb-aiuto .fa-gioco{display:none}}
+  @media (max-height:860px){.fb-aiuto .fa-gioco.fa-gioco{display:none}}
   .fb-aiuto .fa-box{text-align:center}
 }
 @media (max-height:760px) and (min-width:1480px){.binario .titolo-b{font-size:1.2rem;margin-bottom:4px}.tappa .tondo{width:36px;height:36px;font-size:.9rem}.tappa.ora .tondo{width:48px;height:48px}.tappa .nome{font-size:.68rem}}
@@ -1634,7 +1635,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           <p class="sopra-titolo">La scelta dei laboratori</p>
           <h2>Tocca a te, <span id="fb-titolo-nome"></span>!</h2>
         </div>
-        <p class="fb-aiuto"><span class="fa-titolo">Sfoglia il <span style="color:#1f8fd6">libro</span> della <span style="color:#7b3fbf">città invisibile!</span></span><span class="fa-riga"><b class="fa-n" style="--c:#1e9e4a">1</b><span>Tocca un <span class="fa-pen" style="--c:#1e9e4a">Giglio</span> o la <span class="fa-pen" style="--c:#1f8fd6">Barca</span></span></span><span class="fa-riga"><b class="fa-n" style="--c:#f39200">2</b><span>Leggi il <span class="fa-pen" style="--c:#f39200">quadro</span></span></span><span class="fa-riga"><b class="fa-n" style="--c:#e2231a">3</b><span>Premi <span class="fa-scegli">Scegli!</span></span></span><span class="fa-box">Puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max" hidden></b></span><span class="fa-gioco">Indeciso? Gioca a <span class="fa-pen" style="--c:#e8308a">«Che artista sei?»</span> sotto il libro</span></p>
+        <p class="fb-aiuto"><span class="fa-titolo">Sfoglia il <span style="color:#1f8fd6">libro</span> della <span style="color:#7b3fbf">città invisibile!</span></span><span class="fa-riga"><b class="fa-n" style="--c:#1e9e4a">1</b><span>Tocca un <span class="fa-pen" style="--c:#1e9e4a">Giglio</span> o la <span class="fa-pen" style="--c:#1f8fd6">Barca</span></span></span><span class="fa-riga"><b class="fa-n" style="--c:#f39200">2</b><span>Leggi il <span class="fa-pen" style="--c:#f39200">quadro</span></span></span><span class="fa-riga"><b class="fa-n" style="--c:#e2231a">3</b><span>Premi <span class="fa-scegli">Scegli!</span></span></span><span class="fa-box">Puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max" hidden></b></span><button type="button" class="fa-gioco" onclick="document.getElementById('gioco').scrollIntoView({behavior:'smooth'})">Indeciso? Scorri sotto questo libro e gioca a <span class="fa-pen" style="--c:#e8308a">«Che artista sei?»</span> <span class="fa-giu" aria-hidden="true">↓</span></button></p>
         <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Per ora puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>. <span class="fase-poi">Dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti).</span></p>
         <div class="scelta-cell" id="scelta-cell"></div>
       </div>
@@ -4799,7 +4800,11 @@ const BARCA_FIABA = {
       fs(a, p, "#fffaf0", .03);
       const q = P(); q.roundRect ? q.roundRect(.035, .035, w - .07, h - .07, h * .38) : q.rect(.035, .035, w - .07, h - .07);
       a.lineWidth = .04; a.strokeStyle = col; a.stroke(q);
-      testo(a, nome, w / 2, h / 2 + .01, h * .5, '700 "Bricolage Grotesque", sans-serif', col, w - .12);
+      // il nome si stringe al massimo un po'; se è ancora troppo lungo il carattere diventa più piccolo, così resta leggibile
+      a.save(); a.font = `700 ${h * .5 * 100}px "Bricolage Grotesque", sans-serif`;
+      const nat = a.measureText(nome).width / 100, k = (w - .12) / nat; a.restore();
+      const f = k >= .78 ? h * .5 : h * .5 * k / .78;
+      testo(a, nome, w / 2, h / 2 + .01, f, '700 "Bricolage Grotesque", sans-serif', col, w - .12);
     };
   }
   // l'aereo: verso 1 vola a destra, -1 a sinistra
@@ -6549,7 +6554,9 @@ const BARCA_FIABA = {
       { w: 8.0, h: 2.6, x: 0, z: -1.55, o: .2, d: municipio },
       ...idGigli.map((id, i) => ({ w: .6, h: 3.5, x: XS[i], z: ZS[i], o: .45 + i * .04, d: giglioArte(TINTE_GIGLI[i], ICONE[id]), vai: paginaDi(id),
         anim: (m, t) => m.rotation.z = .018 * Math.sin(t * 1.2 + i) })),
-      ...idGigli.map((id, i) => ({ w: .8, h: .4, x: XS[i], z: ZS[i] > 0 ? .72 : .14, o: .7 + i * .02, d: targa(LABS[id].tag, TINTE_GIGLI[i]), vai: paginaDi(id) })),
+      // le targhette dei gigli di dietro stanno più avanti, davanti ai gigli vicini; le due vicino al centro sono più larghe per i nomi lunghi
+      ...idGigli.map((id, i) => { const dietro = ZS[i] < 0, centro = dietro && Math.abs(XS[i]) < 2, w = centro ? 1.1 : .8;
+        return { w, h: .4, x: XS[i] + (centro ? -Math.sign(XS[i]) * .15 : 0), ...(dietro && !centro ? { y: TOP + .3 } : {}), z: dietro ? .46 : .72, o: .7 + i * .02, d: targa(LABS[id].tag, TINTE_GIGLI[i]), vai: paginaDi(id) }; }),
       ...(idBarca.length ? [
         { ...formaBarca(3.4), x: 0, z: .15, o: .8, vai: IDX_BARCA, anim: (m, t) => m.rotation.z = .015 * Math.sin(t * 1.1) },
         { w: 1.1, h: .42, x: 0, z: .62, o: .9, d: targa(BARCA_FIABA.nome || LABS[idBarca[0]].tag, "#2c7a57"), vai: IDX_BARCA }] : []),
