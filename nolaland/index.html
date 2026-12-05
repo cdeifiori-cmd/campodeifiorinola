@@ -6040,15 +6040,121 @@ const BARCA_FIABA = {
       fs(a, ellisse(.99, .41, .025, .03), "#e8738f", .01);
     };
   }
-  const ANIMALI = [];
-  let animaleTurno = 0, prossimaPasseggiata = 6, passeggiata = null;
+  // Pinocchio a cavallo del pescecane, che va su un carretto con le ruote di legno (solo nella pagina della Barca)
+  function ruota(a, x, y, r, fase) {
+    fs(a, cerchio(x, y, r), "#d9a05b", .03);
+    a.lineWidth = .022; a.strokeStyle = "#7a4f2a";
+    for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3 + (fase ? Math.PI / 6 : 0); a.beginPath(); a.moveTo(x, y); a.lineTo(x + Math.cos(an) * r * .85, y + Math.sin(an) * r * .85); a.stroke(); }
+    fs(a, cerchio(x, y, r * .25), "#cf2a1f", .02);
+  }
+  function pinocchioPescecane(fase) {
+    return (a, w, h) => {
+      a.lineCap = "round"; a.lineJoin = "round";
+      // il carretto con le ruote
+      fs(a, rett(.3, 1.0, 1.0, .07), "#b5793d", .025);
+      ruota(a, .45, 1.1, .14, fase); ruota(a, 1.15, 1.1, .14, fase);
+      // il pescecane verde acqua
+      const col = "#2aa39a", pancia = "#bfe8e0";
+      a.save(); a.translate(.2, .76); a.rotate(fase ? -.12 : .12);
+      fs(a, poli([[.08, 0], [-.18, -.22], [-.12, 0], [-.18, .2]]), col, .03);
+      a.restore();
+      fs(a, poli([[.62, .58], [.72, .3], [.86, .58]]), col, .03);
+      fs(a, ellisse(.8, .77, .62, .22), col, .035);
+      fs(a, ellisse(.86, .86, .48, .1), pancia, 0);
+      // la bocca coi denti
+      fs(a, poli([[1.18, .8], [1.42, .74], [1.4, .86], [1.16, .9]]), "#8b1d24", .025);
+      a.fillStyle = "#fffaf0"; for (let i = 0; i < 4; i++) { const x = 1.2 + i * .055; fs(a, poli([[x, .78], [x + .05, .78], [x + .025, .83]]), "#fffaf0", 0); fs(a, poli([[x, .89], [x + .05, .89], [x + .025, .845]]), "#fffaf0", 0); }
+      fs(a, cerchio(1.18, .68, .055), "#fffaf0", .02); fs(a, cerchio(1.19, .68, .028), INK, 0);
+      a.lineWidth = .02; a.strokeStyle = "#1d6f68"; [.98, 1.04, 1.1].forEach(x => { a.beginPath(); a.moveTo(x, .72); a.quadraticCurveTo(x - .03, .8, x, .88); a.stroke(); });
+      fs(a, poli([[.78, .86], [.62, 1.0], [.86, .92]]), col, .025);
+      // Pinocchio seduto: le gambe blu, i piedi marroni
+      a.lineWidth = .11; a.strokeStyle = INK; a.beginPath(); a.moveTo(.72, .58); a.lineTo(.86, .66); a.lineTo(.84, .86); a.stroke();
+      a.lineWidth = .08; a.strokeStyle = "#24508f"; a.stroke();
+      fs(a, ellisse(.88, .89, .07, .04), "#7a4f2a", .02);
+      // il corpo rosso a pois bianchi
+      fs(a, poli([[.6, .62], [.62, .36], [.84, .36], [.86, .62]]), "#cf2a1f", .03);
+      [[.67, .44], [.78, .42], [.72, .54], [.82, .55]].forEach(([x, y]) => fs(a, cerchio(x, y, .022), "#fffaf0", 0));
+      fs(a, rett(.6, .58, .26, .05), "#f4a01c", .02);
+      // un braccio tiene la pinna, l'altro saluta
+      a.lineWidth = .08; a.strokeStyle = INK; a.beginPath(); a.moveTo(.82, .42); a.lineTo(.92, .5); a.lineTo(.8, .56); a.stroke();
+      a.lineWidth = .055; a.strokeStyle = "#24508f"; a.stroke();
+      const su = fase ? -.2 : -.1;
+      a.lineWidth = .08; a.strokeStyle = INK; a.beginPath(); a.moveTo(.64, .42); a.lineTo(.5, .32); a.lineTo(.48 + (fase ? -.04 : .04), .32 + su); a.stroke();
+      a.lineWidth = .055; a.strokeStyle = "#24508f"; a.stroke();
+      fs(a, cerchio(.48 + (fase ? -.04 : .04), .3 + su, .04), "#fffaf0", .02);
+      // il colletto bianco a punte
+      const c = P(); for (let i = 0; i <= 10; i++) { const an = Math.PI * (i / 10), r = i % 2 ? .15 : .1; c.lineTo(.73 + Math.cos(an) * r, .36 - Math.sin(an) * r * .45 + .02); } c.closePath();
+      fs(a, c, "#fffaf0", .025);
+      // la testa di legno, il naso lungo e il cappello arancione a punta
+      fs(a, cerchio(.74, .25, .1), "#f2c49b", .03);
+      fs(a, poli([[.82, .23], [1.05, .21], [.83, .27]]), "#e8a66b", .022);
+      fs(a, cerchio(.77, .22, .018), INK, 0);
+      fs(a, cerchio(.71, .28, .03), "rgba(236,90,110,.55)", 0);
+      a.lineWidth = .015; a.strokeStyle = INK; a.beginPath(); a.arc(.78, .27, .035, .4, 2.2); a.stroke();
+      fs(a, poli([[.62, .2], [.86, .18], [.5, .0]]), "#f47a1c", .03);
+      fs(a, cerchio(.5, .02, .035), "#ffd27a", .02);
+      fs(a, rett(.62, .17, .24, .035), "#cf2a1f", .015);
+    };
+  }
+  // i pesciolini colorati che saltano fuori dalle onde della Barca
+  function pesciolino(col, riga) {
+    return (a, w, h) => {
+      fs(a, poli([[.12, .12], [0, .02], [0, .22]]), col, .02);
+      fs(a, ellisse(.26, .12, .15, .085), col, .022);
+      a.lineWidth = .02; a.strokeStyle = riga; a.beginPath(); a.moveTo(.24, .05); a.lineTo(.24, .19); a.stroke();
+      fs(a, cerchio(.34, .1, .022), "#fffaf0", 0); fs(a, cerchio(.345, .1, .011), INK, 0);
+    };
+  }
+  const ANIMALI = [], PESCI = [], SPRUZZI = [];
+  let animaleTurno = 0, prossimaPasseggiata = 6, passeggiata = null, paginaAnimale = -1;
+  function spruzzo(a, w, h) {
+    [[.2, .05, .03], [.1, .1, .025], [.3, .1, .025], [.04, .16, .02], [.36, .17, .02], [.2, .14, .02]].forEach(([x, y, r]) => fs(a, cerchio(x, y, r), "#e9f6fc", .012));
+    fs(a, ellisse(.2, .21, .18, .035), "#e9f6fc", .015);
+  }
   function costruisciAnimali() {
-    for (const [w, h, d] of [[1.0, .72, gattino], [1.12, .78, cagnolino]]) {
+    for (const [w, h, d, lento] of [[1.0, .72, gattino], [1.12, .78, cagnolino], [1.48, 1.26, pinocchioPescecane, true]]) {
       const g = new T.Group(), pose = [cartaVolante(w, h, d(0)), cartaVolante(w, h, d(1))];
       pose.forEach(m => { m.position.y = h / 2; g.add(m); });
       g.visible = false; scena.add(g);
-      ANIMALI.push({ g, pose });
+      ANIMALI.push({ g, pose, lento });
     }
+    const COL = [["#f4a01c", "#cf2a1f"], ["#ec7c9a", "#fffaf0"], ["#7b5fc0", "#ffd27a"], ["#2c7a57", "#ffd27a"], ["#cf2a1f", "#fffaf0"], ["#ffd27a", "#24508f"], ["#69b3de", "#24508f"]];
+    for (let i = 0; i < 18; i++) {
+      const [c, r] = COL[i % COL.length], m = cartaVolante(.42, .24, pesciolino(c, r));
+      m.visible = false; scena.add(m);
+      const lontano = i >= 12;
+      PESCI.push({ m, lontano, t0: 0, dur: 1, prossimo: Math.random() * 3 });
+      const sp = cartaVolante(.4, .24, spruzzo); sp.visible = false; scena.add(sp); SPRUZZI.push(sp);
+    }
+  }
+  // i pesciolini saltano ad arco: escono dalle onde, girano il muso e ricadono in mare
+  function aggiornaPesci(t) {
+    const si = !pocoMoto && !occupato && PAGINE[idx] && PAGINE[idx].tipo === "barca" && S[idx] && S[idx].p >= .98;
+    PESCI.forEach((f, i) => {
+      const sp = SPRUZZI[i];
+      if (!si) { f.m.visible = sp.visible = false; f.attivo = false; f.prossimo = t + Math.random() * 2.5; return; }
+      if (!f.attivo) {
+        if (t < f.prossimo) { f.m.visible = sp.visible = false; return; }
+        f.attivo = true; f.t0 = t; f.dur = 1.1 + Math.random() * .7; f.dir = Math.random() < .5 ? 1 : -1;
+        f.dist = .6 + Math.random() * .7; f.alto = f.lontano ? .5 + Math.random() * .4 : .8 + Math.random() * .7;
+        f.x0 = -3.4 + Math.random() * 6.8 - f.dir * f.dist / 2;
+        f.z = f.lontano ? -2.2 : .12 + Math.random() * .18; f.y0 = TOP + (f.lontano ? 1.3 : .2); f.sc = f.lontano ? .7 : 1 + Math.random() * .35;
+      }
+      const k = (t - f.t0) / f.dur;
+      if (k >= 1) { f.attivo = false; f.m.visible = sp.visible = false; f.prossimo = t + .3 + Math.random() * 2.2; return; }
+      const sl = 4 * f.alto * (1 - 2 * k) / f.dist;
+      f.m.visible = true;
+      f.m.position.set(f.x0 + f.dir * f.dist * k, f.y0 + f.alto * 4 * k * (1 - k), f.z);
+      f.m.scale.set(f.dir * f.sc, f.sc, f.sc);
+      f.m.rotation.z = f.dir * Math.atan(sl);
+      // lo spruzzo d'acqua quando il pesce esce e quando ricade
+      const ks = k < .5 ? k / .25 : (1 - k) / .25;
+      if (ks < 1 && !f.lontano) {
+        const s = Math.sin(ks * Math.PI) * f.sc;
+        sp.visible = s > .02; sp.scale.set(s, s, s);
+        sp.position.set(f.x0 + (k < .5 ? 0 : f.dir * f.dist), TOP + .6 + .12 * s, .45);
+      } else sp.visible = false;
+    });
   }
   // posa e saltello di chi sta camminando
   function muovi(a, x, y, z, verso, sc, t) {
@@ -6061,15 +6167,20 @@ const BARCA_FIABA = {
   function aggiornaAnimali(t) {
     if (!ANIMALI.length) return;
     if (pocoMoto) { ANIMALI.forEach(a => a.g.visible = false); return; }
-    // nelle pagine dei laboratori: una volta il gatto e una volta il cane
+    aggiornaPesci(t);
+    // su ogni foglio, appena si apre, passa il gatto o il cane; sulla Barca passa Pinocchio sul pescecane
+    if (occupato) paginaAnimale = -1;
     if (!passeggiata) {
       ANIMALI.forEach(a => a.g.visible = false);
-      if (idx === 0 || t < prossimaPasseggiata || occupato || !S[idx] || S[idx].p < .98) return;
-      passeggiata = { a: ANIMALI[animaleTurno % 2], t0: t, verso: Math.random() < .5 ? 1 : -1, z: 2.25 + Math.random() * .2, dur: 9, sc: 1.6 };
-      animaleTurno++;
+      if (occupato || !S[idx] || S[idx].p < .98) return;
+      if (paginaAnimale !== idx) { paginaAnimale = idx; prossimaPasseggiata = t + 1.2; }
+      if (t < prossimaPasseggiata) return;
+      const barca = PAGINE[idx].tipo === "barca";
+      passeggiata = { a: barca ? ANIMALI[2] : ANIMALI[animaleTurno % 2], t0: t, verso: Math.random() < .5 ? 1 : -1, z: 2.25 + Math.random() * .2, dur: barca ? 11 : 9, sc: barca ? 1.35 : 1.6 };
+      if (!barca) animaleTurno++;
     }
     const P0 = passeggiata, a = P0.a, k = (t - P0.t0) / P0.dur;
-    if (k >= 1 || occupato || idx === 0) { a.g.visible = false; passeggiata = null; prossimaPasseggiata = t + 14 + Math.random() * 8; return; }
+    if (k >= 1 || occupato) { a.g.visible = false; passeggiata = null; prossimaPasseggiata = t + 10 + Math.random() * 6; return; }
     const x = P0.verso * (-4.7 + 9.4 * k);
     muovi(a, x, TOP + .01, P0.z, P0.verso, P0.sc, t);
   }
