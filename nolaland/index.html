@@ -4194,13 +4194,15 @@ const BARCA_FIABA = {
   const LABS = typeof LAB !== "undefined" ? LAB : {};
   const idGigli = GIGLI_FIABA.filter(id => LABS[id]).slice(0, 8);
   const idBarca = LABS[BARCA_FIABA_LAB] && !idGigli.includes(BARCA_FIABA_LAB) ? [BARCA_FIABA_LAB] : [];
-  const paginaBarca = () => { const l = LABS[idBarca[0]]; return { tipo: "barca", id: idBarca[0], titolo: BARCA_FIABA.nomeLab || l.nome, frase: `${BARCA_FIABA.frase} ${l.frase || ""} Con ${l.chi}.` }; };
+  // le voci registrate di ogni pagina (in audio/); dove manca legge la voce del browser
+  const AUDIO_FIABA = { ceramica: "audio/ceramica.mp3", cartapesta: "audio/cartapesta.mp3", lettura: "audio/lettura.mp3", musica: "audio/musica.mp3", volley: "audio/sport.mp3", sculture: "audio/polistirolo.mp3", cinema: "audio/recitazione.mp3", cucina: "audio/pizzalab.mp3", barca: "audio/ambiente.mp3" };
+  const paginaBarca = () => { const l = LABS[idBarca[0]]; return { tipo: "barca", id: idBarca[0], audio: AUDIO_FIABA.barca, titolo: BARCA_FIABA.nomeLab || l.nome, frase: `${BARCA_FIABA.frase} ${l.frase || ""} Con ${l.chi}.` }; };
   const PAGINE = [
     { tipo: "piazza", ...PIAZZA_FIABA },
     // le pagine: la piazza, 3 gigli, la Barca (pagina 5), poi gli altri gigli
     ...idGigli.flatMap((id, i) => [
       ...(i === 3 && idBarca.length ? [paginaBarca()] : []),
-      { tipo: "lab", id, i, titolo: LABS[id].nome, frase: `${LABS[id].frase || ""} Con ${LABS[id].chi}.`.trim() }
+      { tipo: "lab", id, i, audio: AUDIO_FIABA[id], titolo: LABS[id].nome, frase: `${LABS[id].frase || ""} Con ${LABS[id].chi}.`.trim() }
     ]),
     ...(idGigli.length <= 3 && idBarca.length ? [paginaBarca()] : [])
   ];
