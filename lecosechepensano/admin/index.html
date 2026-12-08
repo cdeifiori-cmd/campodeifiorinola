@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Iscrizioni al mercatino · Admin · Le cose che pensano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--carta:#f6f1e6;--inchiostro:#17140f;--rosso:#c8261d;--verde:#1f5a3a;--verde-chiaro:#e4eee8;--oro:#e2a92b;--blu:#1d3f78;--linea:#d6ccb6;--grigio:#5b5346}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--inchiostro);background:var(--carta);font-size:15px;line-height:1.45}
+  header.testa{background:var(--verde);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+  header.testa h1{font-family:"Anton";font-weight:400;font-size:1.6rem;letter-spacing:.02em;text-transform:uppercase}
+  header.testa .sub{opacity:.85;font-size:.92rem}
+  header.testa .dx{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:.9rem}
+  .wrap{padding:18px 22px 40px}
+  button,.bott{font:inherit;font-weight:700;font-size:.9rem;border:1.5px solid var(--verde);background:#fff;color:var(--verde);padding:.45em .85em;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
+  button:hover,.bott:hover{background:var(--verde-chiaro)}
+  button.pieno{background:var(--verde);color:#fff}
+  button.pieno:hover{background:#174630}
+  button.rosso{border-color:var(--rosso);color:var(--rosso)}
+  button.rosso:hover{background:#fbe3e0}
+  header.testa button{border-color:#fff;color:#fff;background:transparent}
+  header.testa button:hover{background:rgba(255,255,255,.15)}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+  #accesso{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:26px}
+  #accesso h2{font-family:"Anton";font-weight:400;font-size:1.5rem;color:var(--verde);margin-bottom:.4em}
+  #accesso label{display:flex;flex-direction:column;gap:4px;font-weight:700;margin-top:12px}
+  input,select,textarea{font:inherit;padding:.45em .6em;border:1.5px solid var(--linea);border-radius:6px;background:#fff;color:var(--inchiostro)}
+  #accesso button{margin-top:18px;width:100%;justify-content:center;padding:.65em}
+  .msg{margin-top:12px;color:var(--rosso);font-weight:700}
+
+  .riepilogo{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .cifra{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 16px;min-width:140px}
+  .cifra b{display:block;font-family:"Anton";font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--verde)}
+  .cifra span{font-size:.85rem;color:var(--grigio)}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .schede-tab{display:inline-flex;border:1.5px solid var(--verde);border-radius:6px;overflow:hidden}
+  .schede-tab button{border:0;border-radius:0;border-right:1.5px solid var(--verde)}
+  .schede-tab button:last-child{border-right:0}
+  .schede-tab button[aria-pressed="true"]{background:var(--verde);color:#fff}
+  .barra input[type=search]{min-width:220px}
+  .barra .spazio{flex:1}
+
+  .tabella{overflow-x:auto;background:#fff;border:1px solid var(--linea);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:1280px}
+  th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #ece4d3}
+  th{background:#f0e9da;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--grigio);position:sticky;top:0}
+  tr.annullata td{opacity:.5}
+  tr.confermata td:first-child{box-shadow:inset 4px 0 0 var(--verde)}
+  td .tipo{display:inline-block;font-size:.75rem;font-weight:800;padding:.1em .5em;border-radius:4px;background:var(--verde-chiaro);color:var(--verde)}
+  td .tipo.m{background:#e3e8f3;color:var(--blu)}
+  td .piccolo{font-size:.85rem;color:var(--grigio)}
+  td a{color:var(--blu)}
+  td select,td input[type=text]{width:100%;font-size:.88rem;padding:.3em .45em}
+  td select{min-width:128px}
+  td input[type=text]{min-width:80px}
+  .tabella td:nth-child(3){min-width:130px}
+  .tabella td:nth-child(5){min-width:160px}
+  .tabella td:nth-child(7){min-width:170px}
+  .tabella td:nth-child(13){min-width:118px}
+  td textarea{width:100%;min-width:160px;font-size:.88rem;padding:.3em .45em;min-height:2.4em;resize:vertical}
+  td .azioni{display:flex;flex-direction:column;gap:6px}
+  td .azioni button{font-size:.8rem;padding:.3em .6em}
+  .foto-no{color:var(--rosso);font-weight:800}
+  .vuoto{padding:40px;text-align:center;color:var(--grigio)}
+  .salvato{font-size:.75rem;color:var(--verde);font-weight:700;margin-left:4px}
+  [hidden]{display:none!important}
+
+  /* ── Stampa ─────────────────────────────── */
+  #stampa{display:none}
+  @media print{
+    @page{size:A4;margin:10mm 12mm}
+    @page orizzontale{size:A4 landscape;margin:10mm}
+    .el{page:orizzontale}
+    body{background:#fff;font-size:10.5pt}
+    body > *:not(#stampa){display:none!important}
+    #stampa{display:block}
+    .el h1{font-family:"Anton";font-weight:400;font-size:16pt;color:var(--verde)}
+    .el p{margin:2pt 0 8pt;color:#444}
+    .el table{min-width:0;font-size:9pt}
+    .el th{position:static;background:#eee;color:#000}
+    .el th,.el td{padding:4pt 5pt;border:1px solid #bbb}
+    .el tr{break-inside:avoid}
+    .el .firma{width:28mm}
+    .sch{break-after:page;font-size:10pt;line-height:1.32}
+    .sch:last-child{break-after:auto}
+    .sch .band{background:var(--verde);color:#fff;text-align:center;padding:4pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sch .band small{display:block;font-size:8pt;letter-spacing:2pt;opacity:.8}
+    .sch .band b{font-family:"Anton";font-weight:400;font-size:20pt;letter-spacing:1pt}
+    .sch h2{text-align:center;color:var(--verde);font-family:"Anton";font-weight:400;font-size:16pt;margin:8pt 0 0}
+    .sch .quando{text-align:center;border:1px solid #b9d3ca;background:#eaf2ef;padding:4pt;margin:4pt 0 6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sch h3{color:var(--verde);font-size:10pt;border-bottom:1.2pt solid var(--verde);margin:7pt 0 3pt;text-transform:uppercase;letter-spacing:.5pt}
+    .sch .r{margin:2pt 0}
+    .sch .val{font-weight:800;border-bottom:1px dotted #777;padding:0 3pt}
+    .sch .fr{display:flex;gap:20pt;margin-top:8pt}
+    .sch .fr span{flex:1;border-bottom:1px solid #000;padding-top:12pt}
+    .sch .fr span.d{flex:.45}
+    .sch .ck{font-family:"Segoe UI Symbol",sans-serif}
+    .sch .rif{font-size:8pt;color:#666;margin-top:6pt;text-align:right}
+  }
+</style>
+</head>
+<body>
+<header class="testa">
+  <div><h1>Iscrizioni al mercatino</h1><div class="sub">Le cose che pensano · lunedì 28 dicembre 2026 · Nola, Casa Comunale</div></div>
+  <div class="dx" id="utente" hidden><span id="chi"></span><button type="button" id="esci">Esci</button></div>
+</header>
+
+<section id="accesso" hidden>
+  <h2>Accesso admin</h2>
+  <p>Entra con l’e-mail e la password da staff del sito Campo dei Fiori.</p>
+  <form id="f-accesso">
+    <label>E-mail<input type="email" id="a-email" autocomplete="username" required></label>
+    <label>Password<input type="password" id="a-pw" autocomplete="current-password" required></label>
+    <button type="submit" class="pieno">Entra</button>
+  </form>
+  <p class="msg" id="a-msg" hidden></p>
+</section>
+
+<div class="wrap" id="area" hidden>
+  <div class="riepilogo" id="riepilogo"></div>
+  <div class="barra">
+    <div class="schede-tab" role="group" aria-label="Quale scheda">
+      <button type="button" data-f="tutte" aria-pressed="true">Tutte</button>
+      <button type="button" data-f="negozietto" aria-pressed="false">Il mio primo negozietto</button>
+      <button type="button" data-f="mercanti" aria-pressed="false">Mercanti per un giorno</button>
+    </div>
+    <select id="f-stato" aria-label="Stato">
+      <option value="">Tutti gli stati</option>
+      <option value="nuova">Da confermare</option>
+      <option value="confermata">Confermate</option>
+      <option value="annullata">Annullate</option>
+    </select>
+    <input type="search" id="cerca" placeholder="Cerca nome, telefono, bambino…" aria-label="Cerca">
+    <span class="spazio"></span>
+    <a class="bott" href="/lecosechepensano/iscrizione/" target="_blank" rel="noopener">+ Aggiungi (scheda cartacea)</a>
+    <button type="button" id="st-elenco">Stampa elenco</button>
+    <button type="button" id="st-schede">Stampa schede da firmare</button>
+    <button type="button" id="csv">Scarica per Excel</button>
+  </div>
+  <div class="tabella">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Scheda</th><th>Iscritto</th><th>Contatti</th><th>Bambini / dati</th><th>Post.</th><th>Oggetti</th><th>Foto</th>
+        <th>Stato</th><th>Postazione assegnata</th><th>Firma</th><th>Note</th><th></th>
+      </tr></thead>
+      <tbody id="righe"></tbody>
+    </table>
+    <div class="vuoto" id="vuoto" hidden>Nessuna iscrizione.</div>
+  </div>
+  <p class="piccolo" style="margin-top:10px;color:var(--grigio);font-size:.85rem">Le modifiche a stato, postazione, firma e note si salvano da sole. Le stampe e il file per Excel usano solo le righe visibili con i filtri scelti.</p>
+</div>
+
+<div id="stampa"></div>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, connectAuthEmulator } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp({
+  apiKey: "AIzaSyC18lzwqhYcW29TsEO6Oy4Bqvb2PMBUmAg",
+  authDomain: "campo-dei-fiori.firebaseapp.com",
+  projectId: "campo-dei-fiori",
+  storageBucket: "campo-dei-fiori.firebasestorage.app",
+  messagingSenderId: "928976798756",
+  appId: "1:928976798756:web:1b90027ec9f03b203e44b1"
+});
+const db = getFirestore(app);
+const auth = getAuth(app);
+if (new URLSearchParams(location.search).has("emulatore")) {
+  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+}
+
+const COLL = "lecosechepensano_iscrizioni";
+const NOMI = { negozietto: "Il mio primo negozietto", mercanti: "Mercanti per un giorno" };
+const STATI = { nuova: "Da confermare", confermata: "Confermata", annullata: "Annullata" };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dataIt = (ts) => ts?.toDate ? ts.toDate().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+const nascitaIt = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? s.split("-").reverse().join("/") : (s || "");
+
+let tutte = [];          // tutte le iscrizioni, dalla più vecchia (numerazione stabile)
+let filtro = "tutte";
+let stopAscolto = null;
+
+/* ── accesso ── */
+onAuthStateChanged(auth, (u) => {
+  if (stopAscolto) { stopAscolto(); stopAscolto = null; }
+  if (!u) { $("#accesso").hidden = false; $("#area").hidden = true; $("#utente").hidden = true; return; }
+  $("#chi").textContent = u.email || "";
+  $("#utente").hidden = false;
+  ascolta();
+});
+$("#f-accesso").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#a-msg").hidden = true;
+  try { await signInWithEmailAndPassword(auth, $("#a-email").value.trim(), $("#a-pw").value); }
+  catch (err) { $("#a-msg").textContent = "Accesso non riuscito: controlla e-mail e password."; $("#a-msg").hidden = false; }
+});
+$("#esci").addEventListener("click", () => signOut(auth));
+
+function ascolta() {
+  stopAscolto = onSnapshot(query(collection(db, COLL), orderBy("creato", "asc")), (snap) => {
+    tutte = snap.docs.map((d, i) => ({ id: d.id, n: i + 1, ...d.data() }));
+    $("#accesso").hidden = true; $("#area").hidden = false;
+    disegna();
+  }, (err) => {
+    console.error(err);
+    $("#area").hidden = true; $("#accesso").hidden = false;
+    $("#a-msg").textContent = err.code === "permission-denied"
+      ? "Questo account non è amministratore: non può vedere le iscrizioni."
+      : "Non riesco a leggere le iscrizioni (" + err.code + ").";
+    $("#a-msg").hidden = false;
+  });
+}
+
+/* ── filtri ── */
+function visibili() {
+  const q = $("#cerca").value.trim().toLowerCase();
+  const st = $("#f-stato").value;
+  return tutte.filter(r =>
+    (filtro === "tutte" || r.tipo === filtro) &&
+    (!st || (r.stato || "nuova") === st) &&
+    (!q || [r.nome, r.telefono, r.email, r.residenza, r.note, r.postazioneAssegnata, ...(r.minori || []).map(m => m.nome)].join(" ").toLowerCase().includes(q))
+  );
+}
+document.querySelectorAll(".schede-tab button").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll(".schede-tab button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  disegna();
+}));
+$("#cerca").addEventListener("input", disegna);
+$("#f-stato").addEventListener("change", disegna);
+
+/* ── elenco ── */
+function dettagli(r) {
+  if (r.tipo === "negozietto") return (r.minori || []).map(m => `${esc(m.nome)} <span class="piccolo">(${esc(m.eta)} anni)</span>`).join("<br>");
+  return `<span class="piccolo">nato/a a</span> ${esc(r.natoA)} <span class="piccolo">il</span> ${esc(nascitaIt(r.natoIl))}<br><span class="piccolo">residente a</span> ${esc(r.residenza)}`;
+}
+function oggetti(r) {
+  const o = [...(r.oggetti || [])];
+  if (r.altro) o.push("Altro: " + r.altro);
+  let s = esc(o.join(", "));
+  if (r.attrezzature) s += `<br><span class="piccolo">Attrezzature: ${esc(r.attrezzature)}</span>`;
+  return s;
+}
+
+function disegna() {
+  const vis = visibili();
+  const attive = tutte.filter(r => r.stato !== "annullata");
+  const neg = attive.filter(r => r.tipo === "negozietto"), mer = attive.filter(r => r.tipo === "mercanti");
+  const cifre = [
+    [attive.length, "iscrizioni attive"],
+    [attive.reduce((s, r) => s + (r.postazioni || 0), 0), "postazioni richieste"],
+    [neg.reduce((s, r) => s + (r.minori || []).length, 0), "bambini (" + neg.length + " famiglie)"],
+    [mer.length, "mercanti adulti"],
+    [attive.filter(r => r.stato === "confermata").length, "confermate"],
+    [attive.filter(r => r.foto === "no").length, "senza consenso foto"]
+  ];
+  $("#riepilogo").innerHTML = cifre.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${esc(t)}</span></div>`).join("");
+
+  $("#vuoto").hidden = vis.length > 0;
+  $("#righe").innerHTML = vis.map(r => {
+    const st = r.stato || "nuova";
+    return `<tr class="${esc(st)}" data-id="${esc(r.id)}">
+      <td><b>${r.n}</b><br><span class="piccolo">${esc(dataIt(r.creato))}</span></td>
+      <td><span class="tipo ${r.tipo === "mercanti" ? "m" : ""}">${r.tipo === "mercanti" ? "Mercanti" : "Negozietto"}</span></td>
+      <td><b>${esc(r.nome)}</b></td>
+      <td><a href="tel:${esc((r.telefono || "").replace(/[^\d+]/g, ""))}">${esc(r.telefono)}</a>${r.email ? `<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}</td>
+      <td>${dettagli(r)}</td>
+      <td>${esc(r.postazioni)}</td>
+      <td>${oggetti(r)}</td>
+      <td>${r.foto === "si" ? "Sì" : '<span class="foto-no">NO</span>'}</td>
+      <td><select data-campo="stato" aria-label="Stato">${Object.entries(STATI).map(([k, t]) => `<option value="${k}" ${k === st ? "selected" : ""}>${t}</option>`).join("")}</select></td>
+      <td><input type="text" data-campo="postazioneAssegnata" maxlength="40" value="${esc(r.postazioneAssegnata || "")}" aria-label="Postazione assegnata"></td>
+      <td><label style="display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" data-campo="firmata" ${r.firmata ? "checked" : ""}> firmata</label></td>
+      <td><textarea data-campo="note" maxlength="500" aria-label="Note">${esc(r.note || "")}</textarea></td>
+      <td><div class="azioni"><button type="button" data-az="scheda">Stampa scheda</button><button type="button" class="rosso" data-az="elimina">Elimina</button></div></td>
+    </tr>`;
+  }).join("");
+}
+
+/* ── modifiche ── */
+async function salva(el) {
+  const tr = el.closest("tr"), campo = el.dataset.campo;
+  const valore = el.type === "checkbox" ? el.checked : el.value.trim();
+  try {
+    await updateDoc(doc(db, COLL, tr.dataset.id), { [campo]: valore });
+    const s = document.createElement("span"); s.className = "salvato"; s.textContent = "salvato";
+    el.after(s); setTimeout(() => s.remove(), 1500);
+  } catch (e) { console.error(e); alert("Modifica non salvata: " + e.code); }
+}
+$("#righe").addEventListener("change", (e) => { if (e.target.dataset.campo) salva(e.target); });
+$("#righe").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-az]"); if (!b) return;
+  const id = b.closest("tr").dataset.id, r = tutte.find(x => x.id === id);
+  if (b.dataset.az === "scheda") stampaSchede([r]);
+  if (b.dataset.az === "elimina") {
+    if (!confirm(`Eliminare definitivamente l’iscrizione n. ${r.n} di ${r.nome}?\nNon si può annullare. Se vuoi solo toglierla dal conteggio, metti lo stato «Annullata».`)) return;
+    try { await deleteDoc(doc(db, COLL, id)); } catch (err) { alert("Eliminazione non riuscita: " + err.code); }
+  }
+});
+
+/* ── stampa elenco ── */
+$("#st-elenco").addEventListener("click", () => {
+  const vis = visibili();
+  if (!vis.length) return alert("Nessuna riga da stampare.");
+  const titolo = filtro === "tutte" ? "Tutte le iscrizioni" : NOMI[filtro];
+  $("#stampa").innerHTML = `<div class="el"><h1>${esc(titolo)} · Le cose che pensano, 28 dicembre 2026</h1>
+    <p>${vis.length} iscrizioni · stampato il ${new Date().toLocaleString("it-IT")}</p>
+    <table><thead><tr><th>#</th><th>Iscritto</th><th>Telefono</th><th>Bambini / dati</th><th>Post.</th><th>Postazione</th><th>Oggetti</th><th>Foto</th><th>Stato</th><th class="firma">Firma</th></tr></thead>
+    <tbody>${vis.map(r => `<tr><td>${r.n}</td><td><b>${esc(r.nome)}</b>${filtro === "tutte" ? `<br><small>${r.tipo === "mercanti" ? "Mercanti" : "Negozietto"}</small>` : ""}</td><td>${esc(r.telefono)}</td>
+      <td>${dettagli(r)}</td><td>${esc(r.postazioni)}</td><td>${esc(r.postazioneAssegnata || "")}</td><td>${oggetti(r)}</td>
+      <td>${r.foto === "si" ? "Sì" : "<b>NO</b>"}</td><td>${STATI[r.stato || "nuova"]}${r.firmata ? "<br>✓ firmata" : ""}</td><td></td></tr>`).join("")}</tbody></table></div>`;
+  window.print();
+});
+
+/* ── stampa schede da firmare ── */
+const CK = (b) => `<span class="ck">${b ? "☒" : "☐"}</span>`;
+function scheda(r) {
+  const neg = r.tipo === "negozietto";
+  const tuttiOggetti = neg ? ["Giocattoli", "Libri", "Abbigliamento", "Oggettistica", "Piccoli manufatti"]
+    : ["Abbigliamento", "Libri e dischi", "Casa e cucina", "Oggettistica", "Giocattoli", "Elettronica", "Sport e tempo libero", "Antiquariato e collezionismo", "Manufatti propri"];
+  const fr = `<div class="fr"><span class="d">Data</span><span>Firma</span></div>`;
+  return `<section class="sch">
+    <div class="band"><small>CAMPO DEI FIORI OdV</small><b>LE COSE CHE PENSANO</b><br><i>Dall’usa e getta all’usa e riusa</i></div>
+    <h2>${neg ? "IL MIO PRIMO NEGOZIETTO" : "MERCANTI PER UN GIORNO"}</h2>
+    <div class="quando">Lunedì 28 dicembre 2026 · Nola, presso la Casa Comunale · ore 9:00–10:00 allestimento · ore 10:00 apertura del mercatino</div>
+    <h3>${neg ? "Dati del genitore" : "Dati dell’espositore"}</h3>
+    <p class="r">Il/La sottoscritto/a <span class="val">${esc(r.nome)}</span></p>
+    ${neg ? "" : `<p class="r">nato/a a <span class="val">${esc(r.natoA)}</span> il <span class="val">${esc(nascitaIt(r.natoIl))}</span>, residente a <span class="val">${esc(r.residenza)}</span></p>`}
+    <p class="r">Telefono <span class="val">${esc(r.telefono)}</span> &nbsp; E-mail <span class="val">${esc(r.email || "—")}</span></p>
+    ${neg ? `<p class="r">nella qualità di genitore o esercente la responsabilità genitoriale del/dei minore/i:</p>
+      ${(r.minori || []).map(m => `<p class="r">Nome e cognome <span class="val">${esc(m.nome)}</span> &nbsp; Età <span class="val">${esc(m.eta)}</span></p>`).join("")}` : ""}
+    <p class="r" style="margin-top:6pt"><b>CHIEDE</b> di riservare n. <span class="val">${esc(r.postazioni)}</span> postazione/i ${neg ? "per l’allestimento del negozietto di proprio figlio/dei propri figli" : "per partecipare come espositore al mercatino dell’usato"} nell’ambito della manifestazione «Le cose che pensano».${r.postazioneAssegnata ? ` Postazione assegnata: <span class="val">${esc(r.postazioneAssegnata)}</span>` : ""}</p>
+    <h3>Tipologia di oggetti</h3>
+    <p class="r">${tuttiOggetti.map(o => `${CK((r.oggetti || []).includes(o))} ${esc(o)}`).join(" &nbsp; ")} &nbsp; ${CK(!!r.altro)} Altro <span class="val">${esc(r.altro || "")}</span></p>
+    <h3>Modalità di allestimento</h3>
+    <p class="r">Allestimento autonomo, con tavolino, sedia ed eventuale espositore, tra le 9:00 e le 10:00. Altre attrezzature: <span class="val">${esc(r.attrezzature || "—")}</span></p>
+    <p class="r">L’assegnazione delle postazioni è subordinata alla disponibilità degli spazi e alle disposizioni degli organizzatori.${neg ? "" : " Al termine l’espositore lascerà la postazione libera e pulita."}</p>
+    <h3>${neg ? "Destinazione del ricavato" : "Destinazione del ricavato e dichiarazioni"}</h3>
+    <p class="r"><b>${neg ? "L’intero ricavato delle vendite rimarrà nella disponibilità di ciascun bambino, sotto la responsabilità del genitore o tutore, senza alcuna trattenuta da parte di Campo dei Fiori OdV."
+      : "L’intero ricavato delle vendite rimarrà nella disponibilità dell’espositore, senza alcuna trattenuta da parte di Campo dei Fiori OdV."}</b></p>
+    <p class="r">${neg ? "Il sottoscritto autorizza la partecipazione del/dei minore/i e si impegna a garantirne la vigilanza durante la manifestazione."
+      : "Il sottoscritto dichiara di partecipare come privato, vendendo in modo occasionale oggetti usati di sua proprietà o realizzati personalmente, e di non esercitare attività commerciale in forma professionale. Si assume la responsabilità degli oggetti esposti e della loro custodia durante la manifestazione."}</p>
+    ${fr}
+    <h3>Trattamento dei dati personali</h3>
+    <p class="r">Dichiaro di aver preso visione dell’informativa ai sensi dell’art. 13 del Regolamento UE 2016/679, consultabile su www.campodeifiori.org/lecosechepensano/privacy.</p>
+    ${fr}
+    <h3>Riprese fotografiche e audiovisive</h3>
+    <p class="r">Dichiaro di essere informato che durante la manifestazione saranno effettuate riprese fotografiche e audiovisive destinate esclusivamente a documentare e promuovere l’attività svolta da Campo dei Fiori OdV, anche sul sito, sui canali social istituzionali e tramite gli organi di informazione, senza finalità di sfruttamento commerciale (condizioni su www.campodeifiori.org/lecosechepensano/immagini).</p>
+    <p class="r">${CK(r.foto === "si")} Autorizzo &nbsp; ${CK(r.foto === "no")} Non autorizzo &nbsp; l’acquisizione e l’utilizzo ${neg ? "delle immagini riconoscibili del/dei minore/i" : "della mia immagine riconoscibile"} per le finalità indicate. Il mancato consenso non preclude la partecipazione.</p>
+    ${neg ? `<p class="r">Dichiaro che la scelta è condivisa dall’altro esercente la responsabilità genitoriale, ove presente, oppure di essere legittimato ad assumerla autonomamente.</p>` : ""}
+    ${fr}
+    <p class="rif">Iscrizione online n. ${r.n} del ${esc(dataIt(r.creato))}</p>
+  </section>`;
+}
+function stampaSchede(lista) {
+  if (!lista.length) return alert("Nessuna scheda da stampare.");
+  $("#stampa").innerHTML = lista.map(scheda).join("");
+  window.print();
+}
+$("#st-schede").addEventListener("click", () => stampaSchede(visibili()));
+
+/* ── file per Excel (CSV con ; e accenti corretti) ── */
+$("#csv").addEventListener("click", () => {
+  const vis = visibili();
+  if (!vis.length) return alert("Nessuna riga da esportare.");
+  const intest = ["N.", "Ricevuta il", "Scheda", "Nome e cognome", "Telefono", "E-mail", "Nato/a a", "Nato/a il", "Residente a",
+    "Bambini", "Postazioni richieste", "Oggetti", "Altro", "Attrezzature", "Consenso foto", "Stato", "Postazione assegnata", "Firma raccolta", "Note"];
+  const righe = vis.map(r => [r.n, dataIt(r.creato), NOMI[r.tipo], r.nome, r.telefono, r.email, r.natoA, nascitaIt(r.natoIl), r.residenza,
+    (r.minori || []).map(m => `${m.nome} (${m.eta})`).join(", "), r.postazioni, (r.oggetti || []).join(", "), r.altro, r.attrezzature,
+    r.foto === "si" ? "Sì" : "No", STATI[r.stato || "nuova"], r.postazioneAssegnata, r.firmata ? "Sì" : "No", r.note]);
+  const cella = (x) => { const s = String(x ?? ""); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const testo = "﻿" + [intest, ...righe].map(r => r.map(cella).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([testo], { type: "text/csv;charset=utf-8" }));
+  a.download = `iscrizioni-mercatino-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+</script>
+</body>
+</html>

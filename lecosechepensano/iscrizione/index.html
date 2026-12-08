@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iscrizione al mercatino · Le cose che pensano · Campo dei Fiori</title>
+<meta name="description" content="Iscriviti al mercatino «Le cose che pensano» di lunedì 28 dicembre 2026 a Nola: Il mio primo negozietto per i bambini, Mercanti per un giorno per gli adulti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Playfair+Display:ital,wght@1,900&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--carta:#efe6d2;--inchiostro:#17140f;--rosso:#c8261d;--verde:#1f5a3a;--oro:#e2a92b;--blu:#1d3f78;--linea:#b9ad93}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:"Special Elite","Courier New",monospace;color:var(--inchiostro);
+    background:
+      linear-gradient(172deg,transparent 0 22%,rgba(29,63,120,.9) 22% 31%,transparent 31%),
+      linear-gradient(-8deg,transparent 0 64%,rgba(200,38,29,.88) 64% 72%,transparent 72%),
+      linear-gradient(3deg,transparent 0 84%,rgba(226,169,43,.9) 84% 92%,transparent 92%),
+      #2a2520;
+    background-attachment:fixed}
+  main{display:flex;flex-direction:column;align-items:center;gap:22px;padding-block:28px 48px;
+    padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .rt{position:relative;isolation:isolate}
+  .rt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);filter:url(#strappo);box-shadow:var(--ombra,4px 5px 0 rgba(0,0,0,.4))}
+  h1{display:flex;flex-wrap:wrap;justify-content:center;gap:.12em .3em;font-weight:400;text-align:center;font-size:clamp(2rem,7.5vw,4rem);line-height:.9}
+  h1 span{display:inline-block;padding:.08em .22em .04em}
+  h1 span:nth-child(1){font-family:"Anton";text-transform:uppercase;--bg:var(--carta);rotate:-2deg}
+  h1 span:nth-child(2){font-family:"Playfair Display";font-style:italic;font-weight:900;--bg:var(--rosso);color:var(--carta);rotate:2deg}
+  h1 span:nth-child(3){font-family:"Anton";text-transform:uppercase;--bg:var(--blu);color:var(--carta);rotate:-1deg}
+  .quando{--bg:var(--oro);padding:.6em 1.2em;text-align:center;rotate:-1deg;font-size:clamp(.95rem,2.3vw,1.1rem);line-height:1.5}
+  .quando b{font-family:"Anton";font-weight:400;font-size:1.25em;letter-spacing:.02em}
+  .scelta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .scelta button{--bg:var(--carta);border:0;background:none;cursor:pointer;font:inherit;color:var(--inchiostro);padding:.75em 1.2em;text-align:left;width:min(320px,100%)}
+  .scelta button b{display:block;font-family:"Anton";font-weight:400;text-transform:uppercase;font-size:1.35rem;letter-spacing:.02em}
+  .scelta button span{font-size:.92rem}
+  .scelta button[aria-pressed="true"]{--bg:var(--verde);color:var(--carta)}
+  .scelta button:nth-child(1){rotate:-1deg}.scelta button:nth-child(2){rotate:1deg}
+  .scelta button:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+
+  .foglio{--bg:var(--carta);width:min(760px,100%);padding:clamp(20px,4vw,40px);font-family:"Nunito Sans",system-ui,sans-serif;font-size:1rem;line-height:1.5}
+  .foglio h2{font-family:"Anton";font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2rem);color:var(--verde);line-height:1.05;margin-bottom:.15em}
+  .sotto{font-family:"Special Elite",monospace;color:#5b5346;margin-bottom:1em}
+  fieldset{border:0;margin:1.6em 0 0}
+  legend{display:flex;align-items:center;gap:.5em;width:100%;font-family:"Special Elite",monospace;font-size:1.08rem;color:var(--rosso);border-bottom:2px solid var(--verde);padding-bottom:.2em;margin-bottom:.7em}
+  legend .n{display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--verde);color:var(--carta);font-family:"Nunito Sans";font-weight:800;font-size:.85rem}
+  .riga{display:grid;gap:12px 14px;grid-template-columns:1fr 1fr;margin-bottom:12px}
+  .riga.una{grid-template-columns:1fr}
+  .riga.minore{grid-template-columns:1fr 92px auto;align-items:end}
+  label.campo{display:block;font-weight:700;font-size:.92rem}
+  label.campo > input,label.campo > textarea{display:block;margin-top:4px}
+  label.campo > small{display:block;margin-top:2px}
+  label.campo small{font-weight:400;color:#5b5346}
+  label.campo.in-riga > input{display:inline-block;margin:0 .4em}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],textarea{
+    font:inherit;font-weight:400;padding:.6em .7em;border:1.5px solid var(--linea);border-radius:4px;background:#fffdf7;color:var(--inchiostro);width:100%}
+  textarea{min-height:4.2em;resize:vertical}
+  input:focus-visible,textarea:focus-visible{outline:3px solid var(--oro);outline-offset:1px;border-color:var(--verde)}
+  .obbl{color:var(--rosso)}
+  .spunte{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;margin-bottom:10px}
+  .spunta{display:flex;gap:.55em;align-items:flex-start;font-size:.97rem;cursor:pointer}
+  .spunta input{width:1.2em;height:1.2em;margin-top:.18em;accent-color:var(--verde);flex:none}
+  .dich{background:rgba(31,90,58,.07);border-left:4px solid var(--verde);padding:.7em .9em;margin:.6em 0}
+  .info{font-size:.95rem;margin:.4em 0}
+  .info strong{color:var(--verde)}
+  .bott-piccolo{font:inherit;font-size:.9rem;font-weight:700;border:1.5px solid var(--verde);color:var(--verde);background:transparent;padding:.5em .8em;border-radius:4px;cursor:pointer}
+  .bott-piccolo:hover{background:rgba(31,90,58,.08)}
+  .togli{border-color:#9a8f79;color:#5b5346;padding:.55em .7em}
+  .invia{display:block;margin:1.8em auto 0;font-family:"Anton";font-size:1.4rem;text-transform:uppercase;letter-spacing:.03em;color:var(--carta);background:var(--rosso);border:0;padding:.6em 1.6em;cursor:pointer;box-shadow:4px 5px 0 rgba(0,0,0,.35);rotate:-1deg}
+  .invia:disabled{opacity:.6;cursor:wait}
+  .invia:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+  .errore{background:#fbe3e0;border-left:4px solid var(--rosso);padding:.7em .9em;margin-top:1.2em;font-weight:700}
+  .nascosto{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .grazie{text-align:center}
+  .grazie h2{color:var(--rosso)}
+  .grazie ul{text-align:left;display:inline-block;margin:.6em 0;padding-left:1.2em}
+  .torna{--bg:var(--inchiostro);color:var(--carta);text-decoration:none;padding:.6em 1.1em;font-family:"Anton";text-transform:uppercase;letter-spacing:.03em}
+  .torna.in-alto{align-self:flex-start;font-size:.95rem;rotate:-1.5deg}
+  .torna:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+  .foglio a{color:var(--blu)}
+  [hidden]{display:none!important}
+  @media (max-width:560px){.riga{grid-template-columns:1fr}.riga.minore{grid-template-columns:1fr 80px}.riga.minore .togli{grid-column:1/-1;justify-self:start}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="strappo" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="3" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="r" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<main>
+  <a class="torna rt in-alto" href="/lecosechepensano/">← Le cose che pensano</a>
+  <h1 aria-label="Le cose che pensano"><span class="rt">Le cose</span><span class="rt">che</span><span class="rt">pensano</span></h1>
+  <p class="quando rt"><b>Lunedì 28 dicembre 2026</b><br>Nola, presso la Casa Comunale<br>ore 9:00–10:00 allestimento · ore 10:00 apertura del mercatino</p>
+
+  <div class="scelta" role="group" aria-label="Scegli la scheda">
+    <button type="button" class="rt" data-tipo="negozietto" aria-pressed="false"><b>Il mio primo negozietto</b><span>Per bambini e ragazzi: si iscrive il genitore</span></button>
+    <button type="button" class="rt" data-tipo="mercanti" aria-pressed="false"><b>Mercanti per un giorno</b><span>Per gli adulti</span></button>
+  </div>
+
+  <form id="modulo" class="foglio rt" novalidate hidden>
+    <h2 id="titolo"></h2>
+    <p class="sotto">Scheda di iscrizione · i campi con <span class="obbl">*</span> sono obbligatori</p>
+
+    <!-- campo trappola per i programmi automatici: le persone non lo vedono -->
+    <div class="nascosto" aria-hidden="true"><label>Sito web <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <legend><span class="n">1</span><span class="solo-n">Dati del genitore</span><span class="solo-m">Dati dell’espositore</span></legend>
+      <div class="riga una">
+        <label class="campo"><span class="solo-n">Il/La sottoscritto/a (nome e cognome) <span class="obbl">*</span></span><span class="solo-m">Nome e cognome <span class="obbl">*</span></span>
+          <input type="text" name="nome" autocomplete="name" maxlength="120" required></label>
+      </div>
+      <div class="riga solo-m">
+        <label class="campo">Nato/a a <span class="obbl">*</span><input type="text" name="natoA" maxlength="80"></label>
+        <label class="campo">il <span class="obbl">*</span><input type="date" name="natoIl" min="1910-01-01" max="2008-12-28"></label>
+      </div>
+      <div class="riga una solo-m">
+        <label class="campo">Residente a <span class="obbl">*</span><small>Comune (e indirizzo, se vuoi)</small><input type="text" name="residenza" maxlength="120" autocomplete="address-level2"></label>
+      </div>
+      <div class="riga">
+        <label class="campo">Telefono <span class="obbl">*</span><input type="tel" name="telefono" autocomplete="tel" maxlength="30" required></label>
+        <label class="campo">E-mail<input type="email" name="email" autocomplete="email" maxlength="120"></label>
+      </div>
+      <div class="solo-n">
+        <p class="info">nella qualità di genitore o esercente la responsabilità genitoriale del/dei minore/i:</p>
+        <div id="minori"></div>
+        <button type="button" class="bott-piccolo" id="aggiungi-minore">+ Aggiungi un altro bambino</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2</span>Chiede</legend>
+      <div class="riga" style="grid-template-columns:auto 1fr;align-items:center">
+        <label class="campo in-riga">di riservare n.
+          <input type="number" name="postazioni" min="1" max="5" value="1" style="width:5em" required> postazione/i</label>
+      </div>
+      <p class="info solo-n">per l’allestimento del negozietto di proprio figlio/dei propri figli nell’ambito della manifestazione «Le cose che pensano».</p>
+      <p class="info solo-m">per partecipare come espositore al mercatino dell’usato nell’ambito della manifestazione «Le cose che pensano».</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3</span>Tipologia di oggetti che si intendono esporre</legend>
+      <div class="spunte" id="oggetti"></div>
+      <div class="riga una"><label class="campo">Altro<input type="text" name="altro" maxlength="200"></label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">4</span>Modalità di allestimento</legend>
+      <p class="info">Si prega di provvedere autonomamente all’allestimento <span class="solo-n">del proprio negozietto</span><span class="solo-m">della propria postazione</span>, munendosi di tavolino, sedia ed eventuale espositore. <strong>La postazione andrà allestita tra le 9:00 e le 10:00; alle 10:00 avrà inizio il mercatino.</strong></p>
+      <div class="riga una"><label class="campo">Altre attrezzature<input type="text" name="attrezzature" maxlength="300"></label></div>
+      <p class="info">L’assegnazione delle postazioni è subordinata alla disponibilità degli spazi e alle disposizioni degli organizzatori.<span class="solo-m"> Al termine della manifestazione l’espositore lascerà la postazione libera e pulita.</span></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">5</span><span class="solo-n">Destinazione del ricavato</span><span class="solo-m">Destinazione del ricavato e dichiarazioni</span></legend>
+      <p class="info solo-n"><strong>L’intero ricavato delle vendite rimarrà nella disponibilità di ciascun bambino, sotto la responsabilità del genitore o tutore, senza alcuna trattenuta da parte di Campo dei Fiori OdV.</strong></p>
+      <p class="info solo-m"><strong>L’intero ricavato delle vendite rimarrà nella disponibilità dell’espositore, senza alcuna trattenuta da parte di Campo dei Fiori OdV.</strong></p>
+      <label class="spunta dich solo-n"><input type="checkbox" name="vigilanza"><span>Autorizzo la partecipazione del/dei minore/i e mi impegno a garantirne la vigilanza durante la manifestazione. <span class="obbl">*</span></span></label>
+      <label class="spunta dich solo-m"><input type="checkbox" name="dichiarazione"><span>Dichiaro di partecipare come privato, vendendo in modo occasionale oggetti usati di mia proprietà o realizzati personalmente, e di non esercitare attività commerciale in forma professionale. Mi assumo la responsabilità degli oggetti esposti e della loro custodia durante la manifestazione. <span class="obbl">*</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">6</span>Trattamento dei dati personali</legend>
+      <label class="spunta dich"><input type="checkbox" name="privacy"><span>Dichiaro di aver preso visione dell’<a href="/lecosechepensano/privacy/" target="_blank" rel="noopener">informativa ai sensi dell’art. 13 del Regolamento UE 2016/679</a>. <span class="obbl">*</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">7</span>Riprese fotografiche e audiovisive</legend>
+      <p class="info">Durante la manifestazione saranno effettuate riprese fotografiche e audiovisive destinate esclusivamente a documentare e promuovere l’attività svolta da Campo dei Fiori OdV, anche sul sito, sui canali social istituzionali e tramite gli organi di informazione, senza finalità di sfruttamento commerciale (<a href="/lecosechepensano/privacy/#immagini" target="_blank" rel="noopener">condizioni</a>).</p>
+      <p class="info"><b>L’acquisizione e l’utilizzo <span class="solo-n">delle immagini riconoscibili del/dei minore/i</span><span class="solo-m">della mia immagine riconoscibile</span> per le finalità indicate:</b> <span class="obbl">*</span></p>
+      <div class="spunte" style="grid-template-columns:repeat(2,max-content);gap:6px 28px">
+        <label class="spunta"><input type="radio" name="foto" value="si"><span>Autorizzo</span></label>
+        <label class="spunta"><input type="radio" name="foto" value="no"><span>Non autorizzo</span></label>
+      </div>
+      <p class="info">Il mancato consenso non preclude la partecipazione.</p>
+      <label class="spunta dich solo-n"><input type="checkbox" name="condivisa"><span>Dichiaro che la scelta è condivisa dall’altro esercente la responsabilità genitoriale, ove presente, oppure di essere legittimato ad assumerla autonomamente. <span class="obbl">*</span></span></label>
+    </fieldset>
+
+    <div id="errore" class="errore" role="alert" hidden></div>
+    <button type="submit" class="invia" id="invia">Invia l’iscrizione</button>
+  </form>
+
+  <section id="grazie" class="foglio rt grazie" hidden tabindex="-1">
+    <h2>Iscrizione ricevuta!</h2>
+    <p>Grazie, <b id="g-nome"></b>. Abbiamo registrato la tua richiesta per <b id="g-scheda"></b>.</p>
+    <ul>
+      <li>Ti aspettiamo <b>lunedì 28 dicembre</b> a Nola, presso la Casa Comunale.</li>
+      <li>Dalle <b>9:00 alle 10:00</b> si allestisce la postazione; alle <b>10:00</b> comincia il mercatino.</li>
+      <li>Porta tavolino, sedia ed eventuale espositore.</li>
+      <li>All’arrivo ti chiederemo di firmare la scheda già compilata.</li>
+    </ul>
+    <p>L’assegnazione delle postazioni dipende dagli spazi disponibili: se serve, ti contatteremo al numero che hai indicato.</p>
+    <p style="margin-top:1em"><button type="button" class="bott-piccolo" id="altra">Fai un’altra iscrizione</button></p>
+  </section>
+
+  <a class="torna rt" href="/lecosechepensano/">← Le cose che pensano</a>
+</main>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp({
+  apiKey: "AIzaSyC18lzwqhYcW29TsEO6Oy4Bqvb2PMBUmAg",
+  authDomain: "campo-dei-fiori.firebaseapp.com",
+  projectId: "campo-dei-fiori",
+  storageBucket: "campo-dei-fiori.firebasestorage.app",
+  messagingSenderId: "928976798756",
+  appId: "1:928976798756:web:1b90027ec9f03b203e44b1"
+});
+const db = getFirestore(app);
+// Solo per le prove in locale: ?emulatore usa il database di prova sul computer.
+if (new URLSearchParams(location.search).has("emulatore")) connectFirestoreEmulator(db, "127.0.0.1", 8080);
+
+const SCHEDE = {
+  negozietto: { titolo: "Il mio primo negozietto", oggetti: ["Giocattoli", "Libri", "Abbigliamento", "Oggettistica", "Piccoli manufatti"] },
+  mercanti:   { titolo: "Mercanti per un giorno",  oggetti: ["Abbigliamento", "Libri e dischi", "Casa e cucina", "Oggettistica", "Giocattoli", "Elettronica", "Sport e tempo libero", "Antiquariato e collezionismo", "Manufatti propri"] }
+};
+const MAX_MINORI = 3;
+const $ = (s, el = document) => el.querySelector(s);
+const form = $("#modulo");
+let tipo = null;
+
+function scegli(t) {
+  tipo = t;
+  document.querySelectorAll(".scelta button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tipo === t)));
+  $("#titolo").textContent = SCHEDE[t].titolo;
+  document.querySelectorAll(".solo-n").forEach(e => e.hidden = t !== "negozietto");
+  document.querySelectorAll(".solo-m").forEach(e => e.hidden = t !== "mercanti");
+  const box = $("#oggetti");
+  box.innerHTML = "";
+  SCHEDE[t].oggetti.forEach(o => {
+    const l = document.createElement("label");
+    l.className = "spunta";
+    l.innerHTML = `<input type="checkbox" name="oggetto"><span></span>`;
+    l.querySelector("input").value = o;
+    l.querySelector("span").textContent = o;
+    box.append(l);
+  });
+  if (t === "negozietto" && !$("#minori").children.length) aggiungiMinore();
+  $("#errore").hidden = true;
+  $("#grazie").hidden = true;
+  form.hidden = false;
+  const u = new URL(location.href); u.searchParams.set("tipo", t); history.replaceState(null, "", u);
+}
+
+function aggiungiMinore() {
+  const box = $("#minori");
+  if (box.children.length >= MAX_MINORI) return;
+  const r = document.createElement("div");
+  r.className = "riga minore";
+  r.innerHTML = `<label class="campo">Nome e cognome del bambino/a <span class="obbl">*</span><input type="text" name="minNome" maxlength="80"></label>
+    <label class="campo">Età <span class="obbl">*</span><input type="number" name="minEta" min="3" max="17" inputmode="numeric"></label>
+    <button type="button" class="bott-piccolo togli">Togli</button>`;
+  r.querySelector(".togli").addEventListener("click", () => { if (box.children.length > 1) { r.remove(); aggiornaMinori(); } });
+  box.append(r);
+  aggiornaMinori();
+}
+function aggiornaMinori() {
+  const n = $("#minori").children.length;
+  $("#aggiungi-minore").hidden = n >= MAX_MINORI;
+  document.querySelectorAll("#minori .togli").forEach(b => b.hidden = n <= 1);
+}
+
+document.querySelectorAll(".scelta button").forEach(b => b.addEventListener("click", () => scegli(b.dataset.tipo)));
+$("#aggiungi-minore").addEventListener("click", aggiungiMinore);
+$("#altra").addEventListener("click", () => { form.reset(); $("#minori").innerHTML = ""; scegli(tipo); form.scrollIntoView({ behavior: "smooth" }); });
+
+const v = (n) => (form.elements[n]?.value || "").trim();
+const spuntato = (n) => !!form.elements[n]?.checked;
+
+function errore(msg, campo) {
+  const e = $("#errore");
+  e.textContent = msg;
+  e.hidden = false;
+  if (campo) campo.focus(); else e.scrollIntoView({ behavior: "smooth", block: "center" });
+  return null;
+}
+
+function raccogli() {
+  const nome = v("nome"), tel = v("telefono"), email = v("email");
+  if (nome.length < 3) return errore("Scrivi nome e cognome.", form.elements.nome);
+  if (tipo === "mercanti") {
+    if (v("natoA").length < 2) return errore("Scrivi dove sei nato/a.", form.elements.natoA);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v("natoIl"))) return errore("Scrivi la data di nascita.", form.elements.natoIl);
+    if (v("residenza").length < 2) return errore("Scrivi il comune di residenza.", form.elements.residenza);
+  }
+  if (tel.replace(/\D/g, "").length < 6) return errore("Scrivi un numero di telefono valido.", form.elements.telefono);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errore("L’indirizzo e-mail non sembra corretto.", form.elements.email);
+  const minori = [];
+  if (tipo === "negozietto") {
+    for (const r of $("#minori").children) {
+      const n = r.querySelector('[name="minNome"]'), e = r.querySelector('[name="minEta"]');
+      const eta = parseInt(e.value, 10);
+      if (n.value.trim().length < 2) return errore("Scrivi nome e cognome di ogni bambino.", n);
+      if (!(eta >= 3 && eta <= 17)) return errore("Scrivi l’età di ogni bambino (da 3 a 17 anni).", e);
+      minori.push({ nome: n.value.trim().slice(0, 80), eta });
+    }
+  }
+  const post = parseInt(v("postazioni"), 10);
+  if (!(post >= 1 && post <= 5)) return errore("Le postazioni vanno da 1 a 5.", form.elements.postazioni);
+  if (tipo === "negozietto" && !spuntato("vigilanza")) return errore("Spunta l’autorizzazione e l’impegno alla vigilanza (sezione 5).", form.elements.vigilanza);
+  if (tipo === "mercanti" && !spuntato("dichiarazione")) return errore("Spunta la dichiarazione della sezione 5.", form.elements.dichiarazione);
+  if (!spuntato("privacy")) return errore("Spunta la presa visione dell’informativa privacy (sezione 6).", form.elements.privacy);
+  const foto = form.querySelector('input[name="foto"]:checked')?.value;
+  if (!foto) return errore("Scegli «Autorizzo» o «Non autorizzo» per le riprese (sezione 7).", form.querySelector('input[name="foto"]'));
+  if (tipo === "negozietto" && !spuntato("condivisa")) return errore("Spunta la dichiarazione sulla scelta condivisa con l’altro genitore (sezione 7).", form.elements.condivisa);
+
+  const d = {
+    tipo, nome: nome.slice(0, 120), telefono: tel.slice(0, 30), email: email.slice(0, 120),
+    postazioni: post,
+    oggetti: [...form.querySelectorAll('input[name="oggetto"]:checked')].map(i => i.value),
+    altro: v("altro").slice(0, 200), attrezzature: v("attrezzature").slice(0, 300),
+    foto, creato: serverTimestamp(), stato: "nuova"
+  };
+  if (tipo === "negozietto") {
+    d.minori = minori;
+    d.consensi = { privacy: true, vigilanza: true, condivisa: true };
+  } else {
+    d.natoA = v("natoA").slice(0, 80); d.natoIl = v("natoIl"); d.residenza = v("residenza").slice(0, 120);
+    d.consensi = { privacy: true, dichiarazione: true };
+  }
+  return d;
+}
+
+function mostraGrazie() {
+  $("#g-nome").textContent = v("nome");
+  $("#g-scheda").textContent = "«" + SCHEDE[tipo].titolo + "»";
+  form.hidden = true;
+  const g = $("#grazie"); g.hidden = false; g.focus(); g.scrollIntoView({ behavior: "smooth" });
+}
+
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("#errore").hidden = true;
+  const d = raccogli();
+  if (!d) return;
+  if (v("sito")) { mostraGrazie(); return; }   // compilato da un programma automatico: non salviamo
+  const btn = $("#invia");
+  btn.disabled = true; btn.textContent = "Invio in corso…";
+  try {
+    await addDoc(collection(db, "lecosechepensano_iscrizioni"), d);
+    mostraGrazie();
+  } catch (e) {
+    console.error(e);
+    errore("Non siamo riusciti a inviare l’iscrizione. Controlla la connessione e riprova; se non funziona, scrivi a campo.fiori@hotmail.it.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Invia l’iscrizione";
+  }
+});
+
+const iniziale = new URLSearchParams(location.search).get("tipo");
+if (SCHEDE[iniziale]) scegli(iniziale);
+</script>
+</body>
+</html>

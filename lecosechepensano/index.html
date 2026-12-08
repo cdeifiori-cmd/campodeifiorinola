@@ -34,6 +34,17 @@
   .torna{--bg:var(--inchiostro);color:var(--carta);text-decoration:none;padding:.6em 1.1em;font-family:"Anton";text-transform:uppercase;letter-spacing:.03em}
   .torna.in-alto{align-self:flex-start;font-size:.95rem;rotate:-1.5deg}
   .torna:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+  .mercatino{--bg:var(--carta);width:min(520px,100%);padding:18px 20px;text-align:center;rotate:-.6deg;line-height:1.5}
+  .mercatino h2{font-family:"Anton";font-weight:400;text-transform:uppercase;font-size:1.7rem;color:var(--rosso);letter-spacing:.02em}
+  .mercatino b{font-family:"Anton";font-weight:400;letter-spacing:.02em}
+  .iscriviti{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0 6px}
+  .iscriviti a{--bg:var(--verde);color:var(--carta);text-decoration:none;padding:.6em 1em;flex:1 1 200px;display:flex;flex-direction:column}
+  .iscriviti a:nth-child(2){--bg:var(--blu)}
+  .iscriviti a b{font-size:1.15rem;text-transform:uppercase}
+  .iscriviti a span{font-size:.9rem}
+  .iscriviti a:focus-visible,.mercatino .piccolo a:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+  .mercatino .piccolo{font-size:.85rem}
+  .mercatino .piccolo a{color:var(--blu)}
 </style>
 </head>
 <body>
@@ -47,6 +58,15 @@
   <a class="torna rt in-alto" href="/camponatale/">← Torna a Campo Natale</a>
   <h1 aria-label="Le cose che pensano"><span class="rt">Le cose</span><span class="rt">che</span><span class="rt">pensano</span></h1>
   <p class="motto rt">Dall'usa e getta all'usa e riusa</p>
+  <section class="mercatino rt" aria-labelledby="t-mercatino">
+    <h2 id="t-mercatino">Il mercatino</h2>
+    <p><b>Lunedì 28 dicembre 2026</b> · Nola, presso la Casa Comunale<br>ore 9:00–10:00 allestimento · ore 10:00 apertura</p>
+    <div class="iscriviti">
+      <a class="rt" href="iscrizione/?tipo=negozietto"><b>Il mio primo negozietto</b><span>Iscrivi i tuoi bambini</span></a>
+      <a class="rt" href="iscrizione/?tipo=mercanti"><b>Mercanti per un giorno</b><span>Iscriviti tu</span></a>
+    </div>
+    <p class="piccolo"><a href="privacy/">Informativa privacy</a></p>
+  </section>
   <div class="cornice rt">
     <video controls playsinline preload="metadata" poster="copertina.jpg">
       <source src="le-cose-che-pensano.mp4" type="video/mp4">

@@ -832,5 +832,55 @@ service cloud.firestore {
       allow read: if isOwner(uid) || isAdmin();
       allow write: if isAdmin();
     }
+
+    // ── Le cose che pensano: iscrizioni online al mercatino (28/12/2026) ──
+    // Moduli pubblici /lecosechepensano/iscrizione/ ("Il mio primo negozietto"
+    // e "Mercanti per un giorno"). Chiunque può CREARE un'iscrizione ben
+    // formata; leggerle, modificarle e cancellarle spetta solo all'admin
+    // (/lecosechepensano/admin/). Il pubblico non può leggere nulla.
+    function lcpTesto(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+    function lcpIscrizioneValida() {
+      let d = request.resource.data;
+      let c = d.consensi;
+      return d.keys().hasOnly(['tipo', 'nome', 'telefono', 'email', 'natoA', 'natoIl',
+                               'residenza', 'minori', 'postazioni', 'oggetti', 'altro',
+                               'attrezzature', 'foto', 'consensi', 'creato', 'stato'])
+        && d.keys().hasAll(['tipo', 'nome', 'telefono', 'email', 'postazioni', 'oggetti',
+                            'altro', 'attrezzature', 'foto', 'consensi', 'creato', 'stato'])
+        && lcpTesto(d.nome, 3, 120)
+        && lcpTesto(d.telefono, 6, 30)
+        && lcpTesto(d.email, 0, 120)
+        && d.postazioni is int && d.postazioni >= 1 && d.postazioni <= 5
+        && d.oggetti is list && d.oggetti.size() <= 12
+        && lcpTesto(d.altro, 0, 200)
+        && lcpTesto(d.attrezzature, 0, 300)
+        && d.foto in ['si', 'no']
+        && c is map && c.get('privacy', false) == true
+        && d.creato == request.time
+        && d.stato == 'nuova'
+        && (
+          (d.tipo == 'negozietto'
+            && d.get('minori', null) is list
+            && d.minori.size() >= 1 && d.minori.size() <= 3
+            && c.keys().hasOnly(['privacy', 'vigilanza', 'condivisa'])
+            && c.get('vigilanza', false) == true
+            && c.get('condivisa', false) == true
+            && !d.keys().hasAny(['natoA', 'natoIl', 'residenza']))
+          ||
+          (d.tipo == 'mercanti'
+            && lcpTesto(d.get('natoA', ''), 2, 80)
+            && lcpTesto(d.get('natoIl', ''), 10, 10)
+            && lcpTesto(d.get('residenza', ''), 2, 120)
+            && c.keys().hasOnly(['privacy', 'dichiarazione'])
+            && c.get('dichiarazione', false) == true
+            && !d.keys().hasAny(['minori']))
+        );
+    }
+    match /lecosechepensano_iscrizioni/{id} {
+      allow create: if lcpIscrizioneValida();
+      allow read, update, delete: if isAdmin();
+    }
   }
 }
