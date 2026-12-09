@@ -882,5 +882,18 @@ service cloud.firestore {
       allow create: if lcpIscrizioneValida();
       allow read, update, delete: if isAdmin();
     }
+
+    // Contatore visite anonimo della pagina /lecosechepensano/:
+    // chiunque può aggiungere una visita ben formata, solo l'admin le legge.
+    match /lecosechepensano_visite/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['giorno', 'disp', 'nuovo', 'creato'])
+        && request.resource.data.keys().hasAll(['giorno', 'disp', 'nuovo', 'creato'])
+        && request.resource.data.giorno is string
+        && request.resource.data.giorno.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.disp in ['pc', 'cellulare']
+        && request.resource.data.nuovo is bool
+        && request.resource.data.creato == request.time;
+      allow read, delete: if isAdmin();
+    }
   }
 }

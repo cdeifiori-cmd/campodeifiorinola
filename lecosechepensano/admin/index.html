@@ -70,6 +70,16 @@
   .vuoto{padding:40px;text-align:center;color:var(--grigio)}
   .salvato{font-size:.75rem;color:var(--verde);font-weight:700;margin-left:4px}
   [hidden]{display:none!important}
+  .visite{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;margin-bottom:20px}
+  .visite h2{font-family:"Anton";font-weight:400;font-size:1.3rem;color:var(--verde);text-transform:uppercase;letter-spacing:.02em;margin-bottom:10px}
+  .visite .riepilogo{margin-bottom:10px}
+  .visite .cifra{background:var(--carta)}
+  .visite .cifra b{color:var(--blu)}
+  .visite details summary{cursor:pointer;font-weight:700;color:var(--verde)}
+  .visite table{min-width:0;width:auto;margin-top:8px}
+  .visite td,.visite th{padding:5px 14px 5px 0;text-align:right}
+  .visite td:first-child,.visite th:first-child{text-align:left}
+  .visite .nota-v{font-size:.82rem;color:var(--grigio);margin-top:8px}
 
   /* ── Stampa ─────────────────────────────── */
   #stampa{display:none}
@@ -123,6 +133,13 @@
 </section>
 
 <div class="wrap" id="area" hidden>
+  <section class="visite" aria-labelledby="t-visite">
+    <h2 id="t-visite">Visite alla pagina Le cose che pensano</h2>
+    <div class="riepilogo" id="v-cifre"><div class="cifra"><b>…</b><span>caricamento</span></div></div>
+    <details><summary>Giorno per giorno</summary><div id="v-giorni"></div></details>
+    <p class="nota-v">Conteggio anonimo (senza nomi, IP o cookie), attivo dal 9 dicembre 2026. «Persone diverse» conta i browser che aprono la pagina per la prima volta: chi usa due dispositivi o cancella i dati del browser viene contato di nuovo.</p>
+  </section>
+  <h2 style="font-family:Anton;font-weight:400;font-size:1.3rem;color:var(--verde);text-transform:uppercase;margin-bottom:10px">Iscrizioni</h2>
   <div class="riepilogo" id="riepilogo"></div>
   <div class="barra">
     <div class="schede-tab" role="group" aria-label="Quale scheda">
@@ -193,10 +210,12 @@ let stopAscolto = null;
 /* ── accesso ── */
 onAuthStateChanged(auth, (u) => {
   if (stopAscolto) { stopAscolto(); stopAscolto = null; }
+  if (stopVisite) { stopVisite(); stopVisite = null; }
   if (!u) { $("#accesso").hidden = false; $("#area").hidden = true; $("#utente").hidden = true; return; }
   $("#chi").textContent = u.email || "";
   $("#utente").hidden = false;
   ascolta();
+  ascoltaVisite();
 });
 $("#f-accesso").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -218,6 +237,33 @@ function ascolta() {
       ? "Questo account non è amministratore: non può vedere le iscrizioni."
       : "Non riesco a leggere le iscrizioni (" + err.code + ").";
     $("#a-msg").hidden = false;
+  });
+}
+
+/* ── visite alla pagina ── */
+let stopVisite = null;
+function ascoltaVisite() {
+  stopVisite = onSnapshot(collection(db, "lecosechepensano_visite"), (snap) => {
+    const v = snap.docs.map(d => d.data());
+    const conta = (f) => v.filter(f).length;
+    const oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+    const cifre = [
+      [v.length, "visite totali"],
+      [conta(x => x.disp === "pc"), "da PC"],
+      [conta(x => x.disp === "cellulare"), "da cellulare o tablet"],
+      [conta(x => x.nuovo), "persone diverse (circa)"],
+      [conta(x => x.giorno === oggi), "visite oggi"]
+    ];
+    $("#v-cifre").innerHTML = cifre.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${esc(t)}</span></div>`).join("");
+    const giorni = {};
+    v.forEach(x => { const g = giorni[x.giorno] ||= { pc: 0, cell: 0, nuovi: 0 }; x.disp === "pc" ? g.pc++ : g.cell++; if (x.nuovo) g.nuovi++; });
+    const chiavi = Object.keys(giorni).sort().reverse();
+    $("#v-giorni").innerHTML = chiavi.length ? `<table><thead><tr><th>Giorno</th><th>Totale</th><th>PC</th><th>Cellulare</th><th>Persone nuove</th></tr></thead><tbody>${
+      chiavi.map(k => { const g = giorni[k]; return `<tr><td>${esc(k.split("-").reverse().join("/"))}</td><td><b>${g.pc + g.cell}</b></td><td>${g.pc}</td><td>${g.cell}</td><td>${g.nuovi}</td></tr>`; }).join("")
+    }</tbody></table>` : `<p class="nota-v">Ancora nessuna visita registrata.</p>`;
+  }, (err) => {
+    console.error(err);
+    $("#v-cifre").innerHTML = `<div class="cifra"><b>—</b><span>visite non leggibili (${esc(err.code)})</span></div>`;
   });
 }
 

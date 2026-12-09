@@ -45,6 +45,9 @@
   .iscriviti a:focus-visible,.mercatino .piccolo a:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
   .mercatino .piccolo{font-size:.85rem}
   .mercatino .piccolo a{color:var(--blu)}
+  .admin{color:var(--carta);opacity:.7;font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+  .admin:hover{opacity:1}
+  .admin:focus-visible{outline:3px solid var(--oro);outline-offset:4px;opacity:1}
 </style>
 </head>
 <body>
@@ -73,6 +76,34 @@
     </video>
   </div>
   <p class="nota">Un progetto di Campo dei Fiori a Nola. Prima di comprare, pensa. Prima di buttare, riusa, ripara, crea!</p>
+  <a class="admin" href="admin/">Area admin</a>
 </main>
+<script type="module">
+/* Contatore visite anonimo: giorno, PC o cellulare, prima visita da questo browser.
+   Nessun nome, nessun IP, nessun cookie. I numeri si leggono in /lecosechepensano/admin/. */
+(async () => {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (navigator.webdriver || q.has("noconta") || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+    const ua = navigator.userAgent;
+    const mobile = navigator.userAgentData?.mobile
+      || /Mobi|Android|iPhone|iPad|iPod/i.test(ua)
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    let nuovo = true;
+    try { nuovo = !localStorage.getItem("lcp_visto"); localStorage.setItem("lcp_visto", "1"); } catch (e) {}
+    const giorno = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+    const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+    const { getFirestore, collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+    const app = getApps().length ? getApps()[0] : initializeApp({
+      apiKey: "AIzaSyC18lzwqhYcW29TsEO6Oy4Bqvb2PMBUmAg",
+      authDomain: "campo-dei-fiori.firebaseapp.com",
+      projectId: "campo-dei-fiori",
+      appId: "1:928976798756:web:1b90027ec9f03b203e44b1"
+    });
+    await addDoc(collection(getFirestore(app), "lecosechepensano_visite"),
+      { giorno, disp: mobile ? "cellulare" : "pc", nuovo, creato: serverTimestamp() });
+  } catch (e) { /* il contatore non deve mai disturbare la pagina */ }
+})();
+</script>
 </body>
 </html>
