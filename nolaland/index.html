@@ -1635,7 +1635,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <p class="sopra-titolo">La mia famiglia</p>
         <h2>Ciao <span id="fam-nome"></span>!</h2>
         <p class="intro-passo" id="fam-intro"></p>
-        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 5 al 10 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dall’11 al 15 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 16 al 18 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
+        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 19 al 20 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
         <div class="tessere" id="tessere"></div>
         <div class="fam-azioni" id="fam-azioni"></div>
       </div>
@@ -1680,7 +1680,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           <h2>Tocca a te, <span id="fb-titolo-nome"></span>!</h2>
         </div>
         <p class="fb-aiuto"><span class="fa-titolo">Sfoglia il <span style="color:#1f8fd6">libro</span> della <span style="color:#7b3fbf">città invisibile!</span></span><span class="fa-riga"><b class="fa-n" style="--c:#1e9e4a">1</b><span>Tocca un <span class="fa-pen" style="--c:#1e9e4a">Giglio</span> o la <span class="fa-pen" style="--c:#1f8fd6">Barca</span></span></span><span class="fa-riga"><b class="fa-n" style="--c:#f39200">2</b><span>Leggi il <span class="fa-pen" style="--c:#f39200">quadro</span></span></span><span class="fa-riga"><b class="fa-n" style="--c:#e2231a">3</b><span>Premi <span class="fa-scegli">Scegli!</span></span></span><span class="fa-box">Puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max" hidden></b></span><button type="button" class="fa-gioco" onclick="document.getElementById('gioco').scrollIntoView({behavior:'smooth'})">Indeciso? Scorri sotto questo libro e gioca a <span class="fa-pen" style="--c:#e8308a">«Che artista sei?»</span> <span class="fa-giu" aria-hidden="true">↓</span></button></p>
-        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Per ora puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>. <span class="fase-poi">Dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti).</span></p>
+        <p class="fb-aiuto-cell">Scorri le schede dei laboratori, una dopo l'altra. Su quelli che vuoi provare tocca <b>«Ci metto il mio timbro!»</b>. Per ora puoi scegliere <b class="fase-testo">Sport + un solo laboratorio</b><b id="fb-max-cell" hidden></b>. <span class="fase-poi">Dal 16 dicembre se ne potrà aggiungere un secondo, dal 19 un terzo (se ci sono posti).</span></p>
         <div class="scelta-cell" id="scelta-cell"></div>
       </div>
       <div class="barra-scelta" id="barra-scelta">
@@ -1773,7 +1773,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   </section>
   <section class="calendario primo solo-genitori" id="calendario" aria-labelledby="t-cal">
     <div class="wrap">
-      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 5 al 10 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dall’11 al 15 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 16 al 18 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
+      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 19 al 20 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
       <div class="cal-iscrivi"><a class="btn giallo grande" href="#iscriviti" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</a></div>
       <div class="testa">
         <div>
@@ -2355,8 +2355,8 @@ const DEMO = /[?&]demo(&|=|$)/.test(location.search) && (/\/prova\//.test(locati
 if (DEMO) CONFIG.endpoint = "";
 const CHIAVE_FAM = DEMO ? "nolaland-famiglia-demo" : "nolaland-famiglia-prova";
 // le tre fasi delle iscrizioni (le stesse date sono in apps-script.gs, che le controlla di nuovo):
-// fino al 10 dicembre Sport + 1 laboratorio, dall'11 al 15 Sport + 2, dal 16 Sport + 3 (se ci sono posti)
-const FASI_ISCRIZIONE = [["1216", 3], ["1211", 2]];   // [dal giorno (MMgg), laboratori oltre lo Sport]
+// dal 10 al 15 dicembre Sport + 1 laboratorio, dal 16 al 18 Sport + 2, dal 19 al 20 Sport + 3 (se ci sono posti)
+const FASI_ISCRIZIONE = [["1219", 3], ["1216", 2]];   // [dal giorno (MMgg), laboratori oltre lo Sport]
 function laboratoriConsentiti() {
   // per provare in locale: ?fase=2 o ?fase=3
   const prova = /^(localhost|127\.)/.test(location.hostname) && /[?&]fase=([123])/.exec(location.search);
@@ -2375,7 +2375,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 const altriLab = f => f.scelte.filter(x => LAB[x] && !LAB[x].sport);
 const testoFase = n => n === 1 ? "Sport + un solo laboratorio" : `Sport + ${n} laboratori`;
-const prossimaFase = () => MAX_ALTRI === 1 ? "Dall’11 dicembre se ne potrà aggiungere un secondo, dal 16 un terzo (se ci sono posti)." : MAX_ALTRI === 2 ? "Dal 16 dicembre se ne potrà aggiungere un terzo, se ci sono posti." : "";
+const prossimaFase = () => MAX_ALTRI === 1 ? "Dal 16 dicembre se ne potrà aggiungere un secondo, dal 19 un terzo (se ci sono posti)." : MAX_ALTRI === 2 ? "Dal 19 dicembre se ne potrà aggiungere un terzo, se ci sono posti." : "";
 // Le attività del calendario collegate a un laboratorio. Ognuna è una "sessione": un giorno, un orario, un'età, i suoi posti.
 // Se un laboratorio si fa in più giorni per la stessa età, il bambino sceglie il giorno (f.giorni = { laboratorio: chiave }).
 const SESSIONI = CONFIG.calendario.flatMap(d => d.cose.filter(c => c[3]).map(([ora, cosa, dove, lab, fascia]) => ({ k: `${lab}|${d.n}|${ora}`, lab, n: d.n, g: d.g, ora, cosa, dove, fascia: fascia || "" })));
