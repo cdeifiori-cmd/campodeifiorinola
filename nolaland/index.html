@@ -2349,7 +2349,11 @@ $("nastro").innerHTML = `<ul>${voci}</ul><ul>${voci}</ul>`;
 /* --------- le botteghe: i ragazzi scelgono, i genitori iscrivono --------- */
 // La famiglia (versione di prova: resta salvata solo in questo browser).
 // FAM = { genitore: {nome, cognome, cell}, verificato, figli: [{id, nome, nascita, timbro: {disegno, colore, iniziali, rot}, scelte: [], numero, visti: {lab: data}}], confermata }
-const CHIAVE_FAM = "nolaland-famiglia-prova";
+// ?demo sulla copia di prova (/nolaland/prova/) o in locale: si entra subito nella scelta dei laboratori
+// con una famiglia finta; niente codice per email e niente viene mandato al foglio Google
+const DEMO = /[?&]demo(&|=|$)/.test(location.search) && (/\/prova\//.test(location.pathname) || /^(localhost|127\.)/.test(location.hostname));
+if (DEMO) CONFIG.endpoint = "";
+const CHIAVE_FAM = DEMO ? "nolaland-famiglia-demo" : "nolaland-famiglia-prova";
 // le tre fasi delle iscrizioni (le stesse date sono in apps-script.gs, che le controlla di nuovo):
 // fino al 10 dicembre Sport + 1 laboratorio, dall'11 al 15 Sport + 2, dal 16 Sport + 3 (se ci sono posti)
 const FASI_ISCRIZIONE = [["1216", 3], ["1211", 2]];   // [dal giorno (MMgg), laboratori oltre lo Sport]
@@ -2429,6 +2433,13 @@ function leggiFam() {
 }
 const MAX_FIGLI = 4; // lo stesso limite è nel foglio Google (MAX_BAMBINI_PER_FAMIGLIA)
 let FAM = leggiFam();
+if (DEMO && !(FAM && FAM.verificato && FAM.figli.length)) FAM = {
+  genitore: { nome: "Famiglia", cognome: "Prova", cell: "3330000000", email: "prova@esempio.it" }, verificato: true, confermata: false,
+  figli: [
+    { id: "demo1", nome: "Luca", nascita: "2018-05-10", timbro: { disegno: "dog", colore: "#24508f", iniziali: "LU", rot: -6 }, scelte: [], visti: {} },
+    { id: "demo2", nome: "Sara", nascita: "2014-02-20", timbro: { disegno: "cat", colore: "#c2185b", iniziali: "SA", rot: 5 }, scelte: [], visti: {} }
+  ]
+};
 // dal 4 dicembre si entra con il codice per email: chi era entrato prima senza codice deve rientrare
 if (CONFIG.endpoint && FAM && FAM.verificato && !FAM.token) FAM.verificato = false;
 function salvaFam() { try { localStorage.setItem(CHIAVE_FAM, JSON.stringify(FAM)); } catch (e) {} }
@@ -3252,7 +3263,7 @@ $("nuova").addEventListener("click", () => {
   let visto = false;
   try { visto = sessionStorage.getItem("nolaland-ingresso") === "1"; } catch (e) {}
   if (new URLSearchParams(location.search).has("cuore")) visto = false;
-  if (visto || location.hash === "#iscrizione") { ing.remove(); return; }
+  if (visto || location.hash === "#iscrizione" || DEMO) { ing.remove(); return; }
   document.documentElement.classList.add("con-ingresso");
 
   /* il suono del battito: un "tum-tum" profondo creato al momento (Web Audio, niente file).
@@ -4089,7 +4100,8 @@ $("ps-elenco").addEventListener("click", e => {
 });
 
 /* se si arriva con #iscrizione (o si ricarica la pagina) si torna al punto giusto */
-if (location.hash === "#iscrizione") { history.replaceState({ passo: FAM && FAM.verificato ? "famiglia" : "accesso" }, "", "#iscrizione"); vai(FAM && FAM.verificato ? "famiglia" : "accesso", false); }
+if (DEMO) { figlioAttivo = FAM.figli[0].id; history.replaceState({ passo: "fiaba" }, "", location.pathname + location.search + "#iscrizione"); vai("fiaba", false); }
+else if (location.hash === "#iscrizione") { history.replaceState({ passo: FAM && FAM.verificato ? "famiglia" : "accesso" }, "", "#iscrizione"); vai(FAM && FAM.verificato ? "famiglia" : "accesso", false); }
 
 /* barra in alto: diventa chiara dopo la foto */
 const top_ = $("top");
