@@ -4333,12 +4333,12 @@ const BARCA_FIABA = {
   const paginaBarca = () => { const l = LABS[idBarca[0]]; return { tipo: "barca", id: idBarca[0], audio: AUDIO_FIABA.barca, titolo: BARCA_FIABA.nomeLab || l.nome, frase: `${BARCA_FIABA.frase} ${l.frase || ""} Con ${l.chi}.` }; };
   const PAGINE = [
     { tipo: "piazza", ...PIAZZA_FIABA },
-    // le pagine: la piazza, 3 gigli, la Barca (pagina 5), poi gli altri gigli
+    // le pagine: la piazza, i 4 gigli di sinistra (fino a Musicoterapia), la Barca che sta al centro, poi gli altri gigli
     ...idGigli.flatMap((id, i) => [
-      ...(i === 3 && idBarca.length ? [paginaBarca()] : []),
+      ...(i === 4 && idBarca.length ? [paginaBarca()] : []),
       { tipo: "lab", id, i, audio: AUDIO_FIABA[id], titolo: LABS[id].nome, frase: `${LABS[id].frase || ""} Con ${LABS[id].chi}.`.trim() }
     ]),
-    ...(idGigli.length <= 3 && idBarca.length ? [paginaBarca()] : [])
+    ...(idGigli.length <= 4 && idBarca.length ? [paginaBarca()] : [])
   ];
   const N = PAGINE.length;
   const IDX_BARCA = PAGINE.findIndex(p => p.tipo === "barca");
