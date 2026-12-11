@@ -670,12 +670,6 @@ html.con-ingresso{overflow:hidden}
 .ing-suono[aria-pressed="true"] .no{display:none}
 .ing-suono:not([aria-pressed="true"]){animation:chiama 1.15s ease-in-out infinite}
 @keyframes chiama{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}}
-/* il primo schermo "Tocca per iniziare": il tocco accende il suono del battito (i browser non lo fanno partire da soli) */
-.ing-inizio{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:24px 16px;background:inherit;cursor:pointer;transition:opacity .45s var(--ease),visibility .45s}
-.ing-inizio.via{opacity:0;visibility:hidden;pointer-events:none}
-.ing-inizio .btn{animation:chiama 1.15s ease-in-out infinite}
-.ing-inizio .ing-sotto{display:flex;align-items:center;gap:8px}
-.ing-inizio .ing-sotto svg{width:20px;height:20px;flex:none}
 
 /* l'invito "Iscrivi tuo figlio" nella parte pubblica */
 .invito{background:var(--rosso);color:#fff;padding:clamp(64px,8vw,100px) 0;text-align:center}
@@ -1560,12 +1554,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
     <span class="ico"><i data-lucide="laptop"></i><i data-lucide="tablet"></i><i data-lucide="smartphone"></i></span>
     <p><b>Per l'iscrizione ai laboratori</b> usate un computer o un tablet, con il telefonino del genitore a portata di mano.</p>
   </div>
-  <button type="button" class="btn giallo grande ing-entra" id="ing-entra"><i data-lucide="heart"></i>Tocca il cuore per entrare</button>
-  <div class="ing-inizio" id="ing-inizio">
-    <p class="ing-titolo">Nola <b>Land</b></p>
-    <button type="button" class="btn giallo grande" id="ing-inizia"><i data-lucide="pointer"></i>Tocca per iniziare</button>
-    <p class="ing-sotto"><i data-lucide="volume-2"></i>Alza il volume: il cuore di Nola Land batte!</p>
-  </div>
+  <button type="button" class="btn giallo grande ing-entra" id="ing-entra"><i data-lucide="heart"></i>Tocca per iniziare</button>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="inchiostro"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <a class="skip" href="#iscriviti">Vai all'iscrizione</a>
@@ -3360,25 +3349,24 @@ $("nuova").addEventListener("click", () => {
     if (ac) { const t = ac.currentTime; uscita.gain.cancelScheduledValues(t); uscita.gain.setValueAtTime(uscita.gain.value, t); uscita.gain.linearRampToValueAtTime(0, t + (sfuma || .2)); }
     const b = $("ing-suono"); if (b) { b.setAttribute("aria-pressed", "false"); $("ing-suono-testo").textContent = "Ascolta il battito"; }
   }
-  // i browser non fanno partire i suoni finché non si tocca la pagina: per questo c'è il primo schermo
-  // "Tocca per iniziare". Il tocco accende il battito, che si ferma appena si tocca il cuore per entrare.
+  // il battito si sente appena si apre la pagina. Se il browser blocca i suoni finché non si tocca la pagina,
+  // parte al primo tocco (o con il tasto "Ascolta il battito"); si ferma appena si tocca il cuore per entrare.
   let entrando = false;
   const sb = $("ing-suono");
   if (sb) sb.addEventListener("click", () => acceso ? spegni() : accendi());
-  const inizio = $("ing-inizio");
-  const inizia = () => {
-    if (!inizio || inizio.classList.contains("via")) return;
+  const alPrimoTocco = e => {
+    if (entrando || acceso) return;
+    if (e.target.closest && e.target.closest("#ing-cuore, #ing-entra, #ing-suono")) return;
     accendi();
-    inizio.classList.add("via");
-    $("ing-cuore").focus({ preventScroll: true });
-    setTimeout(() => inizio.remove(), 500);
   };
-  if (inizio) inizio.addEventListener("click", inizia);
+  for (const ev of ["pointerdown", "keydown", "touchstart"]) addEventListener(ev, alPrimoTocco, { capture: true, passive: true });
+  accendi();
 
   // entrando: il cuore smette subito di battere (il suono si spegne in un attimo)
   const entra = () => {
     if (entrando) return; entrando = true;
     try { sessionStorage.setItem("nolaland-ingresso", "1"); } catch (e) {}
+    for (const ev of ["pointerdown", "keydown", "touchstart"]) removeEventListener(ev, alPrimoTocco, { capture: true });
     acceso = false; clearTimeout(timer);
     if (ac) {
       const c = ac, u = uscita, t = c.currentTime; ac = null;
@@ -3391,7 +3379,7 @@ $("nuova").addEventListener("click", () => {
   };
   $("ing-cuore").addEventListener("click", entra);
   $("ing-entra").addEventListener("click", entra);
-  setTimeout(() => $(inizio ? "ing-inizia" : "ing-cuore").focus({ preventScroll: true }), 50);
+  setTimeout(() => $("ing-cuore").focus({ preventScroll: true }), 50);
 })();
 
 /* i timbri */
