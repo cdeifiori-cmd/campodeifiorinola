@@ -3349,32 +3349,36 @@ $("nuova").addEventListener("click", () => {
     if (ac) { const t = ac.currentTime; uscita.gain.cancelScheduledValues(t); uscita.gain.setValueAtTime(uscita.gain.value, t); uscita.gain.linearRampToValueAtTime(0, t + (sfuma || .2)); }
     const b = $("ing-suono"); if (b) { b.setAttribute("aria-pressed", "false"); $("ing-suono-testo").textContent = "Ascolta il battito"; }
   }
-  // niente battito continuo: si sente un solo battito quando si tocca il cuore per entrare
-  const sb = $("ing-suono"); if (sb) sb.remove();
+  // il battito si sente appena si apre la pagina. Se il browser blocca i suoni finché non si tocca la pagina,
+  // parte al primo tocco (o con il tasto "Ascolta il battito"); si ferma appena si tocca il cuore per entrare.
+  let entrando = false;
+  const sb = $("ing-suono");
+  if (sb) sb.addEventListener("click", () => acceso ? spegni() : accendi());
+  const alPrimoTocco = e => {
+    if (entrando || acceso) return;
+    if (e.target.closest && e.target.closest("#ing-cuore, #ing-entra, #ing-suono")) return;
+    accendi();
+  };
+  for (const ev of ["pointerdown", "keydown", "touchstart"]) addEventListener(ev, alPrimoTocco, { capture: true, passive: true });
+  accendi();
 
+  // entrando: il cuore smette subito di battere (il suono si spegne in un attimo)
   const entra = () => {
+    if (entrando) return; entrando = true;
     try { sessionStorage.setItem("nolaland-ingresso", "1"); } catch (e) {}
-    // entrando: un ultimo battito forte, poi il suono sfuma
-    if (acceso) { acceso = false; clearTimeout(timer); const t = ac.currentTime + .02; colpo(t, 56, 1, .3); colpo(t + .28, 70, .7, .2); uscita.gain.setValueAtTime(1, t + .5); uscita.gain.linearRampToValueAtTime(0, t + 1.2); setTimeout(() => ac.close().catch(() => {}), 1600); }
-    else if (ac) ac.close().catch(() => {});
+    for (const ev of ["pointerdown", "keydown", "touchstart"]) removeEventListener(ev, alPrimoTocco, { capture: true });
+    acceso = false; clearTimeout(timer);
+    if (ac) {
+      const c = ac, u = uscita, t = c.currentTime; ac = null;
+      u.gain.cancelScheduledValues(t); u.gain.setValueAtTime(u.gain.value, t); u.gain.linearRampToValueAtTime(0, t + .06);
+      setTimeout(() => c.close().catch(() => {}), 300);
+    }
     ing.classList.add("via");
     document.documentElement.classList.remove("con-ingresso");
     setTimeout(() => ing.remove(), 800);
   };
-  let entrando = false;
-  const entraConBattito = () => {
-    if (entrando) return; entrando = true;
-    if (!preparaAudio()) { entra(); return; }
-    ac.resume().catch(() => {});
-    const t = ac.currentTime + .03;
-    uscita.gain.setValueAtTime(1, t);
-    colpo(t, 56, 1, .3); colpo(t + .28, 70, .7, .2);
-    const c = ac; ac = null;
-    setTimeout(() => c.close().catch(() => {}), 1400);
-    setTimeout(entra, 450);
-  };
-  $("ing-cuore").addEventListener("click", entraConBattito);
-  $("ing-entra").addEventListener("click", entraConBattito);
+  $("ing-cuore").addEventListener("click", entra);
+  $("ing-entra").addEventListener("click", entra);
   setTimeout(() => $("ing-cuore").focus({ preventScroll: true }), 50);
 })();
 
