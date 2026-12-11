@@ -2365,6 +2365,18 @@ $("nastro").innerHTML = `<ul>${voci}</ul><ul>${voci}</ul>`;
 // con una famiglia finta; niente codice per email e niente viene mandato al foglio Google
 const DEMO = /[?&]demo(&|=|$)/.test(location.search) && (/\/prova\//.test(location.pathname) || /^(localhost|127\.)/.test(location.hostname));
 if (DEMO) CONFIG.endpoint = "";
+// contatore visite anonimo (nessun nome, nessun IP, nessun cookie): solo sul sito vero, non sulla copia di prova. ?noconta per non contare
+(() => {
+  try {
+    if (!CONFIG.endpoint || /\/prova\//.test(location.pathname) || !/campodeifiori\.org$/.test(location.hostname)) return;
+    if (navigator.webdriver || /[?&]noconta/.test(location.search) || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+    const ua = navigator.userAgent;
+    const cell = (navigator.userAgentData && navigator.userAgentData.mobile) || /Mobi|Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    let nuovo = true;
+    try { nuovo = !localStorage.getItem("nolaland-visto"); localStorage.setItem("nolaland-visto", "1"); } catch (e) {}
+    fetch(CONFIG.endpoint + "?azione=visita&disp=" + (cell ? "cellulare" : "pc") + "&nuovo=" + (nuovo ? "1" : "0"), { mode: "no-cors" }).catch(() => {});
+  } catch (e) { /* il contatore non deve mai disturbare il sito */ }
+})();
 const CHIAVE_FAM = DEMO ? "nolaland-famiglia-demo" : "nolaland-famiglia-prova";
 // le tre fasi delle iscrizioni (le stesse date sono in apps-script.gs, che le controlla di nuovo):
 // dal 10 al 15 dicembre Sport + 1 laboratorio, dal 16 al 18 Sport + 2, dal 19 al 20 Sport + 3 (se ci sono posti)
