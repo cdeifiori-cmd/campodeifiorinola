@@ -2295,6 +2295,7 @@ const CONFIG = {
   // che scendono man mano che i bambini lo scelgono. "età" (per esempio "6-10") divide i posti per fascia d'età.
   // Il sesto valore, facoltativo, è chi cura l'attività ("a cura di …"). Scrivi "Da definire" se l'orario non c'è ancora.
   postiPerAttivita: 10,
+  postiLab: { api: 15 },   // posti diversi da 10 (per id del laboratorio). Quelli veri arrivano dal foglio «Posti laboratori», che si cambia dal cruscotto
   calendarioOcchiello: "21–30 dicembre 2026",
   calendarioTitolo: "Il calendario di Nola Land",
   calendarioNota: "Tutte le attività sono gratuite.",
@@ -2914,7 +2915,7 @@ function contaIscritti(k, tranne) {
   if (FAM && (!CONFIG.endpoint || !FAM.inviata)) FAM.figli.forEach(f => { if (f.id !== tranne && f.scelte.includes(lab) && f.giorni && f.giorni[lab] === k) n++; });
   return n;
 }
-const postiLiberi = (k, tranne) => Math.max(0, (CONFIG.postiPerAttivita || 10) - contaIscritti(k, tranne));
+const postiLiberi = (k, tranne) => Math.max(0, ((CONFIG.postiLab || {})[k.split("|")[0]] || CONFIG.postiPerAttivita || 10) - contaIscritti(k, tranne));
 // per un bambino: quanti posti restano nel laboratorio, nel giorno migliore per la sua età (null = nessun limite; 0 = finiti o non per la sua età)
 function postiPerBimbo(lab, f) {
   if (!sessioniLab(lab).length) return null;
@@ -2944,6 +2945,7 @@ async function leggiPosti() {
     const j = await r.json(); if (!j.ok) return;
     const perTag = Object.fromEntries(CONFIG.laboratori.flatMap(l => [[l.tag.toLowerCase(), l.id], [(l.tagFoglio || l.tag).toLowerCase(), l.id]]));
     CONTEGGI = {};
+    if (j.limiti) { CONFIG.postiLab = {}; for (const [t, n] of Object.entries(j.limiti)) CONFIG.postiLab[perTag[t] || t] = Number(n) || CONFIG.postiPerAttivita; }
     for (const [chiave, n] of Object.entries(j.posti || {})) { const [tag, ...resto] = chiave.split("|"); if (!resto.length) continue; CONTEGGI[[perTag[tag] || tag, ...resto].join("|")] = Number(n) || 0; }
     disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
   } catch (e) {}
