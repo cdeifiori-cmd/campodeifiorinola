@@ -79,6 +79,11 @@
   .visite table{min-width:0;width:auto;margin-top:8px}
   .visite td,.visite th{padding:5px 14px 5px 0;text-align:right}
   .visite td:first-child,.visite th:first-child{text-align:left}
+  .visite td.orari,.visite th:last-child{text-align:left}
+  .visite td.orari{max-width:640px;line-height:1.9}
+  .visite .ora{display:inline-block;font-size:.8rem;padding:0 .4em;border-radius:4px;background:#e3e8f3;color:var(--blu);white-space:nowrap}
+  .visite .ora.cell{background:var(--verde-chiaro);color:var(--verde)}
+  .visite .ora.nuovo{font-weight:800}
   .visite .nota-v{font-size:.82rem;color:var(--grigio);margin-top:8px}
 
   /* ── Stampa ─────────────────────────────── */
@@ -136,7 +141,7 @@
   <section class="visite" aria-labelledby="t-visite">
     <h2 id="t-visite">Visite alla pagina Le cose che pensano</h2>
     <div class="riepilogo" id="v-cifre"><div class="cifra"><b>…</b><span>caricamento</span></div></div>
-    <details><summary>Giorno per giorno</summary><div id="v-giorni"></div></details>
+    <details><summary>Giorno per giorno, con gli orari</summary><div id="v-giorni"></div></details>
     <p class="nota-v">Conteggio anonimo (senza nomi, IP o cookie), attivo dal 9 dicembre 2026. «Persone diverse» conta i browser che aprono la pagina per la prima volta: chi usa due dispositivi o cancella i dati del browser viene contato di nuovo.</p>
   </section>
   <h2 style="font-family:Anton;font-weight:400;font-size:1.3rem;color:var(--verde);text-transform:uppercase;margin-bottom:10px">Iscrizioni</h2>
@@ -256,11 +261,18 @@ function ascoltaVisite() {
     ];
     $("#v-cifre").innerHTML = cifre.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${esc(t)}</span></div>`).join("");
     const giorni = {};
-    v.forEach(x => { const g = giorni[x.giorno] ||= { pc: 0, cell: 0, nuovi: 0 }; x.disp === "pc" ? g.pc++ : g.cell++; if (x.nuovo) g.nuovi++; });
+    v.forEach(x => {
+      const g = giorni[x.giorno] ||= { pc: 0, cell: 0, nuovi: 0, ore: [] };
+      x.disp === "pc" ? g.pc++ : g.cell++; if (x.nuovo) g.nuovi++;
+      const t = x.creato?.toDate ? x.creato.toDate() : null;
+      if (t) g.ore.push({ ms: t.getTime(), ora: t.toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }), disp: x.disp, nuovo: x.nuovo });
+    });
     const chiavi = Object.keys(giorni).sort().reverse();
-    $("#v-giorni").innerHTML = chiavi.length ? `<table><thead><tr><th>Giorno</th><th>Totale</th><th>PC</th><th>Cellulare</th><th>Persone nuove</th></tr></thead><tbody>${
-      chiavi.map(k => { const g = giorni[k]; return `<tr><td>${esc(k.split("-").reverse().join("/"))}</td><td><b>${g.pc + g.cell}</b></td><td>${g.pc}</td><td>${g.cell}</td><td>${g.nuovi}</td></tr>`; }).join("")
-    }</tbody></table>` : `<p class="nota-v">Ancora nessuna visita registrata.</p>`;
+    const orari = (g) => g.ore.sort((a, b) => a.ms - b.ms).map(o =>
+      `<span class="ora ${o.disp === "pc" ? "pc" : "cell"}${o.nuovo ? " nuovo" : ""}" title="${o.disp === "pc" ? "da PC" : "da cellulare o tablet"}${o.nuovo ? ", prima visita" : ""}">${esc(o.ora)}</span>`).join(" ");
+    $("#v-giorni").innerHTML = chiavi.length ? `<table><thead><tr><th>Giorno</th><th>Totale</th><th>PC</th><th>Cellulare</th><th>Persone nuove</th><th>Orari delle visite</th></tr></thead><tbody>${
+      chiavi.map(k => { const g = giorni[k]; return `<tr><td>${esc(k.split("-").reverse().join("/"))}</td><td><b>${g.pc + g.cell}</b></td><td>${g.pc}</td><td>${g.cell}</td><td>${g.nuovi}</td><td class="orari">${orari(g)}</td></tr>`; }).join("")
+    }</tbody></table><p class="nota-v">Orari: <span class="ora pc">PC</span> <span class="ora cell">cellulare o tablet</span> · in grassetto le prime visite da quel browser.</p>` : `<p class="nota-v">Ancora nessuna visita registrata.</p>`;
   }, (err) => {
     console.error(err);
     $("#v-cifre").innerHTML = `<div class="cifra"><b>—</b><span>visite non leggibili (${esc(err.code)})</span></div>`;
