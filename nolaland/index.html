@@ -1351,6 +1351,19 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
 .tessera .pieno-lab{margin:8px 0 0;font-size:.92rem;color:var(--inchiostro-2)}
 .avviso-foto{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--zafferano);border-radius:16px;padding:14px 20px;margin:26px auto 0;font-size:1.15rem;line-height:1.4;max-width:44em}
 .avviso-foto svg{flex:none;width:28px;height:28px}
+.cal-fondo{display:grid;grid-template-columns:1fr minmax(0,44em) 1fr;align-items:center;gap:20px;margin-top:26px}
+.cal-fondo .avviso-foto{grid-column:2;margin:0}
+.ceralacca{grid-column:3;justify-self:center;position:relative;width:150px;aspect-ratio:1;container-type:inline-size;transform:rotate(-9deg);filter:drop-shadow(0 6px 6px rgba(80,10,5,.35));color:#ffe9dc}
+.ceralacca[hidden]{display:none}
+.ceralacca svg{position:absolute;inset:0;width:100%;height:100%}
+.sig-giro{font:800 8.6px/1 var(--titolo);letter-spacing:.14em;fill:#ffd9cc;opacity:.92}
+.sig-dentro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 1px 0 #5c0b07,0 -1px 0 rgba(255,170,150,.35)}
+.sig-dentro b{font:800 25cqw/1 var(--titolo);letter-spacing:-.03em}
+.sig-dentro span{font:700 6.2cqw/1.05 var(--titolo);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.ceralacca.timbra{animation:timbra .7s var(--ease)}
+@keyframes timbra{0%{transform:rotate(-9deg) scale(1.35);opacity:.2}55%{transform:rotate(-9deg) scale(.94);opacity:1}100%{transform:rotate(-9deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.ceralacca.timbra{animation:none}}
+@media (max-width:900px){.cal-fondo{grid-template-columns:1fr}.cal-fondo .avviso-foto{grid-column:1}.ceralacca{grid-column:1;width:130px}}
 .avviso-regola{display:flex;gap:14px;align-items:center;background:#fff3c2;border:3px solid var(--zafferano);border-left-width:10px;border-radius:16px;padding:14px 20px;margin:0 0 26px;font-size:1.2rem;line-height:1.4;max-width:44em}
 .avviso-regola svg{flex:none;width:34px;height:34px;color:var(--rosso)}
 .avviso-cal{margin:0 auto 26px;text-align:left}
@@ -1794,7 +1807,10 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
       </div>
       <ul class="giorni" id="giorni"></ul>
       <p class="cal-variazioni">Il calendario può subire piccole variazioni per esigenze organizzative.</p>
-      <p class="avviso-foto" role="note"><i data-lucide="camera"></i><span>Durante i laboratori sarà presente il fotografo <b>Rosario Spanò</b> di <b>Producktion</b>. Le sue foto saranno visibili solo alle famiglie iscritte, con accesso riservato alla piattaforma Nola Land.</span></p>
+      <div class="cal-fondo">
+        <p class="avviso-foto" role="note"><i data-lucide="camera"></i><span>Durante i laboratori sarà presente il fotografo <b>Rosario Spanò</b> di <b>Producktion</b>. Le sue foto saranno visibili solo alle famiglie iscritte, con accesso riservato alla piattaforma Nola Land.</span></p>
+        <div class="ceralacca" id="ceralacca" hidden role="status" aria-live="polite"><svg viewBox="-4 -4 128 128" aria-hidden="true"><defs><radialGradient id="nl-cera" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#e8564a"/><stop offset=".45" stop-color="#b8221a"/><stop offset="1" stop-color="#6e0e09"/></radialGradient><path id="nl-giro" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs><path d="M118.6 60.0 119.5 65.2 116.7 70.0 113.2 74.3 112.2 79.0 111.8 84.2 108.8 88.2 103.9 90.7 100.3 93.8 98.3 98.3 96.0 102.9 92.8 106.9 89.5 111.1 85.6 114.8 80.1 115.2 74.0 112.3 68.9 110.5 64.6 112.5 60.0 115.6 55.1 116.3 50.2 115.4 45.3 115.0 40.2 114.5 35.7 112.0 31.8 108.8 27.4 106.5 23.2 103.9 21.1 98.9 20.4 93.2 17.8 89.5 12.2 87.6 6.6 84.9 4.0 80.4 3.2 75.2 2.9 70.1 4.0 64.9 6.6 60.0 7.9 55.4 6.4 50.5 5.1 45.3 7.0 40.7 10.3 36.8 11.8 32.2 12.1 26.5 14.5 21.8 19.1 19.1 24.0 17.1 28.6 15.1 33.5 14.1 38.2 13.3 41.8 10.0 45.0 4.2 49.5 0.2 54.8 0.9 60.0 3.6 64.8 4.7 69.7 5.1 74.2 6.9 78.5 9.2 83.1 10.5 87.8 11.8 91.7 14.8 95.2 18.1 100.3 19.7 106.2 21.2 109.6 25.3 109.2 31.6 108.1 37.6 109.2 42.1 111.4 46.2 113.2 50.6 115.6 55.1Z" fill="url(#nl-cera)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#5c0b07" stroke-opacity=".55" stroke-width="2.4"/><circle cx="60" cy="60" r="45.6" fill="none" stroke="#ff9a8a" stroke-opacity=".35" stroke-width="1"/><circle cx="60" cy="60" r="33" fill="#a51d15" stroke="#5c0b07" stroke-opacity=".5" stroke-width="1.6"/><path d="M36 50a26 26 0 0 1 30-21" fill="none" stroke="#ff9a8a" stroke-opacity=".45" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="34" cy="26" rx="10" ry="5" transform="rotate(-35 34 26)" fill="#fff" opacity=".18"/><text class="sig-giro"><textPath href="#nl-giro" startOffset="0" textLength="255" lengthAdjust="spacing">NOLA LAND · ISCRITTI IN TEMPO REALE · </textPath></text></svg><div class="sig-dentro"><b id="sig-num">0</b><span>bambini<br>iscritti</span></div></div>
+      </div>
     </div>
   </section>
 
@@ -2938,6 +2954,13 @@ $("giorni").innerHTML = CONFIG.calendario.map((d, i) => `
 disegnaCalendario();
 document.addEventListener("nolaland-scelte", disegnaCalendario);
 // i posti presi dalle altre famiglie arrivano dal foglio Google (solo quando il sito è collegato)
+// il bollino di ceralacca con i bambini iscritti (dal foglio, si aggiorna da solo)
+function mostraIscritti(n) {
+  const s = $("ceralacca"), b = $("sig-num"); if (!s || !b) return;
+  const prima = s.hidden ? null : Number(b.textContent);
+  b.textContent = n; s.setAttribute("aria-label", n + " bambini iscritti"); s.hidden = false;
+  if (prima !== n) { s.classList.remove("timbra"); void s.offsetWidth; s.classList.add("timbra"); }
+}
 async function leggiPosti() {
   if (!CONFIG.endpoint) return;
   try {
@@ -2947,6 +2970,7 @@ async function leggiPosti() {
     CONTEGGI = {};
     if (j.limiti) { CONFIG.postiLab = {}; for (const [t, n] of Object.entries(j.limiti)) CONFIG.postiLab[perTag[t] || t] = Number(n) || CONFIG.postiPerAttivita; }
     for (const [chiave, n] of Object.entries(j.posti || {})) { const [tag, ...resto] = chiave.split("|"); if (!resto.length) continue; CONTEGGI[[perTag[tag] || tag, ...resto].join("|")] = Number(n) || 0; }
+    if (typeof j.iscritti === "number") mostraIscritti(j.iscritti);
     disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
   } catch (e) {}
 }
@@ -2970,7 +2994,7 @@ if (!CONFIG.endpoint && /[?&]soldout(&|=|$)/.test(location.search)) {
     disegnaCalendario(); document.dispatchEvent(new CustomEvent("nolaland-posti"));
   }, 280);
 }
-leggiPosti(); setInterval(() => { if (!document.hidden) leggiPosti(); }, 120000);
+leggiPosti(); setInterval(() => { if (!document.hidden) leggiPosti(); }, 60000);
 
 /* --------- schede bambino (si possono aggiungere e togliere) --------- */
 let contatore = 0;
