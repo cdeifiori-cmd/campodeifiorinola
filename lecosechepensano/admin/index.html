@@ -86,6 +86,9 @@
   .visite .ora.nuovo{font-weight:800}
   .visite .nota-v{font-size:.82rem;color:var(--grigio);margin-top:8px}
   .visite details{margin-top:8px}
+  .linea-and{width:100%;height:auto;display:block;max-width:980px;margin:4px auto 0}
+  .leg-and{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:.85rem;font-weight:700;margin-top:2px}
+  .leg-and span{display:inline-flex;align-items:center;gap:6px}
   .visite table.giorni{min-width:420px}
   .visite table.giorni th{position:static}
   .visite .ore{display:flex;align-items:flex-end;gap:3px;height:104px;margin:8px 0 2px;border-bottom:2px solid var(--inchiostro)}
@@ -156,6 +159,7 @@
   </section>
   <h2 style="font-family:Anton;font-weight:400;font-size:1.3rem;color:var(--verde);text-transform:uppercase;margin-bottom:10px">Iscrizioni</h2>
   <div class="riepilogo" id="riepilogo"></div>
+  <section class="visite" id="and-box" hidden><h2>Andamento delle iscrizioni</h2><div id="andamento"></div><p class="nota-v">Ogni punto è un giorno: quante iscrizioni sono arrivate quel giorno, divise per scheda (le annullate non sono contate).</p></section>
   <div class="barra">
     <div class="schede-tab" role="group" aria-label="Quale scheda">
       <button type="button" data-f="tutte" aria-pressed="true">Tutte</button>
@@ -329,6 +333,52 @@ function oggetti(r) {
   return s;
 }
 
+// grafico a linee dell'andamento giorno per giorno (curve morbide che non scendono sotto zero, un pallino o un triangolo per ogni giorno)
+function lineaAndamento(giorni, serie) {
+  const W = 760, H = 280, sx = 46, dx = 16, su = 14, giu = 46, n = giorni.length;
+  const mx = Math.max(1, ...serie.flatMap(s => s.valori)), passoY = mx <= 5 ? 1 : mx <= 10 ? 2 : mx <= 25 ? 5 : mx <= 50 ? 10 : Math.ceil(mx / 50) * 10, top = Math.ceil(mx / passoY) * passoY;
+  const X = i => sx + (n > 1 ? i * (W - sx - dx) / (n - 1) : (W - sx - dx) / 2), Y = v => H - giu - v / top * (H - su - giu);
+  const curva = p => { // spline monotona (Fritsch-Carlson): niente gobbe sotto lo zero
+    if (p.length < 2) return ""; const m = p.length, d = [], t = [];
+    for (let i = 0; i < m - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+    t[0] = d[0]; t[m - 1] = d[m - 2];
+    for (let i = 1; i < m - 1; i++) { const a = d[i - 1], b = d[i]; t[i] = a * b > 0 ? 2 * a * b / (a + b) : 0; }
+    let s = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+    for (let i = 0; i < m - 1; i++) { const h = (p[i + 1][0] - p[i][0]) / 3; s += ` C${(p[i][0] + h).toFixed(1)},${(p[i][1] + h * t[i]).toFixed(1)} ${(p[i + 1][0] - h).toFixed(1)},${(p[i + 1][1] - h * t[i + 1]).toFixed(1)} ${p[i + 1][0].toFixed(1)},${p[i + 1][1].toFixed(1)}`; }
+    return s;
+  };
+  let g = "";
+  for (let v = 0; v <= top; v += passoY) g += `<line x1="${sx}" x2="${W - dx}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9d3c7" stroke-width="1"/><text x="${sx - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#4a4038">${v}</text>`;
+  const ogni = Math.max(1, Math.ceil(n / 16));
+  giorni.forEach((k, i) => { if (i % ogni && i !== n - 1) return; const [a, me, gi] = k.split("-"); g += `<line x1="${X(i)}" x2="${X(i)}" y1="${H - giu}" y2="${H - giu + 4}" stroke="#4a4038"/><text x="${X(i)}" y="${H - giu + 17}" text-anchor="middle" font-size="11" fill="#4a4038">${gi}/${me}</text>`; });
+  g += `<line x1="${sx}" x2="${W - dx}" y1="${H - giu}" y2="${H - giu}" stroke="#4a4038" stroke-width="1.2"/><line x1="${sx}" x2="${sx}" y1="${su}" y2="${H - giu}" stroke="#4a4038" stroke-width="1.2"/>`;
+  g += `<text x="${(sx + W - dx) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f1712">giorno di iscrizione</text><text transform="translate(13 ${(su + H - giu) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#1f1712">iscritti</text>`;
+  serie.forEach(s => {
+    const p = s.valori.map((v, i) => [X(i), Y(v)]);
+    g += `<path d="${curva(p)}" fill="none" stroke="${s.colore}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    p.forEach(([x, y], i) => {
+      const tit = `<title>${giorni[i].split("-").reverse().join("/")}: ${s.valori[i]} ${s.nome.toLowerCase()}</title>`;
+      g += s.forma === "triangolo" ? `<path d="M${x - 5},${y - 4} L${x + 5},${y - 4} L${x},${y + 5} Z" fill="${s.colore}">${tit}</path>` : `<circle cx="${x}" cy="${y}" r="4" fill="${s.colore}" stroke="#fff" stroke-width="1">${tit}</circle>`;
+    });
+  });
+  const leg = serie.map(s => `<span><svg width="28" height="12" aria-hidden="true"><line x1="0" x2="28" y1="6" y2="6" stroke="${s.colore}" stroke-width="2.4"/>${s.forma === "triangolo" ? `<path d="M9,2 L19,2 L14,11 Z" fill="${s.colore}"/>` : `<circle cx="14" cy="6" r="4" fill="${s.colore}"/>`}</svg>${s.nome}</span>`).join("");
+  return `<svg class="linea-and" viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento delle iscrizioni giorno per giorno">${g}</svg><div class="leg-and">${leg}</div>`;
+}
+// tutti i giorni dal primo al più recente (anche quelli senza iscrizioni), come "AAAA-MM-GG"
+function giorniDa(primo, ultimo) { const out = [], d = new Date(primo + "T12:00:00Z"), f = new Date(ultimo + "T12:00:00Z"); while (d <= f && out.length < 400) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); } return out; }
+function disegnaAndamento(attive) {
+  const giorno = r => r.creato?.toDate ? r.creato.toDate().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }) : "";
+  const neg = {}, mer = {};
+  attive.forEach(r => { const k = giorno(r); if (!k) return; const o = r.tipo === "mercanti" ? mer : neg; o[k] = (o[k] || 0) + 1; });
+  const chiavi = [...Object.keys(neg), ...Object.keys(mer)].sort();
+  $("#and-box").hidden = !chiavi.length; if (!chiavi.length) return;
+  const oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }), ultimo = oggi > chiavi[chiavi.length - 1] ? oggi : chiavi[chiavi.length - 1];
+  const giorni = giorniDa(chiavi[0], ultimo);
+  $("#andamento").innerHTML = lineaAndamento(giorni, [
+    { nome: "Il mio primo negozietto", colore: "#1f5a3a", forma: "tondo", valori: giorni.map(k => neg[k] || 0) },
+    { nome: "Mercanti per un giorno", colore: "#c8261d", forma: "triangolo", valori: giorni.map(k => mer[k] || 0) }
+  ]);
+}
 function disegna() {
   const vis = visibili();
   const attive = tutte.filter(r => r.stato !== "annullata");
@@ -342,6 +392,7 @@ function disegna() {
     [attive.filter(r => r.foto === "no").length, "senza consenso foto"]
   ];
   $("#riepilogo").innerHTML = cifre.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${esc(t)}</span></div>`).join("");
+  disegnaAndamento(attive);
 
   $("#vuoto").hidden = vis.length > 0;
   $("#righe").innerHTML = vis.map(r => {
