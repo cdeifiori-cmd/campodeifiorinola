@@ -746,6 +746,12 @@ html.con-ingresso{overflow:hidden}
 .tessera.nuova b{font-size:1.1rem}
 .fam-azioni{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .fam-azioni .nota-fam{flex-basis:100%;margin:0;color:var(--inchiostro-2)}
+.avviso-cambio{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px dashed var(--inchiostro-2,#6b5b4d);border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:1.05rem;line-height:1.45}.avviso-cambio>svg{flex:none;margin-top:3px}.avviso-cambio .btn{margin-top:10px;display:flex;width:max-content}
+.cb-chi{border:0;padding:0;margin:0 0 22px}.cb-chi legend{font-weight:800;font-size:1.15rem;margin-bottom:10px;padding:0}
+.area .cb-bimbo{display:flex;flex-direction:row;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--inchiostro-2,#6b5b4d);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#fff}
+.cb-bimbo input{margin-top:5px;width:20px;height:20px;flex:none}.cb-bimbo span{display:flex;flex-direction:column;gap:2px}.cb-bimbo small{font-size:.95rem;color:var(--inchiostro-2)}
+.cb-bimbo:has(input:checked){border-color:#e2231a;box-shadow:0 0 0 2px #e2231a inset}
+.cb-stato:empty{display:none}.cb-ok{font-size:1.15rem;line-height:1.5;margin:0 0 18px}
 
 /* il timbro */
 .timbro{--ink:#c8281c;--s:96px;--rot:-8deg;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:inline-grid;place-items:center;position:relative;color:var(--ink);
@@ -1657,10 +1663,44 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <p class="sopra-titolo">La mia famiglia</p>
         <h2>Ciao <span id="fam-nome"></span>!</h2>
         <p class="intro-passo" id="fam-intro"></p>
+        <p class="avviso-cambio" role="note"><i data-lucide="repeat"></i><span><b>Un bambino iscritto non può venire?</b> Al suo posto può venire un fratello, una sorella o un altro bambino, con gli stessi laboratori. <button type="button" class="btn giallo piccolo-btn" data-vai="cambio">Cambia il partecipante</button></span></p>
         <p class="avviso-chiuse" role="note"><i data-lucide="lock"></i><span><b>Le iscrizioni sono chiuse dal 21 dicembre.</b> Grazie a tutte le famiglie! Chi si è già iscritto può entrare per rivedere la scheda e i passaporti.</span></p>
         <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 19 al 20 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
         <div class="tessere" id="tessere"></div>
         <div class="fam-azioni" id="fam-azioni"></div>
+      </div>
+
+      <!-- 2c. cambio del partecipante: un altro bambino al posto di uno già iscritto -->
+      <div class="passo" id="p-cambio" hidden>
+        <div class="foglio-area stretto">
+          <p class="sopra-titolo">Cambio del partecipante</p>
+          <h2>Un bambino non può venire?</h2>
+          <p class="intro-passo">Al suo posto può venire un fratello, una sorella o un altro bambino dai 6 ai 14 anni. Prende i suoi stessi laboratori, negli stessi giorni e orari: il posto resta suo.</p>
+          <p class="cb-stato" id="cb-stato" role="status"></p>
+          <form id="f-cambio" novalidate hidden>
+            <fieldset class="cb-chi"><legend>1. Chi non viene più</legend><div id="cb-elenco"></div></fieldset>
+            <fieldset class="cb-chi"><legend>2. Chi viene al suo posto</legend>
+              <div class="campi2">
+                <label>Nome<input id="cb-nome" autocomplete="off" required></label>
+                <label>Cognome<input id="cb-cognome" autocomplete="off" required></label>
+                <label>Data di nascita<input id="cb-nascita" type="date" required></label>
+                <label>Luogo di nascita<input id="cb-luogo" autocomplete="off" required></label>
+                <label class="largo">Allergie, intolleranze o altro da sapere <small>(se non c'è niente, lascia vuoto)</small><input id="cb-note" autocomplete="off"></label>
+              </div>
+              <label class="spunta"><input type="checkbox" id="cb-educatore"><span>Ha bisogno di un educatore dedicato</span></label>
+            </fieldset>
+            <label class="spunta"><input type="checkbox" id="cb-conferma"><span>Per il nuovo bambino valgono le stesse autorizzazioni e gli stessi consensi (anche per le foto) che ho dato con l'iscrizione. La scheda la firmerò di persona al primo laboratorio.</span></label>
+            <p class="errore" id="cb-errore" role="alert"></p>
+            <div class="riga-bottoni">
+              <button type="button" class="btn vuoto-scuro" data-vai="famiglia">Annulla</button>
+              <button class="btn giallo grande" type="submit"><i data-lucide="repeat"></i>Fai il cambio</button>
+            </div>
+          </form>
+          <div id="cb-fatto" hidden>
+            <p class="cb-ok" id="cb-ok-testo"></p>
+            <button type="button" class="btn giallo grande" data-vai="famiglia"><i data-lucide="arrow-left"></i>Torna alla famiglia</button>
+          </div>
+        </div>
       </div>
 
       <!-- 2b. aggiungi o modifica un figlio, con il suo timbro -->
@@ -3442,7 +3482,7 @@ function etaBimbo(nascita) {
 }
 
 /* i passi dell'area */
-const NUMERO_PASSO = { accesso: 1, codice: 1, famiglia: 2, figlio: 2, fiaba: 3, finito: 3, conferma: 4, foglio: 4, passaporti: 4 };
+const NUMERO_PASSO = { accesso: 1, codice: 1, famiglia: 2, figlio: 2, cambio: 2, fiaba: 3, finito: 3, conferma: 4, foglio: 4, passaporti: 4 };
 const DISEGNA = {};
 function vai(passo, push = true) {
   const html = document.documentElement;
@@ -3765,6 +3805,62 @@ $("tessere").addEventListener("click", async e => {
   }
   else if (a) { figlioInModifica = null; vai("figlio"); }
 });
+
+/* 2c. cambio del partecipante: il foglio Google mette il nuovo bambino al posto del vecchio, con gli stessi laboratori */
+let cambioBimbi = [];
+const chiamaFoglio = async dati => { const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(dati) }); return r.json(); };
+const accessoScaduto = j => { if (!j.rientra) return false; FAM.verificato = false; delete FAM.token; salvaFam(); avvisa("Rientra con la tua email: ti mandiamo un nuovo codice."); vai("accesso"); return true; };
+DISEGNA.cambio = async () => {
+  const stato = $("cb-stato"), form = $("f-cambio");
+  form.hidden = true; $("cb-fatto").hidden = true; $("cb-errore").textContent = "";
+  form.reset();
+  if (!CONFIG.endpoint) { stato.textContent = "Nella versione di prova il cambio non si può fare."; return; }
+  stato.textContent = "Cerco i bambini della tua iscrizione…";
+  try {
+    const j = await chiamaFoglio({ azione: "miei", email: FAM.genitore.email, token: FAM.token || "" });
+    if (accessoScaduto(j)) return;
+    if (!j.ok) { stato.textContent = j.errore || "Non riusciamo a leggere la tua iscrizione: riprova tra poco."; return; }
+    cambioBimbi = j.bambini || [];
+  } catch (x) { stato.textContent = `Problema di connessione: riprova tra poco, oppure chiamaci al ${CONFIG.contatti.telefono}.`; return; }
+  if (!cambioBimbi.length) { stato.textContent = `Con l'email ${FAM.genitore.email} non troviamo bambini iscritti. Se ti sei iscritto con un'altra email, rientra con quella.`; return; }
+  const giorno = l => (l.split(" · ")[1] || "").replace(", ore", " ore");
+  $("cb-elenco").innerHTML = cambioBimbi.map((b, i) => `<label class="cb-bimbo"><input type="radio" name="cb-chi" value="${esc(b.riga)}" ${cambioBimbi.length === 1 ? "checked" : ""}><span><b>${esc(b.nome)} ${esc(b.cognome)}</b>${b.laboratori.map(l => `<small>${esc(l.split(" – ")[0])} · ${esc(giorno(l))}</small>`).join("")}</span></label>`).join("");
+  stato.textContent = ""; form.hidden = false; icone();
+};
+$("f-cambio").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("cb-errore"), scelto = document.querySelector('input[name="cb-chi"]:checked');
+  const nuovo = { nome: $("cb-nome").value.trim(), cognome: $("cb-cognome").value.trim(), dataNascita: $("cb-nascita").value, luogoNascita: $("cb-luogo").value.trim(), note: $("cb-note").value.trim(), supporto: $("cb-educatore").checked };
+  if (!scelto) { err.textContent = "Scegli il bambino che non viene più."; return; }
+  if (!nuovo.nome || !nuovo.cognome) { err.textContent = "Scrivi nome e cognome del bambino che viene al suo posto."; return; }
+  if (!nuovo.dataNascita) { err.textContent = "Scrivi la data di nascita."; return; }
+  const fuori = avvisoEta(nuovo.dataNascita, nuovo.nome); if (fuori) { err.textContent = fuori; return; }
+  if (!nuovo.luogoNascita) { err.textContent = "Scrivi il luogo di nascita."; return; }
+  if (!$("cb-conferma").checked) { err.textContent = "Spunta la conferma delle autorizzazioni per il nuovo bambino."; return; }
+  const vecchio = cambioBimbi.find(b => b.riga === scelto.value);
+  if (!confirm(`Al posto di ${vecchio.nome} verrà ${nuovo.nome}, con gli stessi laboratori. Confermi?`)) return;
+  const btn = e.submitter || $("f-cambio").querySelector("button[type=submit]"), testo = btn.innerHTML;
+  btn.disabled = true; btn.textContent = "Faccio il cambio…"; err.textContent = "";
+  try {
+    const j = await chiamaFoglio({ azione: "cambio", email: FAM.genitore.email, token: FAM.token || "", riga: scelto.value, nuovo, conferma: true });
+    if (accessoScaduto(j)) return;
+    if (!j.ok) { err.textContent = j.errore || "Il cambio non è riuscito: riprova."; return; }
+    // anche in questo browser il nuovo nome prende il posto del vecchio
+    const f = (FAM.figli || []).find(x => normaNome(x.nome) === normaNome(vecchio.nome) || normaNome(x.nome) === normaNome(vecchio.nome + " " + vecchio.cognome));
+    if (f) {
+      f.nome = nuovo.nome; f.nascita = nuovo.dataNascita;
+      const d = FAM.scheda && FAM.scheda.figli && FAM.scheda.figli[f.id];
+      if (d) Object.assign(d, { nome: nuovo.nome, cognome: nuovo.cognome, dataNascita: nuovo.dataNascita, luogoNascita: nuovo.luogoNascita, note: nuovo.note, supporto: nuovo.supporto ? "Sì" : "No" });
+      salvaFam();
+    }
+    $("f-cambio").hidden = true; $("cb-fatto").hidden = false;
+    $("cb-ok-testo").innerHTML = `Fatto! Al posto di <b>${esc(j.vecchio)}</b> viene <b>${esc(j.nuovo)}</b>, con gli stessi laboratori. Ti abbiamo mandato per email la nuova scheda: la firmerai di persona al primo laboratorio.`;
+    icone();
+  } catch (x) {
+    err.textContent = `Problema di connessione: riprova tra poco, oppure chiamaci al ${CONFIG.contatti.telefono}.`;
+  } finally { btn.disabled = false; btn.innerHTML = testo; icone(); }
+});
+const normaNome = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
 
 /* 2b. aggiungi un figlio e il suo timbro */
 let figlioInModifica = null, bozza = null;
