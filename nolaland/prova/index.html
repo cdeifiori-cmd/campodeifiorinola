@@ -1798,7 +1798,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
           </fieldset>
           <fieldset class="sk-blocco">
             <legend><span class="num">4</span>Autorizzazioni e dichiarazioni</legend>
-            <div class="sk-tutte-riga"><p class="sk-nota">Servono <b>tutte</b> per partecipare a Nola Land. Leggile e spuntale una per una, oppure premi «Spunta tutte».</p><button type="button" class="btn giallo" id="sk-tutte"><i data-lucide="check-check"></i>Spunta tutte</button></div>
+            <div class="sk-tutte-riga"><p class="sk-nota">Quelle segnate «Obbligatoria» servono per partecipare a Nola Land; foto e pubblicazione sono facoltative. Leggile e spuntale una per una, oppure premi «Spunta tutte».</p><button type="button" class="btn giallo" id="sk-tutte"><i data-lucide="check-check"></i>Spunta tutte</button></div>
             <div id="sk-autorizzazioni"></div>
           </fieldset>
           <p class="errore" id="cf-errore" role="alert"></p>
@@ -2382,7 +2382,7 @@ document.getElementById("informativa").innerHTML = `
 
 document.getElementById("info-foto").innerHTML = `
 <p>Foto e video ripresi durante i laboratori potranno essere usati da ${TITOLARE} per: documentare e rendicontare il progetto al Comune di Nola; pubblicazioni sul sito e sui social dell'associazione; materiali informativi su Nola Land (locandine, presentazioni, mostre). Le immagini non saranno usate a fini commerciali né cedute a terzi per altri scopi, e non saranno accompagnate dal nome e cognome del minore.</p>
-<p>Il consenso è richiesto per partecipare a Nola Land, vale anche ai sensi degli artt. 96 e 97 della legge 633/1941 sul diritto all'immagine e puoi revocarlo in ogni momento scrivendo ai contatti dell'associazione: da quel momento non pubblicheremo nuove immagini di tuo figlio/a.</p>`;
+<p>Il consenso è facoltativo: chi non lo dà partecipa lo stesso e non comparirà nelle immagini pubblicate. Vale anche ai sensi degli artt. 96 e 97 della legge 633/1941 sul diritto all'immagine e puoi revocarlo in ogni momento scrivendo ai contatti dell'associazione: da quel momento non pubblicheremo nuove immagini di tuo figlio/a.</p>`;
 
 /* --------- contenuti dalla configurazione --------- */
 const $ = (id) => document.getElementById(id);
@@ -3977,8 +3977,8 @@ const VOCI = [
   { k: "soccorso", obbl: true, t: "Primo soccorso", d: "In caso di malore o infortunio autorizzo gli organizzatori a prestare il primo soccorso e a chiamare il 118, avvisandomi subito." },
   { k: "regole", obbl: true, t: "Regole dei laboratori", d: "Mi impegno a far rispettare a mio figlio le regole dei laboratori e le indicazioni degli educatori, e ad avvisare in caso di assenza." },
   { k: "veridicita", obbl: true, t: "Dati veri", d: "Dichiaro che i dati inseriti sono veri (artt. 46 e 47 del DPR 445/2000)." },
-  { k: "foto", obbl: true, perFiglio: true, t: "Foto e video durante le attività", d: "Acconsento a foto e brevi video durante i laboratori, per documentare il progetto.", info: "info-foto" },
-  { k: "pubblica", obbl: true, perFiglio: true, t: "Pubblicazione di foto e video", d: "Acconsento alla pubblicazione di foto e video sul sito e sui canali social di Campo dei Fiori, senza il nome del bambino." },
+  { k: "foto", obbl: false, perFiglio: true, t: "Foto e video durante le attività", d: "Acconsento a foto e brevi video durante i laboratori, per documentare il progetto.", info: "info-foto" },
+  { k: "pubblica", obbl: false, perFiglio: true, t: "Pubblicazione di foto e video", d: "Acconsento alla pubblicazione di foto e video sul sito e sui canali social di Campo dei Fiori, senza il nome del bambino." },
   { k: "uscite", obbl: true, t: "Spostamenti a piedi", d: "Autorizzo brevi spostamenti a piedi nel centro di Nola, sempre con gli educatori, quando un laboratorio lo prevede." },
   { k: "assaggi", obbl: true, t: "Assaggi e merende", d: "Autorizzo mio figlio ad assaggiare quello che si prepara nei laboratori (per esempio in cucina o dagli apicoltori), tenendo conto delle allergie che ho indicato." },
   { k: "whatsapp", obbl: true, t: "Avvisi su WhatsApp", d: "Acconsento a ricevere gli avvisi di Nola Land al numero indicato, anche con una lista o un gruppo WhatsApp." }
@@ -4062,7 +4062,7 @@ $("f-conferma").addEventListener("change", leggiScheda);
 $("sk-tutte").addEventListener("click", () => {
   document.querySelectorAll("#sk-autorizzazioni input[type=checkbox]").forEach(c => { c.checked = true; });
   document.querySelectorAll("#sk-autorizzazioni .aut-voce.invalido").forEach(v => v.classList.remove("invalido"));
-  leggiScheda(); avvisa("Ho spuntato tutte le autorizzazioni: servono tutte per iscriversi.");
+  leggiScheda(); avvisa("Ho spuntato tutte le autorizzazioni. Foto e pubblicazione sono facoltative: se non le vuoi, togli la spunta.");
 });
 $("cf-elenco").addEventListener("click", async e => {
   const cg = e.target.closest("[data-giorno-cf]");
