@@ -749,6 +749,7 @@ html.con-ingresso{overflow:hidden}
 .tessera.nuova b{font-size:1.1rem}
 .fam-azioni{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .fam-azioni .nota-fam{flex-basis:100%;margin:0;color:var(--inchiostro-2)}
+.avviso-modifiche{display:flex;gap:14px;align-items:flex-start;background:#fff3d6;border:3px solid var(--rosso);border-radius:16px;padding:16px 18px;margin:0 0 18px;font-size:1.05rem;line-height:1.45;box-shadow:0 4px 0 var(--rosso)}.avviso-modifiche>svg{flex:none;width:30px;height:30px;color:var(--rosso);margin-top:2px}.avviso-modifiche b{font-size:1.15rem;color:var(--rosso)}.avviso-modifiche p{margin:4px 0 12px}
 .avviso-cambio{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px dashed var(--inchiostro-2,#6b5b4d);border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:1.05rem;line-height:1.45}.avviso-cambio>svg{flex:none;margin-top:3px}.avviso-cambio .btn{margin-top:10px;display:flex;width:max-content}
 .cb-chi{border:0;padding:0;margin:0 0 22px}.cb-chi legend{font-weight:800;font-size:1.15rem;margin-bottom:10px;padding:0}
 .area .cb-bimbo{display:flex;flex-direction:row;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--inchiostro-2,#6b5b4d);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#fff}
@@ -1669,6 +1670,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <p class="sopra-titolo">La mia famiglia</p>
         <h2>Ciao <span id="fam-nome"></span>!</h2>
         <p class="intro-passo" id="fam-intro"></p>
+        <div id="fam-da-inviare"></div>
         <p class="avviso-cambio" role="note"><i data-lucide="repeat"></i><span><b>Un bambino iscritto non può venire?</b> Al suo posto può venire un fratello, una sorella o un altro bambino, con gli stessi laboratori. <button type="button" class="btn giallo piccolo-btn" data-vai="cambio">Cambia il partecipante</button></span></p>
         <p class="avviso-chiuse" role="note"><i data-lucide="lock"></i><span><b>Le iscrizioni sono chiuse dal 21 dicembre.</b> Grazie a tutte le famiglie! Chi si è già iscritto può entrare per rivedere la scheda e i passaporti.</span></p>
         <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 19 al 20 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
@@ -3774,9 +3776,11 @@ DISEGNA.famiglia = () => {
     </article>`).join("") + `
     <button type="button" class="tessera nuova" data-aggiungi><span class="piu"><i data-lucide="plus"></i></span><b>${n ? "Aggiungi un altro figlio" : "Aggiungi un figlio"}</b><span class="piccolo">nome, data di nascita e timbro</span></button>`;
   const pronti = FAM.figli.filter(f => f.scelte.length).length;
+  const daInviare = !!(FAM.inviata && !FAM.confermata);
+  $("fam-da-inviare").innerHTML = daInviare ? `<div class="avviso-modifiche" role="alert"><i data-lucide="triangle-alert"></i><div><b>Le modifiche non sono ancora arrivate a noi.</b><p>Hai cambiato laboratori o giorni dopo l'iscrizione: finché non li invii di nuovo, resta valida l'iscrizione di prima${FAM.inviata.codice ? ` (codice ${esc(FAM.inviata.codice)})` : ""}.</p><button type="button" class="btn giallo grande" data-vai="conferma"><i data-lucide="send"></i>Invia le modifiche</button></div></div>` : "";
   $("fam-azioni").innerHTML = (FAM.confermata
       ? `<button type="button" class="btn giallo grande" data-vai="foglio"><i data-lucide="file-text"></i>Il foglio di iscrizione</button><button type="button" class="btn vuoto-scuro" data-vai="passaporti"><i data-lucide="book-marked"></i>Vedi i passaporti</button>`
-      : `<button type="button" class="btn giallo grande" data-vai="conferma" ${pronti ? "" : "disabled"}><i data-lucide="clipboard-check"></i>Rivedi e conferma l'iscrizione</button>`)
+      : `<button type="button" class="btn giallo grande" data-vai="conferma" ${pronti ? "" : "disabled"}><i data-lucide="${daInviare ? "send" : "clipboard-check"}"></i>${daInviare ? "Rivedi e invia le modifiche" : "Rivedi e conferma l'iscrizione"}</button>`)
     + `<button type="button" class="link-btn" id="esci">Esci (in questa prova cancella i dati da questo browser)</button>`
     + (pronti || FAM.confermata ? "" : `<p class="nota-fam">Quando almeno un figlio avrà scelto i suoi laboratori potrai confermare l'iscrizione.</p>`);
   $("esci").addEventListener("click", () => { if (!confirm("Vuoi uscire? In questa versione di prova i dati della famiglia vengono cancellati da questo browser.")) return; try { localStorage.removeItem(CHIAVE_FAM); } catch (e) {} FAM = null; vai(null); });
