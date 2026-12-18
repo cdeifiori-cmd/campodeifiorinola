@@ -3777,7 +3777,7 @@ DISEGNA.famiglia = () => {
     <button type="button" class="tessera nuova" data-aggiungi><span class="piu"><i data-lucide="plus"></i></span><b>${n ? "Aggiungi un altro figlio" : "Aggiungi un figlio"}</b><span class="piccolo">nome, data di nascita e timbro</span></button>`;
   const pronti = FAM.figli.filter(f => f.scelte.length).length;
   const daInviare = !!(FAM.inviata && !FAM.confermata);
-  $("fam-da-inviare").innerHTML = daInviare ? `<div class="avviso-modifiche" role="alert"><i data-lucide="triangle-alert"></i><div><b>Le modifiche non sono ancora arrivate a noi.</b><p>Hai cambiato laboratori o giorni dopo l'iscrizione: finché non li invii di nuovo, resta valida l'iscrizione di prima${FAM.inviata.codice ? ` (codice ${esc(FAM.inviata.codice)})` : ""}.</p><button type="button" class="btn giallo grande" data-vai="conferma"><i data-lucide="send"></i>Invia le modifiche</button></div></div>` : "";
+  $("fam-da-inviare").innerHTML = daInviare ? `<div class="avviso-modifiche" role="alert"><i data-lucide="triangle-alert"></i><div><b>Le modifiche non sono ancora arrivate a noi.</b><p>Hai cambiato laboratori o giorni dopo l'iscrizione: finché non li invii di nuovo, resta valida l'iscrizione di prima${FAM.inviata.codice ? ` (codice ${esc(FAM.inviata.codice)})` : ""}.</p>${FAM.erroreModifiche ? `<p><b>Non siamo riusciti a inviarle:</b> ${esc(FAM.erroreModifiche)}</p>` : ""}<button type="button" class="btn giallo grande" data-vai="conferma"><i data-lucide="send"></i>Invia le modifiche</button></div></div>` : "";
   $("fam-azioni").innerHTML = (FAM.confermata
       ? `<button type="button" class="btn giallo grande" data-vai="foglio"><i data-lucide="file-text"></i>Il foglio di iscrizione</button><button type="button" class="btn vuoto-scuro" data-vai="passaporti"><i data-lucide="book-marked"></i>Vedi i passaporti</button>`
       : `<button type="button" class="btn giallo grande" data-vai="conferma" ${pronti ? "" : "disabled"}><i data-lucide="${daInviare ? "send" : "clipboard-check"}"></i>${daInviare ? "Rivedi e invia le modifiche" : "Rivedi e conferma l'iscrizione"}</button>`)
@@ -4261,6 +4261,34 @@ $("ps-elenco").addEventListener("click", e => {
   setTimeout(() => { DISEGNA.passaporti(); icone(); }, 700);
 });
 
+/* le modifiche fatte dopo l'iscrizione e non inviate (scelte o giorni cambiati): appena la famiglia riapre il sito
+   le mandiamo da sole al foglio Google, con i dati della scheda già inviata. Vale la scelta fatta nella prenotazione. */
+async function inviaModificheSospese() {
+  if (!FAM || !FAM.inviata || FAM.inviata.prova || FAM.confermata || !FAM.token || !CONFIG.endpoint || ISCRIZIONI_CHIUSE) return;
+  const sk = FAM.scheda; if (!sk || !sk.genitore) return;
+  const figli = iscritti();
+  if (!figli.length || figli.some(f => !sk.figli || !sk.figli[f.id] || !sk.figli[f.id].nome || f.scelte.some(id => LAB[id] && senzaGiorno(f, id)))) return;
+  const g = Object.assign({}, sk.genitore); if (FAM.genitore.email) g.email = FAM.genitore.email;
+  const aut = sk.aut || {}, foto = aut.foto || [], pubblica = aut.pubblica || [];
+  const minori = figli.map(f => { const d = sk.figli[f.id]; return {
+    nome: d.nome, cognome: d.cognome, luogoNascita: d.luogoNascita, dataNascita: d.dataNascita, eta: etaBimbo(d.dataNascita), cf: "",
+    residenza: d.stessaRes ? `${g.via}, ${g.comune}` : d.via, supporto: d.supporto, note: d.note,
+    laboratori: f.scelte.filter(id => LAB[id]).map(id => labConGiorno(f, id)),
+    consensoFoto: foto.includes(f.id), consensoPubblicazione: pubblica.includes(f.id) }; });
+  const autorizzazioni = {}; VOCI.filter(v => !v.perFiglio).forEach(v => { autorizzazioni[v.k] = !!aut[v.k]; });
+  const dati = { genitore: g, minori, delegati: sk.delegati, codicePrecedente: FAM.inviata.codice, token: FAM.token, consensoPrivacy: !!aut.privacy, autorizzazioni, posti: CONFIG.postiPerAttivita || 10, sito_web: "", inviatoIl: new Date().toISOString(), automatico: true };
+  try {
+    const j = await (await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(dati) })).json();
+    if (!j.ok) { FAM.erroreModifiche = j.errore || "errore"; salvaFam(); if (document.documentElement.dataset.passo === "famiglia") { DISEGNA.famiglia(); icone(); } return; }
+    delete FAM.erroreModifiche;
+    FAM.inviata = Object.assign({}, FAM.inviata, { codice: j.codice || FAM.inviata.codice, quando: new Date().toISOString() });
+    FAM.confermata = true; salvaFam();
+    if (document.documentElement.dataset.passo === "famiglia") { DISEGNA.famiglia(); icone(); }
+    leggiPosti();
+    avvisa("Abbiamo inviato le modifiche alle scelte dei laboratori: ora sono registrate.");
+  } catch (e) {}
+}
+setTimeout(inviaModificheSospese, 1500);
 /* se si arriva con #iscrizione (o si ricarica la pagina) si torna al punto giusto */
 if (DEMO) { figlioAttivo = FAM.figli[0].id; history.replaceState({ passo: "fiaba" }, "", location.pathname + location.search + "#iscrizione"); vai("fiaba", false); }
 else if (location.hash === "#iscrizione") { history.replaceState({ passo: FAM && FAM.verificato ? "famiglia" : "accesso" }, "", "#iscrizione"); vai(FAM && FAM.verificato ? "famiglia" : "accesso", false); }
