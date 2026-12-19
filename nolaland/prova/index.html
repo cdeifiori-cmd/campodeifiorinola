@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="it">
-<head><meta name="robots" content="noindex">
+<head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" id="vista-meta">
 <script>
@@ -608,6 +609,16 @@ details .testo-info p{margin:0 0 8px}
 .contatti b svg{width:20px;height:20px}
 .contatti a{color:#fff}
 .piede{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;font-size:.88rem;color:#bfae97}
+/* i finanziatori: su fondo bianco in fondo a ogni vista (sito, area famiglia, fiaba) */
+.finanziatori{background:#fff;color:#1f1712;padding:28px 0 calc(96px + env(safe-area-inset-bottom));border-top:4px solid var(--zafferano)}
+.finanziatori .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px clamp(28px,6vw,72px)}
+.finanziatori .comune{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;line-height:1.15;color:#1f1712;letter-spacing:.01em}
+.finanziatori .comune img{height:88px;width:auto}
+.finanziatori .dipartimento{height:88px;width:auto}
+.finanziatori .fondo{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:.9rem;line-height:1.45;color:#3d3128}
+.finanziatori .fondo span{white-space:nowrap}
+html[data-passo="fiaba"] .finanziatori{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+@media (max-width:600px){.finanziatori .comune img,.finanziatori .dipartimento{height:70px}.finanziatori .comune{font-size:1rem}.finanziatori .fondo{font-size:.82rem}}
 /* in alto a destra: il cruscotto per chi organizza */
 .admin-top{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:700;font-size:.88rem;padding:7px 14px;border:2px solid currentColor;border-radius:999px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .top.scorsa .admin-top{text-shadow:none}
@@ -798,7 +809,7 @@ html:not([data-passo="fiaba"]) .barra-scelta{display:none}
 .barra-scelta .scelti-barra span{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:700}
 .barra-scelta .scelti-barra em{color:#d8cdbb;font-size:.9rem}
 .barra-scelta .btn{padding:13px 20px}
-html[data-passo="fiaba"] footer{padding-bottom:110px}
+html[data-passo="fiaba"] footer{padding-bottom:36px}
 /* sul computer niente fascia sopra il libro: i testi diventano bigliettini appuntati sulla scena e il libro parte a tutto schermo */
 @media (min-width:761px){
   html[data-passo="fiaba"] .top,html[data-passo="fiaba"] .top.scorsa{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--inchiostro)}
@@ -2246,6 +2257,13 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
     </div>
   </div>
 </footer>
+<aside class="finanziatori" aria-label="Chi finanzia il progetto">
+  <div class="wrap">
+    <div class="comune"><img src="../img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
+    <img class="dipartimento" src="../img/dipartimento-famiglia.webp" width="367" height="131" alt="Progetto realizzato con il contributo del Dipartimento per le politiche della famiglia, Presidenza del Consiglio dei ministri">
+    <p class="fondo">Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026<br><span>CUP D79I26001420001</span></p>
+  </div>
+</aside>
 
 <div class="dlg-giorno" id="dlg-foto" role="dialog" aria-modal="true" aria-labelledby="df-titolo" hidden>
   <div class="dg-box">
