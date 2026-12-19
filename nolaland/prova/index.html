@@ -3048,7 +3048,7 @@ function contaIscritti(k, tranne) {
 }
 // laboratori con l'iscrizione chiusa: chi c'è già resta, nessuno può più sceglierli (la stessa lista è in apps-script.gs, dove la palestra si chiama sport)
 // si può chiudere un laboratorio intero ("cartapesta") o un solo giorno ("sport|21|10:00")
-const LAB_CHIUSI = ["cartapesta", "riciclo", "volley|21|10:00"];   // volley = la palestra (nello script si chiama sport)
+const LAB_CHIUSI = ["cartapesta|22|11:00", "riciclo", "volley|21|10:00"];   // volley = la palestra (nello script si chiama sport)
 const labChiuso = k => LAB_CHIUSI.includes(String(k)) || LAB_CHIUSI.includes(String(k).split("|")[0]);
 window.labChiuso = labChiuso;
 const postiLiberi = (k, tranne) => labChiuso(k) ? (() => { const f = FAM && tranne && FAM.figli.find(x => x.id === tranne); return f && f.giorni && f.giorni[k.split("|")[0]] === k ? 1 : 0; })() : Math.max(0, ((CONFIG.postiLab || {})[k.split("|")[0]] || CONFIG.postiPerAttivita || 10) - contaIscritti(k, tranne));
