@@ -98,7 +98,7 @@ p{text-wrap:pretty}
 .btn[disabled]{opacity:.6;cursor:wait;transform:none}
 
 /* ---------- barra in alto ---------- */
-.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,box-shadow .4s,color .4s;color:#fff}
+.top{position:fixed;inset:0 0 auto;top:var(--fascia,0px);z-index:40;transition:background .4s,box-shadow .4s,color .4s;color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;max-width:1400px}
 .top::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(rgba(20,12,8,.55),transparent);pointer-events:none;transition:opacity .4s}
 .top.scorsa{background:rgba(251,243,228,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--inchiostro);box-shadow:0 8px 24px -16px rgba(31,23,18,.45)}
@@ -617,6 +617,14 @@ details .testo-info p{margin:0 0 8px}
 .finanziatori .dipartimento{height:88px;width:auto}
 .finanziatori .fondo{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:.9rem;line-height:1.45;color:#3d3128}
 .finanziatori .fondo span{white-space:nowrap}
+/* gli stessi finanziatori in alto, in ogni vista: la fascia scorre via e l'intestazione sale al suo posto */
+.fascia-alta{position:relative;z-index:41;background:#fff;color:#1f1712;border-bottom:3px solid var(--zafferano)}
+.fascia-alta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(16px,3vw,40px);padding-block:8px;max-width:1400px}
+.fascia-alta .comune{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;line-height:1.1;color:#1f1712}
+.fascia-alta .comune img,.fascia-alta .dipartimento{height:54px;width:auto}
+.fascia-alta p{margin:0;max-width:430px;font-size:.78rem;line-height:1.35;color:#3d3128}
+@media (max-width:700px){.fascia-alta .comune img,.fascia-alta .dipartimento{height:42px}.fascia-alta .comune{font-size:.82rem}.fascia-alta p{flex-basis:100%;max-width:none;text-align:center;font-size:.68rem}}
+@media print{.fascia-alta{display:none}.top{top:0}}
 html[data-passo="fiaba"] .finanziatori{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 @media (max-width:600px){.finanziatori .comune img,.finanziatori .dipartimento{height:70px}.finanziatori .comune{font-size:1rem}.finanziatori .fondo{font-size:.82rem}}
 /* in alto a destra: il cruscotto per chi organizza */
@@ -657,10 +665,10 @@ html:not([data-vista="area"]) .top .solo-area{display:none!important}
 
 /* l'ingresso: il cuore che batte */
 html.con-ingresso{overflow:hidden}
-.ingresso{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,18px);padding:24px 16px;text-align:center;
+.ingresso{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,2vh,18px);padding:24px 16px;text-align:center;
   background:radial-gradient(ellipse at 50% 40%,#fff8ea 0,#fbf0da 45%,#f3dfbd 100%);transition:opacity .7s var(--ease),visibility .7s}
 .ingresso.via{opacity:0;visibility:hidden;pointer-events:none}
-.cuore-btn{border:0;background:none;padding:0;cursor:pointer;width:min(58vw,46vh,380px);aspect-ratio:240/220;-webkit-tap-highlight-color:transparent}
+.cuore-btn{border:0;background:none;padding:0;cursor:pointer;width:min(58vw,29vh,380px);aspect-ratio:240/220;-webkit-tap-highlight-color:transparent}
 .cuore-btn svg{width:100%;height:100%;overflow:visible;display:block}
 .cuore-btn .battito{transform-origin:120px 118px;animation:battito 1.15s ease-in-out infinite}
 .cuore-btn .raggi{transform-origin:120px 112px;animation:ruota 40s linear infinite}
@@ -677,6 +685,15 @@ html.con-ingresso{overflow:hidden}
 .ing-avviso svg{width:26px;height:26px}
 .ing-avviso p{margin:0;font-size:1rem;line-height:1.4}
 .ing-entra{margin-top:4px}
+/* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
+.ing-loghi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(14px,3vw,34px);max-width:590px;margin:0 0 clamp(2px,1vh,10px);padding:10px 18px;background:#fff;border-radius:16px;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
+.ing-loghi .comune{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;line-height:1.1;text-align:left;color:#1f1712}
+.ing-loghi .comune img,.ing-loghi .dipartimento{height:clamp(40px,7vh,60px);width:auto}
+.ing-loghi .presentano{font:400 clamp(1.3rem,2.6vw,1.9rem)/1 var(--pennello);letter-spacing:.06em;text-transform:uppercase;color:var(--rosso)}
+.ing-loghi p{flex-basis:100%;margin:2px 0 0;font-size:.7rem;line-height:1.35;text-align:center;color:#3d3128}
+@media (max-width:1100px){.ing-loghi{margin-top:52px}}
+@media (max-width:520px){.ing-loghi{gap:4px 10px;padding:8px 10px}.ing-loghi .comune{font-size:.78rem;gap:5px}.ing-loghi .comune img,.ing-loghi .dipartimento{height:38px}.ing-loghi .presentano{font-size:1rem}}
+.ingresso{overflow-y:auto}
 .ing-suono{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--inchiostro);background:#fff;color:var(--inchiostro);border-radius:999px;padding:10px 16px 10px 12px;font:700 .95rem/1 var(--titolo);cursor:pointer;box-shadow:0 10px 20px -14px rgba(31,23,18,.6)}
 .ing-suono svg{width:22px;height:22px}
 .ing-suono .si{display:none}
@@ -1572,6 +1589,12 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 <div class="ingresso" id="ingresso" role="dialog" aria-modal="true" aria-labelledby="ing-titolo">
   <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
   <button type="button" class="ing-suono" id="ing-suono" aria-pressed="false"><i data-lucide="volume-x" class="no"></i><i data-lucide="volume-2" class="si"></i><span id="ing-suono-testo">Ascolta il battito</span></button>
+  <div class="ing-loghi">
+    <div class="comune"><img src="../img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
+    <span class="presentano">presentano</span>
+    <img class="dipartimento" src="../img/dipartimento-famiglia.webp" width="367" height="131" alt="Progetto realizzato con il contributo del Dipartimento per le politiche della famiglia, Presidenza del Consiglio dei ministri">
+    <p>Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026 · CUP D79I26001420001</p>
+  </div>
   <button type="button" class="cuore-btn" id="ing-cuore" aria-label="Entra in Nola Land">
         <svg viewBox="0 0 240 220" aria-hidden="true">
           <defs>
@@ -1586,7 +1609,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         </svg>
   </button>
   <p class="ing-titolo" id="ing-titolo">Nola <b>Land</b></p>
-  <p class="ing-sotto">La chiamata alle arti di Campo dei Fiori</p>
+  <p class="ing-sotto">La chiamata alle arti dell'associazione Campo dei Fiori</p>
   <div class="ing-avviso">
     <span class="ico"><i data-lucide="laptop"></i><i data-lucide="tablet"></i><i data-lucide="smartphone"></i></span>
     <p><b>Per l'iscrizione ai laboratori</b> usate un computer o un tablet, con il telefonino del genitore a portata di mano.</p>
@@ -1596,6 +1619,19 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="inchiostro"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <a class="skip" href="#iscriviti">Vai all'iscrizione</a>
 
+<div class="fascia-alta" id="fascia-alta" role="complementary" aria-label="Chi finanzia il progetto">
+  <div class="wrap">
+    <div class="comune"><img src="../img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
+    <img class="dipartimento" src="../img/dipartimento-famiglia.webp" width="367" height="131" alt="Progetto realizzato con il contributo del Dipartimento per le politiche della famiglia, Presidenza del Consiglio dei ministri">
+    <p>Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026 · CUP D79I26001420001</p>
+  </div>
+</div>
+<script>
+// l'intestazione fissa sta sotto la fascia dei finanziatori e sale man mano che la fascia scorre via
+(() => { const f = document.getElementById("fascia-alta"), r = document.documentElement;
+  const metti = () => r.style.setProperty("--fascia", Math.max(0, f.offsetHeight - scrollY) + "px");
+  metti(); addEventListener("scroll", metti, { passive: true }); addEventListener("resize", metti); addEventListener("load", metti); })();
+</script>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#">Nola <b>Land</b></a>
