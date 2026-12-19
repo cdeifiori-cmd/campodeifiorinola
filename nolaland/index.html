@@ -1320,7 +1320,8 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
 /* posti liberi nel calendario e nella fiaba */
 .giorno li .posti{display:inline-block;vertical-align:.12em;margin-left:.35em;padding:.18em .55em;border-radius:999px;background:var(--verde);color:#fff;font:800 .72em/1.1 var(--titolo);letter-spacing:.02em;white-space:nowrap}
 .giorno li .posti.pochi{background:var(--zafferano);color:var(--inchiostro);animation:lampeggia-testo 1.4s ease-in-out infinite}
-.giorno li .posti.finiti{background:var(--rosso);color:#fff;text-transform:uppercase;letter-spacing:.06em;rotate:-4deg;box-shadow:0 0 0 2px var(--inchiostro)}
+.giorno li .posti.chiusa{background:var(--rosso);color:#fff}
+.posti.finiti{background:var(--rosso);color:#fff;text-transform:uppercase;letter-spacing:.06em;rotate:-4deg;box-shadow:0 0 0 2px var(--inchiostro)}
 /* il cartellino "Sold out" come al supermercato */
 .giorno li.esaurita{position:relative}
 .giorno li.esaurita>.ora,.giorno li.esaurita>b,.giorno li.esaurita>.dove{opacity:.4}
@@ -1328,7 +1329,8 @@ html:not([data-passo="fiaba"]) .passi-area li::before{width:34px;height:34px;fon
 .giorno li .cartellino{position:absolute;right:3%;top:50%;z-index:2;display:flex;align-items:center;gap:.5em;padding:.28em .7em;background:#e2321f;color:#fff;border:2px dashed rgba(255,255,255,.9);border-radius:6px;box-shadow:0 0 0 3px #e2321f,0 0 0 5px var(--inchiostro),0 8px 14px -4px rgba(31,23,18,.5);transform:translateY(-50%) rotate(-5deg);pointer-events:none;font-size:1rem}
 .giorno li .cartellino b{font:900 1.25em/1 var(--titolo);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .giorno li .cartellino small{font:800 .58em/1.05 var(--titolo);max-width:5.5em;letter-spacing:.12em;text-transform:uppercase;color:#ffe1a6}
-.giorno li .cartellino.appena{animation:timbra-cartellino .55s cubic-bezier(.2,.9,.3,1.4) both}
+.giorno li .cartellino.chiusa b{font-size:.72em;letter-spacing:.04em}.cartellino.chiusa{padding:.22em .55em;border-width:1.5px;box-shadow:0 0 0 2px #e2321f,0 0 0 3.5px var(--inchiostro),0 6px 10px -4px rgba(31,23,18,.45)}
+.cartellino.appena{animation:timbra-cartellino .55s cubic-bezier(.2,.9,.3,1.4) both}
 @keyframes timbra-cartellino{0%{transform:translateY(-50%) rotate(-5deg) scale(2.2);opacity:0}100%{transform:translateY(-50%) rotate(-5deg) scale(1);opacity:1}}
 @media (min-width:1000px) and (min-height:560px){.calendario.primo .giorno li .cartellino{font-size:calc(.85 * var(--u))}}
 .pop-scegli.finito{background:#e2321f;color:#fff;border:3px dashed #fff;box-shadow:0 0 0 4px #e2321f,0 0 0 7px var(--inchiostro),0 14px 22px -12px rgba(31,23,18,.7);rotate:-6deg;animation:none;cursor:not-allowed}
@@ -3064,7 +3066,7 @@ function disegnaCalendario() {
 $("giorni").innerHTML = CONFIG.calendario.map((d, i) => `
   <li class="giorno${d.evidenza ? " evidenza" : ""}"${d.evidenza ? ` data-evidenza="${esc(d.evidenza)}"` : ""} style="--c:${["var(--rosso)", "var(--blu)", "var(--verde)", "var(--lilla)", "#b0466a", "#a86200"][i % 6]}">
     <div class="data"><span class="n">${esc(d.n)}</span><span class="gg"><b>${esc(d.g.charAt(0).toUpperCase() + d.g.slice(1))}</b>dicembre</span>${(t => t > 0 ? `<span class="tot-bimbi" title="Presenze di bambini alle attività di questo giorno"><b>${t}</b><small>${t === 1 ? "presenza" : "presenze"}</small></span>` : "")(d.cose.reduce((n, c) => n + (c[3] ? contaIscritti(`${c[3]}|${d.n}|${c[0]}`) : 0), 0))}</div>
-    <ul>${d.cose.map(([ora, cosa, dove, lab, fascia, cura]) => { const k = `${lab}|${d.n}|${ora}`, p = lab ? postiLiberi(k) : null; return `<li${p !== null && p <= 0 ? ' class="esaurita"' : ""}><span class="ora${/^\d/.test(ora) ? "" : " ddd"}">${/^\d/.test(ora) ? esc(ora) : "da definire"}</span><b>${esc(cosa)}${p === null || p <= 0 ? "" : ` <span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}" title="${p <= 0 ? "Posti esauriti" : `Ancora ${p} posti liberi su ${CONFIG.postiPerAttivita || 10}`}">${testoPosti(p)}</span>`}</b>${cura ? `<span class="dove cura"><i data-lucide="user-round"></i>a cura di ${esc(cura)}</span>` : ""}<span class="dove"><i data-lucide="map-pin"></i>${esc(dove)}</span>${p !== null && p <= 0 ? `<span class="cartellino${giaFiniti.has(k) ? "" : (giaFiniti.add(k), " appena")}" role="img" aria-label="${labChiuso(k) ? "Iscrizione chiusa" : "Sold out: posti esauriti"}">${labChiuso(k) ? "<b>Iscrizione chiusa</b>" : "<b>Sold out</b><small>posti esauriti</small>"}</span>` : ""}</li>`; }).join("")}</ul>
+    <ul>${d.cose.map(([ora, cosa, dove, lab, fascia, cura]) => { const k = `${lab}|${d.n}|${ora}`, ch = !!lab && labChiuso(k), p = lab ? postiLiberi(k) : null; return `<li${p !== null && p <= 0 && !ch ? ' class="esaurita"' : ""}><span class="ora${/^\d/.test(ora) ? "" : " ddd"}">${/^\d/.test(ora) ? esc(ora) : "da definire"}</span><b>${esc(cosa)}${ch ? ' <span class="posti chiusa">Iscrizione chiusa</span>' : p === null || p <= 0 ? "" : ` <span class="posti${p <= 0 ? " finiti" : p <= 3 ? " pochi" : ""}" title="${p <= 0 ? "Posti esauriti" : `Ancora ${p} posti liberi su ${CONFIG.postiPerAttivita || 10}`}">${testoPosti(p)}</span>`}</b>${cura ? `<span class="dove cura"><i data-lucide="user-round"></i>a cura di ${esc(cura)}</span>` : ""}<span class="dove"><i data-lucide="map-pin"></i>${esc(dove)}</span>${p !== null && p <= 0 && !ch ? `<span class="cartellino${labChiuso(k) ? " chiusa" : ""}${giaFiniti.has(k) ? "" : (giaFiniti.add(k), " appena")}" role="img" aria-label="${labChiuso(k) ? "Iscrizione chiusa" : "Sold out: posti esauriti"}">${labChiuso(k) ? "<b>Iscrizione chiusa</b>" : "<b>Sold out</b><small>posti esauriti</small>"}</span>` : ""}</li>`; }).join("")}</ul>
   </li>`).join("");
   if (window.lucide) icone();
 }
