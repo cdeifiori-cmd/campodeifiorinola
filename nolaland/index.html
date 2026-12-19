@@ -608,24 +608,30 @@ details .testo-info p{margin:0 0 8px}
 .contatti b svg{width:20px;height:20px}
 .contatti a{color:#fff}
 .piede{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;font-size:.88rem;color:#bfae97}
+/* il Dipartimento scritto in nero (il logo originale era troppo piccolo): emblema + tre righe; la misura segue il font-size */
+.dipartimento{display:flex;align-items:center;gap:.55em;text-align:left;color:#111;line-height:1.15;height:auto!important}
+.dipartimento img{height:3.6em!important;width:auto}
+.dipartimento span{display:flex;flex-direction:column;max-width:16em}
+.dipartimento small{font-size:.72em;font-weight:500;color:#222}
+.dipartimento b{font-size:1.12em;font-weight:800;margin:.1em 0}
 /* i finanziatori: su fondo bianco in fondo a ogni vista (sito, area famiglia, fiaba) */
 .finanziatori{background:#fff;color:#1f1712;padding:28px 0 calc(96px + env(safe-area-inset-bottom));border-top:4px solid var(--zafferano)}
 .finanziatori .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px clamp(28px,6vw,72px)}
 .finanziatori .comune{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;line-height:1.15;color:#1f1712;letter-spacing:.01em}
 .finanziatori .comune img{height:88px;width:auto}
-.finanziatori .dipartimento{height:88px;width:auto}
+.finanziatori .dipartimento{font-size:1.05rem}
 .finanziatori .fondo{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:.9rem;line-height:1.45;color:#3d3128}
 .finanziatori .fondo span{white-space:nowrap}
 /* gli stessi finanziatori in alto, in ogni vista: la fascia scorre via e l'intestazione sale al suo posto */
 .fascia-alta{position:relative;z-index:41;background:#fff;color:#1f1712;border-bottom:3px solid var(--zafferano)}
 .fascia-alta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(16px,3vw,40px);padding-block:8px;max-width:1400px}
 .fascia-alta .comune{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;line-height:1.1;color:#1f1712}
-.fascia-alta .comune img,.fascia-alta .dipartimento{height:54px;width:auto}
+.fascia-alta .comune img{height:54px;width:auto}.fascia-alta .dipartimento{font-size:.88rem}
 .fascia-alta p{margin:0;max-width:430px;font-size:.78rem;line-height:1.35;color:#3d3128}
-@media (max-width:700px){.fascia-alta .comune img,.fascia-alta .dipartimento{height:42px}.fascia-alta .comune{font-size:.82rem}.fascia-alta p{flex-basis:100%;max-width:none;text-align:center;font-size:.68rem}}
+@media (max-width:700px){.fascia-alta .comune img{height:40px}.fascia-alta .dipartimento{font-size:.6rem}.fascia-alta .wrap{gap:4px 14px}.fascia-alta .comune{font-size:.82rem}.fascia-alta p{flex-basis:100%;max-width:none;text-align:center;font-size:.68rem}}
 @media print{.fascia-alta{display:none}.top{top:0}}
 html[data-passo="fiaba"] .finanziatori{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-@media (max-width:600px){.finanziatori .comune img,.finanziatori .dipartimento{height:70px}.finanziatori .comune{font-size:1rem}.finanziatori .fondo{font-size:.82rem}}
+@media (max-width:600px){.finanziatori .comune img{height:70px}.finanziatori .dipartimento{font-size:.85rem}.finanziatori .comune{font-size:1rem}.finanziatori .fondo{font-size:.82rem}}
 /* in alto a destra: il cruscotto per chi organizza */
 .admin-top{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:700;font-size:.88rem;padding:7px 14px;border:2px solid currentColor;border-radius:999px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .top.scorsa .admin-top{text-shadow:none}
@@ -664,7 +670,7 @@ html:not([data-vista="area"]) .top .solo-area{display:none!important}
 
 /* l'ingresso: il cuore che batte */
 html.con-ingresso{overflow:hidden}
-.ingresso{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,2vh,18px);padding:24px 16px;text-align:center;
+.ingresso{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(8px,1.5vh,16px);padding:14px 16px;text-align:center;
   background:radial-gradient(ellipse at 50% 40%,#fff8ea 0,#fbf0da 45%,#f3dfbd 100%);transition:opacity .7s var(--ease),visibility .7s}
 .ingresso.via{opacity:0;visibility:hidden;pointer-events:none}
 .cuore-btn{border:0;background:none;padding:0;cursor:pointer;width:min(58vw,29vh,380px);aspect-ratio:240/220;-webkit-tap-highlight-color:transparent}
@@ -678,20 +684,24 @@ html.con-ingresso{overflow:hidden}
 @keyframes esplodi{to{transform:scale(3.2);opacity:0}}
 .ing-titolo{font:400 clamp(2.6rem,7vw,4.4rem)/.9 var(--pennello);margin:0;color:var(--inchiostro)}
 .ing-titolo b{font-weight:400;color:var(--rosso)}
-.ing-sotto{margin:0;font-weight:700;color:var(--inchiostro-2)}
-.ing-avviso{display:flex;align-items:center;gap:14px;max-width:560px;background:#fff;border:2.5px dashed var(--zafferano);border-radius:18px;padding:14px 18px;text-align:left;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
+.ing-sotto{margin:0;font-weight:700;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--inchiostro-2)}
+.ing-avviso{display:flex;align-items:center;gap:14px;max-width:min(720px,100%);background:#fff;border:2.5px dashed var(--zafferano);border-radius:18px;padding:14px 18px;text-align:left;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
 .ing-avviso .ico{display:flex;gap:4px;color:var(--rosso);flex:none}
 .ing-avviso svg{width:26px;height:26px}
 .ing-avviso p{margin:0;font-size:1rem;line-height:1.4}
 .ing-entra{margin-top:4px}
 /* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
-.ing-loghi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(14px,3vw,34px);max-width:590px;margin:0 0 clamp(2px,1vh,10px);padding:10px 18px;background:#fff;border-radius:16px;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
-.ing-loghi .comune{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;line-height:1.1;text-align:left;color:#1f1712}
-.ing-loghi .comune img,.ing-loghi .dipartimento{height:clamp(40px,7vh,60px);width:auto}
-.ing-loghi .presentano{font:400 clamp(1.3rem,2.6vw,1.9rem)/1 var(--pennello);letter-spacing:.06em;text-transform:uppercase;color:var(--rosso)}
-.ing-loghi p{flex-basis:100%;margin:2px 0 0;font-size:.7rem;line-height:1.35;text-align:center;color:#3d3128}
-@media (max-width:1100px){.ing-loghi{margin-top:52px}}
-@media (max-width:520px){.ing-loghi{gap:4px 10px;padding:8px 10px}.ing-loghi .comune{font-size:.78rem;gap:5px}.ing-loghi .comune img,.ing-loghi .dipartimento{height:38px}.ing-loghi .presentano{font-size:1rem}}
+.ing-loghi{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);margin:0}
+.ing-riga{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,30px);padding:10px clamp(12px,1.5vw,18px);background:#fff;border-radius:18px;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
+.ing-loghi .comune{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(.9rem,1.6vw,1.1rem);line-height:1.1;text-align:left;color:#1f1712}
+.ing-loghi .comune img{height:clamp(54px,9vh,84px);width:auto}
+.ing-loghi .dipartimento{font-size:clamp(.72rem,1.3vw,.88rem)}
+.ing-loghi .presentano{margin:0;font:400 clamp(1.7rem,4.5vw,2.6rem)/1 var(--pennello);letter-spacing:.08em;text-transform:uppercase;color:var(--rosso)}
+.ing-sotto span{color:var(--rosso)}
+.ing-fondo{margin:0;max-width:800px;font-size:clamp(.72rem,1.2vw,.8rem);line-height:1.4;color:var(--inchiostro-2)}
+@media (max-width:1100px){.ing-loghi{margin-top:50px}}
+@media (min-width:760px){.ing-loghi .dipartimento span{max-width:24em}}
+@media (max-width:420px){.ing-riga{gap:20px;padding:8px 12px}.ing-loghi .comune{font-size:.95rem;gap:6px}.ing-loghi .comune img{height:52px}.ing-loghi .dipartimento{font-size:.78rem}}
 .ingresso{overflow-y:auto}
 .ing-suono{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--inchiostro);background:#fff;color:var(--inchiostro);border-radius:999px;padding:10px 16px 10px 12px;font:700 .95rem/1 var(--titolo);cursor:pointer;box-shadow:0 10px 20px -14px rgba(31,23,18,.6)}
 .ing-suono svg{width:22px;height:22px}
@@ -1589,10 +1599,11 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
   <button type="button" class="ing-suono" id="ing-suono" aria-pressed="false"><i data-lucide="volume-x" class="no"></i><i data-lucide="volume-2" class="si"></i><span id="ing-suono-testo">Ascolta il battito</span></button>
   <div class="ing-loghi">
-    <div class="comune"><img src="img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
-    <span class="presentano">presentano</span>
-    <img class="dipartimento" src="img/dipartimento-famiglia.webp" width="367" height="131" alt="Progetto realizzato con il contributo del Dipartimento per le politiche della famiglia, Presidenza del Consiglio dei ministri">
-    <p>Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026 · CUP D79I26001420001</p>
+    <div class="ing-riga">
+      <div class="comune"><img src="img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
+      <div class="dipartimento"><img src="img/emblema-repubblica.webp" width="177" height="192" alt="Emblema della Repubblica Italiana"><span><small>Progetto realizzato con il contributo del</small><b>Dipartimento per le politiche della famiglia</b><small>Presidenza del Consiglio dei ministri</small></span></div>
+    </div>
+    <p class="presentano">presentano</p>
   </div>
   <button type="button" class="cuore-btn" id="ing-cuore" aria-label="Entra in Nola Land">
         <svg viewBox="0 0 240 220" aria-hidden="true">
@@ -1608,12 +1619,13 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         </svg>
   </button>
   <p class="ing-titolo" id="ing-titolo">Nola <b>Land</b></p>
-  <p class="ing-sotto">La chiamata alle arti dell'associazione Campo dei Fiori</p>
+  <p class="ing-sotto">La chiamata alle arti dell'associazione <span>Campo dei Fiori</span></p>
   <div class="ing-avviso">
     <span class="ico"><i data-lucide="laptop"></i><i data-lucide="tablet"></i><i data-lucide="smartphone"></i></span>
     <p><b>Per l'iscrizione ai laboratori</b> usate un computer o un tablet, con il telefonino del genitore a portata di mano.</p>
   </div>
   <button type="button" class="btn giallo grande ing-entra" id="ing-entra"><i data-lucide="heart"></i>Tocca per iniziare</button>
+  <p class="ing-fondo">Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026<br>CUP D79I26001420001</p>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="inchiostro"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <a class="skip" href="#iscriviti">Vai all'iscrizione</a>
@@ -1621,7 +1633,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 <div class="fascia-alta" id="fascia-alta" role="complementary" aria-label="Chi finanzia il progetto">
   <div class="wrap">
     <div class="comune"><img src="img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
-    <img class="dipartimento" src="img/dipartimento-famiglia.webp" width="367" height="131" alt="Progetto realizzato con il contributo del Dipartimento per le politiche della famiglia, Presidenza del Consiglio dei ministri">
+    <div class="dipartimento"><img src="img/emblema-repubblica.webp" width="177" height="192" alt="Emblema della Repubblica Italiana"><span><small>Progetto realizzato con il contributo del</small><b>Dipartimento per le politiche della famiglia</b><small>Presidenza del Consiglio dei ministri</small></span></div>
     <p>Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026 · CUP D79I26001420001</p>
   </div>
 </div>
@@ -2295,7 +2307,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 <aside class="finanziatori" aria-label="Chi finanzia il progetto">
   <div class="wrap">
     <div class="comune"><img src="img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
-    <img class="dipartimento" src="img/dipartimento-famiglia.webp" width="367" height="131" alt="Progetto realizzato con il contributo del Dipartimento per le politiche della famiglia, Presidenza del Consiglio dei ministri">
+    <div class="dipartimento"><img src="img/emblema-repubblica.webp" width="177" height="192" alt="Emblema della Repubblica Italiana"><span><small>Progetto realizzato con il contributo del</small><b>Dipartimento per le politiche della famiglia</b><small>Presidenza del Consiglio dei ministri</small></span></div>
     <p class="fondo">Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026<br><span>CUP D79I26001420001</span></p>
   </div>
 </aside>
