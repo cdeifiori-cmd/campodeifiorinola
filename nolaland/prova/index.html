@@ -613,7 +613,7 @@ details .testo-info p{margin:0 0 8px}
 .dipartimento{display:flex;align-items:center;gap:.55em;text-align:left;color:#111;line-height:1.15;height:auto!important}
 .dipartimento img{height:3.6em!important;width:auto}
 .dipartimento span{display:flex;flex-direction:column;max-width:16em}
-.dipartimento small{font-size:.72em;font-weight:500;color:#222}
+.dipartimento small{font-size:.78em;font-weight:600;color:#111}
 .dipartimento b{font-size:1.12em;font-weight:800;margin:.1em 0}
 /* i finanziatori: su fondo bianco in fondo a ogni vista (sito, area famiglia, fiaba) */
 .finanziatori{background:#fff;color:#1f1712;padding:28px 0 calc(96px + env(safe-area-inset-bottom));border-top:4px solid var(--zafferano)}
@@ -625,11 +625,12 @@ details .testo-info p{margin:0 0 8px}
 .finanziatori .fondo span{white-space:nowrap}
 /* gli stessi finanziatori in alto, in ogni vista: la fascia scorre via e l'intestazione sale al suo posto */
 .fascia-alta{position:relative;z-index:41;background:#fff;color:#1f1712;border-bottom:3px solid var(--zafferano)}
-.fascia-alta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(16px,3vw,40px);padding-block:8px;max-width:1400px}
-.fascia-alta .comune{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;line-height:1.1;color:#1f1712}
-.fascia-alta .comune img{height:54px;width:auto}.fascia-alta .dipartimento{font-size:.88rem}
-.fascia-alta p{margin:0;max-width:430px;font-size:.78rem;line-height:1.35;color:#3d3128}
-@media (max-width:700px){.fascia-alta .comune img{height:40px}.fascia-alta .dipartimento{font-size:.6rem}.fascia-alta .wrap{gap:4px 14px}.fascia-alta .comune{font-size:.82rem}.fascia-alta p{flex-basis:100%;max-width:none;text-align:center;font-size:.68rem}}
+.fascia-alta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px clamp(24px,4vw,56px);padding-block:14px;max-width:1500px}
+.fascia-alta .comune{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.35rem;line-height:1.1;color:#111}
+.fascia-alta .comune img{height:92px;width:auto}.fascia-alta .dipartimento{font-size:1.2rem}
+.fascia-alta p{margin:0;max-width:440px;font-size:1.02rem;font-weight:600;line-height:1.4;color:#111}
+@media (max-width:1250px){.fascia-alta p{flex-basis:100%;max-width:none;text-align:center}}
+@media (max-width:700px){.fascia-alta .wrap{gap:8px 16px;padding-block:10px}.fascia-alta .comune{font-size:1.05rem;gap:8px}.fascia-alta .comune img{height:64px}.fascia-alta .dipartimento{font-size:.92rem}.fascia-alta .dipartimento span{max-width:15em}.fascia-alta p{font-size:.86rem}}
 @media print{.fascia-alta{display:none}.top{top:0}}
 html[data-passo="fiaba"] .finanziatori{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 @media (max-width:600px){.finanziatori .comune img{height:70px}.finanziatori .dipartimento{font-size:.85rem}.finanziatori .comune{font-size:1rem}.finanziatori .fondo{font-size:.82rem}}
@@ -696,13 +697,14 @@ html.con-ingresso{overflow:hidden}
 .ing-riga{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,30px);padding:10px clamp(12px,1.5vw,18px);background:#fff;border-radius:18px;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
 .ing-loghi .comune{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(.9rem,1.6vw,1.1rem);line-height:1.1;text-align:left;color:#1f1712}
 .ing-loghi .comune img{height:clamp(54px,9vh,84px);width:auto}
-.ing-loghi .dipartimento{font-size:clamp(.72rem,1.3vw,.88rem)}
+.ing-loghi .dipartimento{font-size:clamp(.85rem,1.4vw,1rem)}
 .ing-loghi .presentano{margin:0;font:400 clamp(1.7rem,4.5vw,2.6rem)/1 var(--pennello);letter-spacing:.08em;text-transform:uppercase;color:var(--rosso)}
 .ing-sotto span{color:var(--rosso)}
 .ing-fondo{margin:0;max-width:800px;font-size:clamp(.72rem,1.2vw,.8rem);line-height:1.4;color:var(--inchiostro-2)}
-@media (max-width:1100px){.ing-loghi{margin-top:50px}}
+@media (max-width:1600px){.ing-loghi{margin-top:46px}}
+@media (max-height:820px) and (min-width:521px){.cuore-btn{width:min(58vw,24vh,380px)}}
 @media (min-width:760px){.ing-loghi .dipartimento span{max-width:24em}}
-@media (max-width:420px){.ing-riga{gap:20px;padding:8px 12px}.ing-loghi .comune{font-size:.95rem;gap:6px}.ing-loghi .comune img{height:52px}.ing-loghi .dipartimento{font-size:.78rem}}
+@media (max-width:520px){.ing-riga{flex-wrap:wrap;gap:6px 16px;padding:10px 14px}.ing-loghi .comune{font-size:1.1rem;gap:8px}.ing-loghi .comune img{height:60px}.ing-loghi .dipartimento{font-size:.95rem}.ing-loghi .dipartimento span{max-width:15em}.cuore-btn{width:min(50vw,26vh,380px)}}
 .ingresso{overflow-y:auto}
 .ing-suono{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--inchiostro);background:#fff;color:var(--inchiostro);border-radius:999px;padding:10px 16px 10px 12px;font:700 .95rem/1 var(--titolo);cursor:pointer;box-shadow:0 10px 20px -14px rgba(31,23,18,.6)}
 .ing-suono svg{width:22px;height:22px}
@@ -1732,7 +1734,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <div id="fam-da-inviare"></div>
         <p class="avviso-cambio" role="note"><i data-lucide="repeat"></i><span><b>Un bambino iscritto non può venire?</b> Al suo posto può venire un fratello, una sorella o un altro bambino, con gli stessi laboratori. <button type="button" class="btn giallo piccolo-btn" data-vai="cambio">Cambia il partecipante</button></span></p>
         <p class="avviso-chiuse" role="note"><i data-lucide="lock"></i><span><b>Le iscrizioni sono chiuse dal 21 dicembre.</b> Grazie a tutte le famiglie! Chi si è già iscritto può entrare per rivedere la scheda e i passaporti.</span></p>
-        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 19 al 20 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
+        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. <b>Il 19 e il 20 dicembre è possibile iscriversi senza limitazioni a qualsiasi laboratorio ancora disponibile.</b></span></p>
         <div class="tessere" id="tessere"></div>
         <div class="fam-azioni" id="fam-azioni"></div>
       </div>
@@ -1903,7 +1905,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   </section>
   <section class="calendario primo solo-genitori" id="calendario" aria-labelledby="t-cal">
     <div class="wrap">
-      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. Dal 19 al 20 dicembre si potrà partecipare anche a <b>un terzo laboratorio</b>, se ci sono posti disponibili.</span></p>
+      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. <b>Il 19 e il 20 dicembre è possibile iscriversi senza limitazioni a qualsiasi laboratorio ancora disponibile.</b></span></p>
       <p class="avviso-chiuse" role="note"><i data-lucide="lock"></i><span><b>Le iscrizioni sono chiuse dal 21 dicembre.</b> Grazie a tutte le famiglie! Chi si è già iscritto può entrare per rivedere la scheda e i passaporti.</span></p>
       <div class="cal-iscrivi"><a class="btn giallo grande" href="#iscriviti" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</a></div>
       <div class="testa">
@@ -2505,7 +2507,7 @@ if (DEMO) CONFIG.endpoint = "";
 const CHIAVE_FAM = DEMO ? "nolaland-famiglia-demo" : "nolaland-famiglia-prova";
 // le tre fasi delle iscrizioni (le stesse date sono in apps-script.gs, che le controlla di nuovo):
 // dal 10 al 15 dicembre Sport + 1 laboratorio, dal 16 al 18 Sport + 2, dal 19 al 20 Sport + 3 (se ci sono posti)
-const FASI_ISCRIZIONE = [["1219", 3], ["1216", 2]];
+const FASI_ISCRIZIONE = [["1219", 99], ["1216", 2]];   // 99 = senza limiti (19 e 20 dicembre)
 // dal 21 dicembre 2026 le iscrizioni sono chiuse (la stessa data è in apps-script.gs). Per provare sulla copia di prova o in locale: ?chiuso
 const ISCRIZIONI_CHIUSE = (() => {
   if (/[?&]chiuso(&|=|$)/.test(location.search) && (/\/prova\//.test(location.pathname) || /^(localhost|127\.)/.test(location.hostname))) return true;
@@ -2516,7 +2518,7 @@ if (ISCRIZIONI_CHIUSE) document.documentElement.classList.add("iscrizioni-chiuse
 function laboratoriConsentiti() {
   // per provare in locale: ?fase=2 o ?fase=3
   const prova = /^(localhost|127\.)/.test(location.hostname) && /[?&]fase=([123])/.exec(location.search);
-  if (prova) return Number(prova[1]);
+  if (prova) return prova[1] === "3" ? 99 : Number(prova[1]);
   const p = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const oggi = p.find(x => x.type === "month").value + p.find(x => x.type === "day").value;
   for (const [dal, n] of FASI_ISCRIZIONE) if (oggi >= dal) return n;
@@ -2530,8 +2532,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".fase-poi").forEach(b => b.textContent = prossimaFase());
 });
 const altriLab = f => f.scelte.filter(x => LAB[x] && !LAB[x].sport);
-const testoFase = n => n === 1 ? "Sport + un solo laboratorio" : `Sport + ${n} laboratori`;
-const prossimaFase = () => MAX_ALTRI === 1 ? "Dal 16 dicembre se ne potrà aggiungere un secondo, dal 19 un terzo (se ci sono posti)." : MAX_ALTRI === 2 ? "Dal 19 dicembre se ne potrà aggiungere un terzo, se ci sono posti." : "";
+const testoFase = n => n === 1 ? "Sport + un solo laboratorio" : n >= 50 ? "tutti i laboratori che vuoi, se ci sono posti" : `Sport + ${n} laboratori`;
+const prossimaFase = () => MAX_ALTRI === 1 ? "Dal 16 dicembre se ne potrà aggiungere un secondo; il 19 e il 20 tutti quelli ancora disponibili." : MAX_ALTRI === 2 ? "Il 19 e il 20 dicembre si potranno aggiungere tutti i laboratori ancora disponibili." : "";
 // Le attività del calendario collegate a un laboratorio. Ognuna è una "sessione": un giorno, un orario, un'età, i suoi posti.
 // Se un laboratorio si fa in più giorni per la stessa età, il bambino sceglie il giorno (f.giorni = { laboratorio: chiave }).
 const SESSIONI = CONFIG.calendario.flatMap(d => d.cose.filter(c => c[3]).map(([ora, cosa, dove, lab, fascia]) => ({ k: `${lab}|${d.n}|${ora}`, lab, n: d.n, g: d.g, ora, cosa, dove, fascia: fascia || "" })));
@@ -4009,7 +4011,7 @@ $("f-figlio").addEventListener("submit", e => {
 function aggiornaBarraScelta() {
   const f = figlioCorrente(); if (!f) return;
   const sc = f.scelte.filter(id => LAB[id]);
-  $("fb-scelti").innerHTML = sc.length ? sc.map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") + (sc.length < MAX_LAB ? `<em>${MAX_LAB - sc.length} ancora</em>` : "") : `<em>Nessun timbro ancora: ${testoFase(MAX_ALTRI)}</em>`;
+  $("fb-scelti").innerHTML = sc.length ? sc.map(id => `<span>${esc(LAB[id].tag)}</span>`).join("") + (sc.length < MAX_LAB && MAX_LAB < 50 ? `<em>${MAX_LAB - sc.length} ancora</em>` : "") : `<em>Nessun timbro ancora: ${testoFase(MAX_ALTRI)}</em>`;
 }
 DISEGNA.fiaba = () => {
   const f = figlioCorrente();
@@ -4035,7 +4037,7 @@ function aggiornaSceltaCell() {
   const f = figlioCorrente(); if (!f || !$("contatore-cell")) return;
   $("scelta-cell").querySelectorAll(".carta-lab").forEach(c => c.classList.toggle("scelto", f.scelte.includes(c.dataset.lab)));
   const n = f.scelte.length;
-  $("contatore-cell").textContent = n >= MAX_LAB ? `Hai messo ${n} timbri su ${MAX_LAB}: hai finito!` : `Timbri messi: ${n} su ${MAX_LAB}`;
+  $("contatore-cell").textContent = MAX_LAB >= 50 ? `Timbri messi: ${n}` : n >= MAX_LAB ? `Hai messo ${n} timbri su ${MAX_LAB}: hai finito!` : `Timbri messi: ${n} su ${MAX_LAB}`;
 }
 document.addEventListener("nolaland-scelte", aggiornaSceltaCell);
 DISEGNA.finito = () => {
