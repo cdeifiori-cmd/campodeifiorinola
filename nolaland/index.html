@@ -1552,7 +1552,6 @@ html:not([data-passo="fiaba"]) .pop-date{display:none}
 .pd-fogli{display:flex;gap:10px}
 .pd-nota{margin:6px auto 0;font:italic 500 .66rem/1.2 "Bricolage Grotesque",sans-serif;color:#5a4a3a;text-align:center;max-width:300px}
 @media (min-width:901px) and (max-width:1479px){html[data-passo="fiaba"] .pop-date:not(.barca) .pd-fogli{--w:min(calc((var(--W) - 28px) * .36),calc((var(--W) - 28px - (var(--n) - 1) * 10px) / var(--n)))}html[data-passo="fiaba"] .pop-date.barca.barca .pd-fogli{--w:calc((var(--W) - 48px) / 3 * .74)}html[data-passo="fiaba"] .pop-date.barca .pd-titolo{font-size:1rem}}
-.cal-stampa{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 0}
 .cal-variazioni{margin:14px 0 0;font-size:.85rem;font-style:italic;opacity:.75;text-align:center}
 .foglietto{position:relative;width:clamp(84px,6.4vw,108px);display:flex;flex-direction:column;align-items:center;gap:1px;background:linear-gradient(#fff,#f1efea);border:0;border-radius:4px 4px 6px 6px;padding:12px 6px 8px;cursor:pointer;font:inherit;color:var(--inchiostro);box-shadow:0 1px 0 #d9d4ca,0 3px 0 #ece8e0,0 5px 0 #d9d4ca,0 14px 20px -10px rgba(31,23,18,.7);rotate:2deg;transition:transform .2s,box-shadow .2s}
 .foglietto:nth-child(2){rotate:-2.5deg}
@@ -1919,7 +1918,6 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
       </div>
       <ul class="giorni" id="giorni"></ul>
       <p class="cal-variazioni">Il calendario può subire piccole variazioni per esigenze organizzative.</p>
-      <div class="cal-stampa"><button type="button" class="btn blu" id="prog-stampa"><i data-lucide="printer"></i>Stampa il programma</button><button type="button" class="btn blu" id="prog-word"><i data-lucide="file-text"></i>Programma in Word</button></div>
       <div class="cal-fondo">
         <p class="avviso-foto" role="note"><i data-lucide="camera"></i><span>Durante i laboratori sarà presente il fotografo <b>Rosario Spanò</b> di <b>Producktion</b>. Le sue foto saranno visibili solo alle famiglie iscritte, con accesso riservato alla piattaforma Nola Land.</span></p>
         <div class="ceralacca" id="ceralacca" hidden role="status" aria-live="polite"><svg viewBox="-4 -4 128 128" aria-hidden="true"><defs><radialGradient id="nl-cera" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#e8564a"/><stop offset=".45" stop-color="#b8221a"/><stop offset="1" stop-color="#6e0e09"/></radialGradient><path id="nl-giro" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs><path d="M118.6 60.0 119.5 65.2 116.7 70.0 113.2 74.3 112.2 79.0 111.8 84.2 108.8 88.2 103.9 90.7 100.3 93.8 98.3 98.3 96.0 102.9 92.8 106.9 89.5 111.1 85.6 114.8 80.1 115.2 74.0 112.3 68.9 110.5 64.6 112.5 60.0 115.6 55.1 116.3 50.2 115.4 45.3 115.0 40.2 114.5 35.7 112.0 31.8 108.8 27.4 106.5 23.2 103.9 21.1 98.9 20.4 93.2 17.8 89.5 12.2 87.6 6.6 84.9 4.0 80.4 3.2 75.2 2.9 70.1 4.0 64.9 6.6 60.0 7.9 55.4 6.4 50.5 5.1 45.3 7.0 40.7 10.3 36.8 11.8 32.2 12.1 26.5 14.5 21.8 19.1 19.1 24.0 17.1 28.6 15.1 33.5 14.1 38.2 13.3 41.8 10.0 45.0 4.2 49.5 0.2 54.8 0.9 60.0 3.6 64.8 4.7 69.7 5.1 74.2 6.9 78.5 9.2 83.1 10.5 87.8 11.8 91.7 14.8 95.2 18.1 100.3 19.7 106.2 21.2 109.6 25.3 109.2 31.6 108.1 37.6 109.2 42.1 111.4 46.2 113.2 50.6 115.6 55.1Z" fill="url(#nl-cera)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#5c0b07" stroke-opacity=".55" stroke-width="2.4"/><circle cx="60" cy="60" r="45.6" fill="none" stroke="#ff9a8a" stroke-opacity=".35" stroke-width="1"/><circle cx="60" cy="60" r="33" fill="#a51d15" stroke="#5c0b07" stroke-opacity=".5" stroke-width="1.6"/><path d="M36 50a26 26 0 0 1 30-21" fill="none" stroke="#ff9a8a" stroke-opacity=".45" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="34" cy="26" rx="10" ry="5" transform="rotate(-35 34 26)" fill="#fff" opacity=".18"/><text class="sig-giro"><textPath href="#nl-giro" startOffset="0" textLength="255" lengthAdjust="spacing">NOLA LAND · ISCRITTI IN TEMPO REALE · </textPath></text></svg><div class="sig-dentro"><b id="sig-num">0</b><span>bambini<br>iscritti</span></div></div>
@@ -3037,37 +3035,6 @@ if ("IntersectionObserver" in window) {
 $("cal-occhiello").textContent = CONFIG.calendarioOcchiello || "";
 $("t-cal").textContent = CONFIG.calendarioTitolo;
 $("cal-nota").textContent = CONFIG.calendarioNota;
-/* tutto il programma su un solo foglio A4: da stampare o da scaricare in Word */
-function programmaFoglio() {
-  const e = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const righe = CONFIG.calendario.map(d => d.cose.map(([ora, cosa, dove, lab, fascia, cura], i) => `<tr${i === 0 ? ' class="primo"' : ""}>${i === 0 ? `<td class="g" rowspan="${d.cose.length}"><b>${d.n}</b> ${e(d.g)}${d.evidenza ? `<br><i>${e(d.evidenza)}</i>` : ""}</td>` : ""}<td class="o">${e(ora)}</td><td><b>${e(cosa)}</b>${cura ? `<br><span>a cura di ${e(cura)}</span>` : ""}</td><td>${e(dove || "")}</td></tr>`).join("")).join("");
-  const css = `@page{size:A4;margin:1.1cm}body{font-family:"Segoe UI",Arial,sans-serif;color:#111;font-size:9.5pt;margin:0}
-    h1{font-size:20pt;margin:0;color:#c8281f}.sotto{margin:2pt 0 8pt;font-size:10.5pt}.sotto b{color:#c8281f}
-    table{width:100%;border-collapse:collapse}th{background:#1f1712;color:#fff;text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;padding:4pt 6pt}
-    td{border-bottom:1px solid #ccc;padding:3.5pt 6pt;vertical-align:top}tr.primo td{border-top:1.5px solid #1f1712}
-    td.g{width:2.6cm;background:#fbf3e4;text-transform:capitalize}td.g b{font-size:15pt;color:#c8281f;margin-right:3pt}td.g i{color:#c8281f;font-size:8.5pt}
-    td.o{width:1.3cm;font-weight:bold;white-space:nowrap}td span{color:#555;font-size:8.5pt}
-    .piede{margin-top:8pt;font-size:8pt;color:#444;border-top:1px solid #999;padding-top:4pt}`;
-  const corpo = `<h1>Nola Land 2026 · Il programma</h1><p class="sotto"><b>${e(CONFIG.calendarioOcchiello)}</b> · La chiamata alle arti dell'associazione Campo dei Fiori · ${e(CONFIG.calendarioNota)}</p>
-    <table><thead><tr><th>Giorno</th><th>Ora</th><th>Attività</th><th>Dove</th></tr></thead><tbody>${righe}</tbody></table>
-    <p class="piede">Il calendario può subire piccole variazioni per esigenze organizzative. · Comune di Nola · Dipartimento per le politiche della famiglia – Presidenza del Consiglio dei ministri · Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026 · CUP D79I26001420001</p>`;
-  return { css, corpo };
-}
-$("prog-stampa").addEventListener("click", () => {
-  const { css, corpo } = programmaFoglio(), f = document.createElement("iframe");
-  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
-  f.srcdoc = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Nola Land 2026 · Il programma</title><style>${css}</style></head><body>${corpo}</body></html>`;
-  f.onload = () => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); };
-  document.body.appendChild(f);
-});
-$("prog-word").addEventListener("click", () => {
-  const { css, corpo } = programmaFoglio();
-  const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Nola Land 2026 · Il programma</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>${css.replace("size:A4", "size:21cm 29.7cm")}</style></head><body>${corpo}</body></html>`;
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff", doc], { type: "application/msword" }));
-  a.download = "Nola Land 2026 - Il programma.doc";
-  document.body.appendChild(a); a.click(); a.remove();
-});
 /* posti liberi: ogni attività collegata a un laboratorio ha CONFIG.postiPerAttivita posti.
    Contano le iscrizioni già inviate (dal foglio Google) più le scelte di questa famiglia non ancora inviate. */
 let CONTEGGI = null;   // { "laboratorio|giorno|ora": quanti } letto dal foglio
