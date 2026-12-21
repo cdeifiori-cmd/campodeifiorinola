@@ -721,6 +721,18 @@ html.con-ingresso{overflow:hidden}
 .dd-gal-mini img{width:100%;height:100%;object-fit:cover;display:block}
 .dd-gal-grande{display:grid;gap:12px;justify-items:center}
 .dd-gal-grande img{max-width:100%;max-height:72vh;border-radius:12px;border:2px solid var(--inchiostro);background:var(--carta-2);min-height:120px;min-width:120px}
+.dd-timbro{border-top:2px dashed var(--linea);padding-top:12px;display:grid;gap:8px}
+.dd-timbro-tit{margin:0;font-weight:800;text-align:center}
+.dd-timbro-riga{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.dd-disegni{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:156px;overflow:auto;margin-bottom:10px}
+.dd-disegni button{border-radius:12px}
+.dd-disegni button svg{width:22px;height:22px}
+.dd-timbro .inchiostri{gap:7px;margin-bottom:0}
+.dd-timbro .inchiostri button{width:34px;height:34px}
+@media (max-width:440px){.dd-timbro-riga{grid-template-columns:1fr;justify-items:center}}
+.voce-lr .gen-lr{margin:6px 0 0;font-size:.95rem;line-height:1.35}
+.voce-lr .gen-lr em{font:800 .72rem var(--titolo);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--inchiostro-2);margin-right:6px}
+.voce-lr .timbro{margin-top:6px}
 .dd-trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
 .ing-loghi{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);margin:0}
@@ -2903,7 +2915,14 @@ function paginaVoci(l) {
 const LR_PER_PAG = 3;
 let paginaLibrone = 0;   // indice della doppia pagina
 function voceLibrone(c) {
-  const l = LAB[c.lab], tag = [...(c.fatto || []), ...(c.scoperto || [])];
+  const l = LAB[c.lab] || Object.values(LAB).find(x => (x.tagFoglio || x.tag).toLowerCase() === String(c.lab).toLowerCase()), tag = [...(c.fatto || []), ...(c.scoperto || [])];
+  if (c.diario) return `<li class="voce voce-lr" data-voce="${esc(c.id)}">
+    <p class="chi-lr">${esc(c.nome)}: <span>laboratorio ${esc(l ? l.tag : c.lab)}</span></p>
+    <p class="commento-lr"><em>Caro Diario</em>${esc(c.testo)}</p>
+    ${c.genitore ? `<p class="gen-lr"><em>Il genitore</em>${esc(c.genitore)}</p>` : ""}
+    ${c.nolaland ? `<p class="gen-lr"><em>Su Nola Land</em>${esc(c.nolaland)}</p>` : ""}
+    ${c.timbro ? timbroHTML(c.timbro, 78) : timbroNome(c.nome, c.quando, c.id)}
+  </li>`;
   return `<li class="voce voce-lr" data-voce="${esc(c.id)}">
     <p class="chi-lr">${esc(c.nome)}: <span>laboratorio ${esc(l ? l.tag : c.lab)}</span></p>
     <p class="commento-lr"><em>Commento</em>${esc(c.testo)}</p>
@@ -2928,7 +2947,7 @@ function disegnaLibrone() {
     const v = tutte.slice((k - 1) * LR_PER_PAG, k * LR_PER_PAG);
     return `<div class="pag ${lato}">${v.length ? `<ul class="lr-voci">${v.map(voceLibrone).join("")}</ul>` : `<div class="voci-vuoto"><p class="scritto">Questa pagina è ancora bianca</p><p>Dopo il primo laboratorio qui compariranno i racconti dei bambini.</p></div>`}</div>`;
   };
-  $("librone").innerHTML = pag(paginaLibrone * 2) + pag(paginaLibrone * 2 + 1);
+  $("librone").innerHTML = pag(paginaLibrone * 2) + pag(paginaLibrone * 2 + 1); icone();
   const a = paginaLibrone * 2 + 1, b = Math.min(pagine, a + 1);
   $("lr-numero").textContent = a === b ? `pagina ${a} di ${pagine}` : `pagine ${a}–${b} di ${pagine}`;
   $("lr-prima").disabled = paginaLibrone === 0;
@@ -3711,6 +3730,14 @@ $("nuova").addEventListener("click", () => {
     $("dd-foto-lista").innerHTML = bottoniFoto(st.foto) + (resto.length ? `<p class="df-testo">Ti manca da raccontare: <b>${resto.map(t => esc(nomeLab(t))).join(", ")}</b>. Quando l'avrai fatto torna qui: si apriranno anche quelle foto.</p><button type="button" class="btn" id="dd-altro"><i data-lucide="notebook-pen"></i>Racconta un altro laboratorio</button>` : "");
     vai("dd-foto");
   };
+  const timbroMio = () => Object.assign({ iniziali: String(st.nome || "").slice(0, 2).toUpperCase(), rot: -6 }, st.timbro);
+  const disegnaTimbro = batte => {
+    if (!$("dd-timbro-vedi")) return;
+    $("dd-timbro-vedi").innerHTML = timbroHTML(timbroMio(), 110, batte ? "batte" : "");
+    $("dd-disegni").innerHTML = DISEGNI.map(x => `<button type="button" data-dd-disegno="${x}" aria-pressed="${x === st.timbro.disegno}" aria-label="${x}"><i data-lucide="${x}"></i></button>`).join("");
+    $("dd-inchiostri").innerHTML = INK_TIMBRO.map(([c, n]) => `<button type="button" data-dd-colore="${c}" style="--ink:${c}" aria-pressed="${c === st.timbro.colore}" aria-label="Inchiostro ${n}" title="${n}"></button>`).join("");
+    icone();
+  };
   const scriviBimbo = () => {
     const resto = daFare();
     $("dd-titolo").textContent = `Caro Diario di ${st.nome}`;
@@ -3721,7 +3748,13 @@ $("nuova").addEventListener("click", () => {
       + resto.map(t => st.aperti.includes(t)
         ? `<label>${esc(nomeLab(t))}: racconta!${dataLab(t)}<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="Scrivi qui…"></textarea></label>`
         : `<div class="dd-chiuso"><b>${esc(nomeLab(t))}</b>${dataLab(t)}<span>Non è ancora cominciato: potrai raccontarlo dopo averlo fatto.</span></div>`).join("")
-      + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
+      + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`
+      + (resto.some(t => st.aperti.includes(t)) ? `<div class="dd-timbro"><p class="dd-timbro-tit">E adesso metti il tuo timbro: scegli il disegno e il colore</p><div class="dd-timbro-riga"><div id="dd-timbro-vedi"></div><div class="dd-timbro-scelte"><div class="disegni dd-disegni" id="dd-disegni"></div><div class="inchiostri" id="dd-inchiostri"></div></div></div></div>` : "");
+    if (!st.timbro) {
+      const fam = leggiFam(), mio = fam && fam.figli.find(f => (f.nome || "").trim().toLowerCase().split(/\s+/)[0] === String(st.nome).toLowerCase().split(/\s+/)[0]);
+      st.timbro = mio && mio.timbro ? { disegno: mio.timbro.disegno, colore: mio.timbro.colore } : { disegno: DISEGNI[hash(st.nome) % DISEGNI.length], colore: INK_TIMBRO[hash(st.codice) % INK_TIMBRO.length][0] };
+    }
+    disegnaTimbro();
     err("dd-err2"); err("dd-err3"); vai("dd-bimbo");
   };
   const salva = async (b, errId) => {
@@ -3731,22 +3764,25 @@ $("nuova").addEventListener("click", () => {
     const fin = $("dd-gen-finale");
     b.disabled = true;
     try {
-      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore, nolaland: fin ? fin.value.trim() : "", sito_web: $("dd-sito").value });
+      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore, nolaland: fin ? fin.value.trim() : "", timbro: st.timbro, sito_web: $("dd-sito").value });
       if (!j.ok) return err(errId, j.errore || "Il diario non è stato salvato. Riprova.");
-      aggiorna(j); mostraFoto(true);
+      aggiorna(j); battiTimbro(timbroMio()); mostraFoto(true);
+      setTimeout(() => { statoCommenti = "attesa"; caricaCommenti(); }, 1500);   // il racconto compare subito nel librone
     } catch (x) { err(errId, "Non riesco a salvare il diario. Controlla la connessione e riprova."); }
     finally { b.disabled = false; }
   };
   const apri = () => {
     const io_ = leggi("nl-cittadino") || {};
     $("dd-codice").value = io_.codice || ""; $("dd-nome").value = io_.nome || "";
-    st = {}; $("dd-titolo").textContent = "Caro Diario"; ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
+    st = {}; $("dd-titolo").textContent = "Caro Diario";   // il timbro si sceglie di nuovo per ogni bambino o bambina ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
     d.hidden = false; vai("dd-entra");
   };
   $("ing-diario").addEventListener("click", apri);
   document.addEventListener("click", e => { if (e.target.closest("[data-apri-diario]")) { e.preventDefault(); apri(); } });
   d.addEventListener("click", e => {
     const g = e.target.closest("[data-gal]"); if (g) return apriGalleria(g.dataset.gal);
+    const dz = e.target.closest("[data-dd-disegno]"); if (dz) { st.timbro.disegno = dz.dataset.ddDisegno; return disegnaTimbro(true); }
+    const cz = e.target.closest("[data-dd-colore]"); if (cz) { st.timbro.colore = cz.dataset.ddColore; return disegnaTimbro(true); }
     if (e.target.closest("#dd-altro")) return scriviBimbo();
     if (e.target === d || e.target.closest("[data-dd-chiudi]")) d.hidden = true;
   });
