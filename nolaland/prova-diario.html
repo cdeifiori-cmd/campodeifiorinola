@@ -701,6 +701,8 @@ html.con-ingresso{overflow:hidden}
 .dd-foto-lista{display:grid;gap:10px;justify-items:center;margin:4px 0 14px}
 .dd-foto-lista .btn{white-space:normal;text-align:left;line-height:1.25}
 .dd-nota{font-weight:400;color:var(--inchiostro-2)}
+.dd-spunti{display:block;font-weight:400;font-size:.95rem;color:var(--inchiostro-2)}
+.dd-incoraggia{margin:0;font-size:.95rem;color:var(--inchiostro-2);text-align:center;font-style:italic}
 .dd-trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
 .ing-loghi{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);margin:0}
@@ -3629,8 +3631,8 @@ $("nuova").addEventListener("click", () => {
       scrivi("nl-cittadino", { codice, nome: st.nome });
       if (j.fatto) return mostraFoto(j.foto, true);
       $("dd-titolo").textContent = `Caro Diario di ${st.nome}`;
-      $("dd-bimbo-testo").textContent = st.labs.length > 1 ? "Racconta con parole tue ogni laboratorio: cosa hai fatto e cosa ti è piaciuto." : "Racconta con parole tue il laboratorio: cosa hai fatto e cosa ti è piaciuto.";
-      $("dd-labs").innerHTML = st.labs.map(t => `<label>Al laboratorio di ${esc(nomeLab(t))}…<textarea data-tag="${esc(t)}" maxlength="600" rows="3" placeholder="Ho fatto… mi è piaciuto…"></textarea></label>`).join("");
+      $("dd-bimbo-testo").textContent = "Racconta con parole tue com'è andata. Puoi scrivere tutto: le cose belle, quelle difficili, quelle che cambieresti.";
+      $("dd-labs").innerHTML = st.labs.map(t => `<label>${esc(nomeLab(t))}: racconta!<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="Scrivi qui…"></textarea></label>`).join("") + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
       $("dd-gen-testo").value = "";
       $("dd-gen-dom").textContent = st.labs.length > 1 ? "Com'è stata l'esperienza di questi laboratori e come valuti Nola Land?" : "Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?";
       vai("dd-bimbo");
