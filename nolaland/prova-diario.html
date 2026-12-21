@@ -703,6 +703,9 @@ html.con-ingresso{overflow:hidden}
 .dd-nota{font-weight:400;color:var(--inchiostro-2)}
 .dd-spunti{display:block;font-weight:400;font-size:.95rem;color:var(--inchiostro-2)}
 .dd-incoraggia{margin:0;font-size:.95rem;color:var(--inchiostro-2);text-align:center;font-style:italic}
+.dd-data{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;color:var(--blu)}
+.dd-data svg{width:16px;height:16px;flex:none}
+.dd-nota{display:block}
 .dd-trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
 .ing-loghi{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);margin:0}
@@ -3604,7 +3607,8 @@ $("nuova").addEventListener("click", () => {
   const bottoniFoto = foto => (foto || []).map(f => f.link
     ? `<a class="btn giallo" href="${esc(f.link)}" target="_blank" rel="noopener"><i data-lucide="images"></i>Guarda le foto del laboratorio di ${esc(nomeLab(f.tag))}</a>`
     : `<p class="df-testo">Le foto del laboratorio di <b>${esc(nomeLab(f.tag))}</b> non sono ancora pronte: torna qui tra qualche giorno.</p>`).join("");
-  const aggiorna = j => { st.labs = j.labs || st.labs; st.fatti = j.fatti || []; st.foto = j.foto || []; if (j.nome) st.nome = j.nome; };
+  const aggiorna = j => { st.labs = j.labs || st.labs; st.fatti = j.fatti || []; st.foto = j.foto || []; st.quando = j.quando || st.quando || {}; if (j.nome) st.nome = j.nome; };
+  const dataLab = t => { const q = (st.quando || {})[t] || []; return q.length ? `<span class="dd-data"><i data-lucide="calendar-days"></i>${q.map(esc).join(" e ")}</span>` : ""; };
   const mostraFoto = salvato => {
     const resto = daFare();
     $("dd-titolo").textContent = salvato ? `Grazie, ${st.nome}!` : `Il diario di ${st.nome}`;
@@ -3617,7 +3621,7 @@ $("nuova").addEventListener("click", () => {
     $("dd-titolo").textContent = `Caro Diario di ${st.nome}`;
     $("dd-bimbo-testo").textContent = (resto.length > 1 ? "Racconta i laboratori che hai già fatto: quelli che devi ancora fare li racconterai dopo. " : "") + "Racconta con parole tue com'è andata. Puoi scrivere tutto: le cose belle, quelle difficili, quelle che cambieresti.";
     $("dd-labs").innerHTML = (st.fatti.length ? `<div class="dd-foto-lista">${bottoniFoto(st.foto)}</div>` : "")
-      + resto.map(t => `<label>${esc(nomeLab(t))}: racconta!<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="${resto.length > 1 ? "Scrivi qui, se hai già fatto questo laboratorio…" : "Scrivi qui…"}"></textarea></label>`).join("")
+      + resto.map(t => `<label>${esc(nomeLab(t))}: racconta!${dataLab(t)}<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="${resto.length > 1 ? "Scrivi qui, se hai già fatto questo laboratorio…" : "Scrivi qui…"}"></textarea></label>`).join("")
       + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
     err("dd-err2"); err("dd-err3"); vai("dd-bimbo");
   };
@@ -3670,7 +3674,7 @@ $("nuova").addEventListener("click", () => {
     if (!scritti.length) { err("dd-err2", daFare().length > 1 ? "Racconta almeno un laboratorio che hai già fatto: basta anche una frase." : "Scrivi qualcosa sul laboratorio: basta anche una frase."); const x = $("dd-labs").querySelector("textarea"); if (x) x.focus(); return; }
     err("dd-err2");
     const ultimo = st.fatti.length + scritti.length === st.labs.length;
-    $("dd-gen-campi").innerHTML = scritti.map(tg => `<label>Laboratorio di ${esc(nomeLab(tg))}: com'è andato secondo voi? <small class="dd-nota">(valutazioni, consigli, suggerimenti)</small><textarea data-gen="${esc(tg)}" maxlength="1000" rows="4"></textarea></label>`).join("")
+    $("dd-gen-campi").innerHTML = scritti.map(tg => `<label>Laboratorio di ${esc(nomeLab(tg))}: com'è andato secondo voi?${dataLab(tg)}<small class="dd-nota">(valutazioni, consigli, suggerimenti)</small><textarea data-gen="${esc(tg)}" maxlength="1000" rows="4"></textarea></label>`).join("")
       + (ultimo ? `<label>Con questo ${esc(st.nome)} ha finito Nola Land. Come valutate il progetto Nola Land? Avete suggerimenti per il futuro?<textarea id="dd-gen-finale" maxlength="1500" rows="5"></textarea></label>` : "");
     err("dd-err3"); vai("dd-genitore");
   });
