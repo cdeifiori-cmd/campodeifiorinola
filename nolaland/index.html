@@ -691,6 +691,37 @@ html.con-ingresso{overflow:hidden}
 .ing-avviso svg{width:26px;height:26px}
 .ing-avviso p{margin:0;font-size:1rem;line-height:1.4}
 .ing-entra{margin-top:4px}
+.btn.ing-diario{--bg:var(--blu);--fg:#fff;margin-top:4px}
+.ing-diario+.ing-entra{margin-top:0}
+.ing-diario,.ing-diario+.ing-entra{min-width:min(330px,100%)}
+.df-form textarea{font:inherit;font-size:1.05rem;line-height:1.4;padding:11px 14px;border:2px solid var(--inchiostro);border-radius:12px;background:var(--bianco);min-height:92px;resize:vertical}
+.dd-passo{margin:0 0 4px;font:700 .82rem var(--titolo);letter-spacing:.08em;text-transform:uppercase;color:var(--inchiostro-2)}
+.dd-azioni{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center}
+.dd-foto-lista{display:grid;gap:10px;justify-items:center;margin:4px 0 14px}
+.dd-foto-lista .btn{white-space:normal;text-align:left;line-height:1.25}
+.dd-nota{font-weight:400;color:var(--inchiostro-2)}
+.dd-spunti{display:block;font-weight:400;font-size:.95rem;color:var(--inchiostro-2)}
+.dd-incoraggia{margin:0;font-size:.95rem;color:var(--inchiostro-2);text-align:center;font-style:italic}
+.dd-data{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;color:var(--blu)}
+.dd-data svg{width:16px;height:16px;flex:none}
+.dd-nota{display:block}
+.dd-chiuso{display:grid;gap:3px;padding:12px 14px;border:2px dashed var(--linea);border-radius:12px;color:var(--inchiostro-2);text-align:left}
+.dd-chiuso b{color:var(--inchiostro)}
+.dd-gal{position:fixed;inset:0;z-index:320;background:var(--carta);overflow:auto;padding:16px clamp(12px,3vw,32px) 30px}
+.dd-gal-testa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.dd-gal-testa h3{margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.dd-gal-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.dd-gal-barra{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 12px}
+.dd-gal-barra .btn{padding:12px 18px;font-size:.95rem}
+.dd-gal-barra .btn[disabled]{opacity:.5;cursor:default}
+.dd-gal-cella{position:relative}
+.dd-gal-spunta{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:5px;background:rgba(255,253,248,.92);border:1.5px solid var(--inchiostro);border-radius:999px;padding:3px 9px 3px 6px;font:700 .8rem var(--titolo);cursor:pointer}
+.dd-gal-spunta input{width:18px;height:18px;margin:0;accent-color:var(--blu)}
+.dd-gal-mini{width:100%;aspect-ratio:1;border:2px solid var(--inchiostro);border-radius:12px;background:var(--carta-2);padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:var(--inchiostro-2)}
+.dd-gal-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.dd-gal-grande{display:grid;gap:12px;justify-items:center}
+.dd-gal-grande img{max-width:100%;max-height:72vh;border-radius:12px;border:2px solid var(--inchiostro);background:var(--carta-2);min-height:120px;min-width:120px}
+.dd-trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
 .ing-loghi{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);margin:0}
 .ing-riga{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,30px);padding:10px clamp(12px,1.5vw,18px);background:#fff;border-radius:18px;box-shadow:0 18px 30px -24px rgba(31,23,18,.6)}
@@ -1624,11 +1655,8 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   </button>
   <p class="ing-titolo" id="ing-titolo">Nola <b>Land</b></p>
   <p class="ing-sotto">La chiamata alle arti dell'associazione <span>Campo dei Fiori</span></p>
-  <div class="ing-avviso">
-    <span class="ico"><i data-lucide="laptop"></i><i data-lucide="tablet"></i><i data-lucide="smartphone"></i></span>
-    <p><b>Per l'iscrizione ai laboratori</b> usate un computer o un tablet, con il telefonino del genitore a portata di mano.</p>
-  </div>
-  <button type="button" class="btn giallo grande ing-entra" id="ing-entra"><i data-lucide="heart"></i>Tocca per iniziare</button>
+  <button type="button" class="btn grande ing-diario" id="ing-diario" aria-haspopup="dialog"><i data-lucide="notebook-pen"></i>Caro Diario</button>
+  <button type="button" class="btn giallo grande ing-entra" id="ing-entra"><i data-lucide="heart"></i>Tocca per prenotare</button>
   <p class="ing-fondo">Iniziativa finanziata con il Fondo per le attività socio-educative a favore dei minori – Anno 2026<br>CUP D79I26001420001</p>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="inchiostro"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -2316,6 +2344,38 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   </div>
 </aside>
 
+<div class="dlg-giorno" id="dlg-diario" role="dialog" aria-modal="true" aria-labelledby="dd-titolo" hidden>
+  <div class="dg-box">
+    <p class="dg-icona" aria-hidden="true"><i data-lucide="notebook-pen"></i></p>
+    <p class="dd-passo" id="dd-passo">Passo 1 di 3</p>
+    <h3 id="dd-titolo">Caro Diario</h3>
+    <form id="dd-entra" class="df-form" novalidate>
+      <p class="df-testo">Racconta i laboratori di Nola Land: dopo il diario si aprono le foto. Scrivi il codice famiglia ricevuto all'iscrizione e il nome del bambino o della bambina.</p>
+      <label>Codice famiglia<input id="dd-codice" autocomplete="off" placeholder="NL26-0000"></label>
+      <label>Nome del bambino o della bambina<input id="dd-nome" autocomplete="off"></label>
+      <p class="df-err" id="dd-err1" role="alert" hidden></p>
+      <button type="submit" class="btn giallo" id="dd-avanti1"><i data-lucide="arrow-right"></i>Apri il diario</button>
+    </form>
+    <form id="dd-bimbo" class="df-form" novalidate hidden>
+      <p class="df-testo" id="dd-bimbo-testo"></p>
+      <div class="df-form" id="dd-labs"></div>
+      <p class="df-err" id="dd-err2" role="alert" hidden></p>
+      <button type="submit" class="btn giallo" id="dd-bimbo-invia"><i data-lucide="arrow-right"></i>Avanti: tocca al genitore</button>
+    </form>
+    <form id="dd-genitore" class="df-form" novalidate hidden>
+      <p class="df-testo">Adesso scrive il genitore.</p>
+      <div class="df-form" id="dd-gen-campi"></div>
+      <label class="dd-trappola" aria-hidden="true">Sito web<input id="dd-sito" tabindex="-1" autocomplete="off"></label>
+      <p class="df-err" id="dd-err3" role="alert" hidden></p>
+      <div class="dd-azioni"><button type="button" class="link-btn" id="dd-indietro">Torna indietro</button><button type="submit" class="btn giallo" id="dd-salva"><i data-lucide="check"></i>Salva il diario</button></div>
+    </form>
+    <div id="dd-foto" hidden>
+      <p class="df-testo" id="dd-foto-testo"></p>
+      <div class="dd-foto-lista" id="dd-foto-lista"></div>
+    </div>
+    <button type="button" class="link-btn" data-dd-chiudi>Chiudi</button>
+  </div>
+</div>
 <div class="dlg-giorno" id="dlg-foto" role="dialog" aria-modal="true" aria-labelledby="df-titolo" hidden>
   <div class="dg-box">
     <p class="dg-icona" aria-hidden="true"><i data-lucide="images"></i></p>
@@ -2657,7 +2717,7 @@ const PEDAGOGIA = {
 };
 // le foto: il link non è nel sito, lo dà il foglio Google solo a chi ha un bambino iscritto a quel laboratorio
 function linkFoto(l) {
-  return `<button type="button" class="btn-dopo foto" data-foto="${esc(l.id)}"><i data-lucide="images"></i><span><b>Le foto del laboratorio</b><small>Solo per le famiglie iscritte</small></span></button>`;
+  return `<button type="button" class="btn-dopo foto" data-apri-diario="${esc(l.id)}"><i data-lucide="images"></i><span><b>Le foto del laboratorio</b><small>Si aprono dal Caro Diario</small></span></button>`;   // dal 21/12 le foto sono private e passano solo dal Caro Diario
 }
 function apriFoto(id) {
   const l = LAB[id], d = $("dlg-foto"), io_ = leggi("nl-cittadino") || {};
@@ -3512,7 +3572,7 @@ $("nuova").addEventListener("click", () => {
   if (sb) sb.addEventListener("click", () => acceso ? spegni() : accendi());
   const alPrimoTocco = e => {
     if (entrando || acceso) return;
-    if (e.target.closest && e.target.closest("#ing-cuore, #ing-entra, #ing-suono")) return;
+    if (e.target.closest && e.target.closest("#ing-cuore, #ing-entra, #ing-suono, #ing-diario, #dlg-diario")) return;
     accendi();
   };
   for (const ev of ["pointerdown", "keydown", "touchstart"]) addEventListener(ev, alPrimoTocco, { capture: true, passive: true });
@@ -3535,7 +3595,198 @@ $("nuova").addEventListener("click", () => {
   };
   $("ing-cuore").addEventListener("click", entra);
   $("ing-entra").addEventListener("click", entra);
+  const di = $("ing-diario"); if (di) di.addEventListener("click", () => { if (acceso) spegni(); });
   setTimeout(() => $("ing-cuore").focus({ preventScroll: true }), 50);
+})();
+
+/* Caro Diario dalla prima pagina: codice famiglia + nome. Si racconta un laboratorio alla volta, appena fatto:
+   ogni laboratorio raccontato apre subito le sue foto. Il genitore scrive la prima volta.
+   Le foto le manda lo script solo per i laboratori già raccontati. */
+(() => {
+  const d = $("dlg-diario"); if (!d || !$("ing-diario")) return;
+  const passi = ["dd-entra", "dd-bimbo", "dd-genitore", "dd-foto"];
+  let st = {};
+  const vai = id => {
+    passi.forEach(p => { $(p).hidden = p !== id; });
+    $("dd-passo").textContent = id === "dd-foto" ? "Il tuo diario" : `Passo ${passi.indexOf(id) + 1} di 3`;
+    icone(); const f = $(id).querySelector("input:not([tabindex='-1']),textarea,a"); if (f) setTimeout(() => f.focus(), 50);
+  };
+  const err = (id, m) => { const e = $(id); e.textContent = m || ""; e.hidden = !m; };
+  const nomeLab = t => { const l = Object.values(LAB).find(x => (x.tagFoglio || x.tag).toLowerCase() === String(t).toLowerCase()); return l ? l.tag : t; };
+  const chiama = async dati => {
+    if (!CONFIG.endpoint) throw new Error("senza collegamento");
+    const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(Object.assign({ azione: "diario" }, dati)) });
+    return r.json();
+  };
+  const daFare = () => st.labs.filter(t => !st.fatti.includes(t));
+  const bottoniFoto = foto => (foto || []).map(f => f.pronta
+    ? `<button type="button" class="btn giallo" data-gal="${esc(f.tag)}"><i data-lucide="images"></i>Guarda le foto del laboratorio di ${esc(nomeLab(f.tag))}</button>`
+    : `<p class="df-testo">Le foto del laboratorio di <b>${esc(nomeLab(f.tag))}</b> non sono ancora pronte: torna qui tra qualche giorno.</p>`).join("");
+  /* la galleria: le foto arrivano dallo script, una alla volta, solo con il permesso firmato del diario */
+  const gal = document.createElement("div");
+  gal.className = "dd-gal"; gal.hidden = true; gal.setAttribute("role", "dialog"); gal.setAttribute("aria-modal", "true");
+  gal.innerHTML = `<div class="dd-gal-testa"><h3 id="dd-gal-titolo"></h3><button type="button" class="btn" data-gal-chiudi><i data-lucide="x"></i>Chiudi</button></div><p class="df-testo" id="dd-gal-stato"></p><div class="dd-gal-barra" id="dd-gal-barra" hidden><button type="button" class="btn giallo" data-gal-tutte><i data-lucide="download"></i>Scarica tutte le foto</button><button type="button" class="btn" data-gal-sel disabled><i data-lucide="check-square"></i>Scarica le selezionate <b id="dd-gal-n">(0)</b></button><button type="button" class="link-btn" data-gal-segna>Seleziona tutte</button><button type="button" class="btn giallo" id="dd-gal-salva" hidden><i data-lucide="smartphone"></i>Salva le foto nel telefono</button></div><div class="dd-gal-griglia" id="dd-gal-griglia"></div><div class="dd-gal-grande" id="dd-gal-grande" hidden><img id="dd-gal-img" alt=""><div class="dd-azioni"><a class="btn giallo" id="dd-gal-scarica" download><i data-lucide="download"></i>Scarica la foto</a><button type="button" class="btn" data-gal-indietro><i data-lucide="arrow-left"></i>Torna alle foto</button></div></div>`;
+  document.body.appendChild(gal);
+  let galTag = "", galGiro = 0, galFoto = [];
+  const contaSel = () => { const n = gal.querySelectorAll("[data-gal-check]:checked").length; $("dd-gal-n").textContent = `(${n})`; gal.querySelector("[data-gal-sel]").disabled = !n; };
+  /* scaricare più foto insieme, come foto normali: sul telefono con la finestra di condivisione (Salva immagini),
+     sul computer una dopo l'altra (il browser può chiedere una volta di consentire più download) */
+  const daBase64 = (dati, nome) => { const [testa, b64] = dati.split(","), bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], nome, { type: (testa.match(/data:([^;]+)/) || [])[1] || "image/jpeg" }); };
+  const telefono = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  let galPronte = [];
+  const scaricaFoto = async lista => {
+    if (!lista.length) return;
+    const giro = galGiro, bottoni = gal.querySelectorAll(".dd-gal-barra button"); bottoni.forEach(b => b.disabled = true);
+    $("dd-gal-salva").hidden = true;
+    try {
+      const file = [], usati = {};
+      for (let i = 0; i < lista.length; i++) {
+        if (giro !== galGiro) return;
+        $("dd-gal-stato").textContent = `Preparo le foto: ${i + 1} di ${lista.length}…`;
+        const r = await chiama(Object.assign({ azione: "immagine", id: lista[i].id, lato: 1600 }, permessoDi(galTag)));
+        if (!r.ok) continue;
+        let nome = (r.nome || lista[i].nome || "foto").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, " ").trim() || "foto";
+        if (usati[nome]) nome += " " + (++usati[nome]); else usati[nome] = 1;
+        file.push(daBase64(r.dati, nome + ".jpg"));
+      }
+      if (!file.length) { $("dd-gal-stato").textContent = "Non sono riuscito a preparare le foto. Riprova."; return; }
+      if (telefono() && navigator.canShare && navigator.canShare({ files: file })) {
+        galPronte = file;
+        $("dd-gal-stato").textContent = `${file.length === 1 ? "La foto è pronta" : `Le ${file.length} foto sono pronte`}: tocca «Salva le foto nel telefono» e poi scegli Salva immagini.`;
+        $("dd-gal-salva").hidden = false; $("dd-gal-salva").focus();
+        return;
+      }
+      for (let i = 0; i < file.length; i++) {
+        $("dd-gal-stato").textContent = `Scarico le foto: ${i + 1} di ${file.length}…`;
+        const a = document.createElement("a"); a.href = URL.createObjectURL(file[i]); a.download = file[i].name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        await new Promise(r => setTimeout(r, 700));
+      }
+      $("dd-gal-stato").textContent = `Fatto: ${file.length === 1 ? "1 foto scaricata" : file.length + " foto scaricate"}. Se il browser l'ha chiesto, consenti il download di più file.`;
+    } catch (x) { $("dd-gal-stato").textContent = "Non sono riuscito a scaricare le foto. Riprova."; }
+    finally { bottoni.forEach(b => b.disabled = false); contaSel(); }
+  };
+  const permessoDi = tag => { const f = (st.foto || []).find(x => x.tag === tag) || {}; return { codice: st.codice, tag, scade: f.scade, permesso: f.permesso }; };
+  const apriGalleria = async tag => {
+    const giro = ++galGiro; galTag = tag;
+    $("dd-gal-titolo").textContent = `Le foto del laboratorio di ${nomeLab(tag)}`;
+    $("dd-gal-griglia").innerHTML = ""; $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false;
+    $("dd-gal-stato").textContent = "Carico le foto…"; gal.hidden = false; icone();
+    try {
+      const j = await chiama(Object.assign({ azione: "galleria" }, permessoDi(tag)));
+      if (giro !== galGiro) return;
+      if (!j.ok) { $("dd-gal-stato").textContent = j.errore || "Non riesco ad aprire le foto."; return; }
+      const foto = j.foto || [];
+      $("dd-gal-stato").textContent = foto.length ? `${foto.length} ${foto.length === 1 ? "foto" : "foto"}: tocca una foto per vederla grande e scaricarla.` : "Non ci sono ancora foto in questo laboratorio.";
+      galFoto = foto; $("dd-gal-barra").hidden = !foto.length; contaSel();
+      $("dd-gal-griglia").innerHTML = foto.map(f => `<div class="dd-gal-cella"><button type="button" class="dd-gal-mini" data-gal-foto="${esc(f.id)}" data-nome="${esc(f.nome)}" aria-label="Apri la foto ${esc(f.nome)}"><span>…</span></button><label class="dd-gal-spunta"><input type="checkbox" data-gal-check="${esc(f.id)}"><span>Scegli</span></label></div>`).join("");
+      const code = foto.slice(); const lavora = async () => { while (code.length && giro === galGiro) { const f = code.shift(); try { const r = await chiama(Object.assign({ azione: "immagine", id: f.id, lato: 400 }, permessoDi(tag))); const b = gal.querySelector(`[data-gal-foto="${CSS.escape(f.id)}"]`); if (b && r.ok) b.innerHTML = `<img src="${r.dati}" alt="">`; } catch (x) {} } };
+      lavora(); lavora(); lavora();
+    } catch (x) { $("dd-gal-stato").textContent = "Non riesco a raggiungere le foto. Controlla la connessione e riprova."; }
+  };
+  gal.addEventListener("change", e => { if (e.target.matches("[data-gal-check]")) contaSel(); });
+  gal.addEventListener("click", async e => {
+    if (e.target.closest("[data-gal-chiudi]")) { galGiro++; gal.hidden = true; return; }
+    if (e.target.closest("#dd-gal-salva")) { try { await navigator.share({ files: galPronte }); $("dd-gal-stato").textContent = "Fatto: le foto sono nel telefono."; $("dd-gal-salva").hidden = true; } catch (x) { if (x && x.name !== "AbortError") $("dd-gal-stato").textContent = "Il telefono non ha salvato le foto. Riprova."; } return; }
+    if (e.target.closest("[data-gal-tutte]")) return scaricaFoto(galFoto);
+    if (e.target.closest("[data-gal-sel]")) return scaricaFoto(galFoto.filter(f => gal.querySelector(`[data-gal-check="${CSS.escape(f.id)}"]`)?.checked));
+    if (e.target.closest("[data-gal-segna]")) { const c = [...gal.querySelectorAll("[data-gal-check]")], tutte = c.every(x => x.checked); c.forEach(x => x.checked = !tutte); e.target.closest("[data-gal-segna]").textContent = tutte ? "Seleziona tutte" : "Togli la selezione"; contaSel(); return; }
+    if (e.target.closest("[data-gal-indietro]")) { $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false; $("dd-gal-barra").hidden = !galFoto.length; return; }
+    const b = e.target.closest("[data-gal-foto]"); if (!b) return;
+    $("dd-gal-griglia").hidden = true; $("dd-gal-barra").hidden = true; $("dd-gal-grande").hidden = false; $("dd-gal-img").removeAttribute("src");
+    $("dd-gal-stato").textContent = "Carico la foto grande…";
+    try {
+      const r = await chiama(Object.assign({ azione: "immagine", id: b.dataset.galFoto, lato: 1600 }, permessoDi(galTag)));
+      if (!r.ok) { $("dd-gal-stato").textContent = r.errore || "Foto non disponibile."; return; }
+      $("dd-gal-img").src = r.dati; $("dd-gal-scarica").href = r.dati; $("dd-gal-scarica").download = (r.nome || "foto").replace(/\.[^.]+$/, "") + ".jpg";
+      $("dd-gal-stato").textContent = b.dataset.nome || "";
+    } catch (x) { $("dd-gal-stato").textContent = "Non riesco a caricare la foto. Riprova."; }
+  });
+  const aggiorna = j => { st.labs = j.labs || st.labs; st.fatti = j.fatti || []; st.foto = j.foto || []; st.quando = j.quando || st.quando || {}; st.aperti = j.aperti || st.aperti || []; if (j.nome) st.nome = j.nome; };
+  const dataLab = t => { const q = (st.quando || {})[t] || []; return q.length ? `<span class="dd-data"><i data-lucide="calendar-days"></i>${q.map(esc).join(" e ")}</span>` : ""; };
+  const mostraFoto = salvato => {
+    const resto = daFare();
+    $("dd-titolo").textContent = salvato ? `Grazie, ${st.nome}!` : `Il diario di ${st.nome}`;
+    $("dd-foto-testo").textContent = salvato ? "Il racconto è salvato. Ecco le foto dei laboratori che hai raccontato: si aprono in una nuova pagina." : "Ecco le foto dei laboratori che hai già raccontato: si aprono in una nuova pagina.";
+    $("dd-foto-lista").innerHTML = bottoniFoto(st.foto) + (resto.length ? `<p class="df-testo">Ti manca da raccontare: <b>${resto.map(t => esc(nomeLab(t))).join(", ")}</b>. Quando l'avrai fatto torna qui: si apriranno anche quelle foto.</p><button type="button" class="btn" id="dd-altro"><i data-lucide="notebook-pen"></i>Racconta un altro laboratorio</button>` : "");
+    vai("dd-foto");
+  };
+  const scriviBimbo = () => {
+    const resto = daFare();
+    $("dd-titolo").textContent = `Caro Diario di ${st.nome}`;
+    const puoi = resto.some(t => st.aperti.includes(t));
+    $("dd-bimbo-testo").textContent = puoi ? "Racconta con parole tue com'è andata. Puoi scrivere tutto: le cose belle, quelle difficili, quelle che cambieresti." : "Il diario si apre quando comincia il laboratorio: torna qui dopo averlo fatto.";
+    $("dd-bimbo-invia").hidden = !puoi;
+    $("dd-labs").innerHTML = (st.fatti.length ? `<div class="dd-foto-lista">${bottoniFoto(st.foto)}</div>` : "")
+      + resto.map(t => st.aperti.includes(t)
+        ? `<label>${esc(nomeLab(t))}: racconta!${dataLab(t)}<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="Scrivi qui…"></textarea></label>`
+        : `<div class="dd-chiuso"><b>${esc(nomeLab(t))}</b>${dataLab(t)}<span>Non è ancora cominciato: potrai raccontarlo dopo averlo fatto.</span></div>`).join("")
+      + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
+    err("dd-err2"); err("dd-err3"); vai("dd-bimbo");
+  };
+  const salva = async (b, errId) => {
+    const bambino = {}, genitore = {};
+    $("dd-labs").querySelectorAll("textarea").forEach(x => { if (x.value.trim().length >= 3) bambino[x.dataset.tag] = x.value.trim(); });
+    $("dd-gen-campi").querySelectorAll("textarea[data-gen]").forEach(x => { genitore[x.dataset.gen] = x.value.trim(); });
+    const fin = $("dd-gen-finale");
+    b.disabled = true;
+    try {
+      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore, nolaland: fin ? fin.value.trim() : "", sito_web: $("dd-sito").value });
+      if (!j.ok) return err(errId, j.errore || "Il diario non è stato salvato. Riprova.");
+      aggiorna(j); mostraFoto(true);
+    } catch (x) { err(errId, "Non riesco a salvare il diario. Controlla la connessione e riprova."); }
+    finally { b.disabled = false; }
+  };
+  const apri = () => {
+    const io_ = leggi("nl-cittadino") || {};
+    $("dd-codice").value = io_.codice || ""; $("dd-nome").value = io_.nome || "";
+    st = {}; $("dd-titolo").textContent = "Caro Diario"; ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
+    d.hidden = false; vai("dd-entra");
+  };
+  $("ing-diario").addEventListener("click", apri);
+  document.addEventListener("click", e => { if (e.target.closest("[data-apri-diario]")) { e.preventDefault(); apri(); } });
+  d.addEventListener("click", e => {
+    const g = e.target.closest("[data-gal]"); if (g) return apriGalleria(g.dataset.gal);
+    if (e.target.closest("#dd-altro")) return scriviBimbo();
+    if (e.target === d || e.target.closest("[data-dd-chiudi]")) d.hidden = true;
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !d.hidden) d.hidden = true; });
+  $("dd-codice").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/\s/g, ""); });
+  $("dd-entra").addEventListener("submit", async e => {
+    e.preventDefault();
+    const codice = $("dd-codice").value.trim().toUpperCase(), nome = $("dd-nome").value.trim(), b = $("dd-avanti1");
+    err("dd-err1");
+    if (!codice) return err("dd-err1", "Scrivi il codice famiglia: è quello ricevuto all'iscrizione, per esempio NL26-0003.");
+    if (nome.length < 2) return err("dd-err1", "Scrivi il nome del bambino o della bambina, come sul modulo di iscrizione.");
+    b.disabled = true;
+    try {
+      const j = await chiama({ passo: "entra", codice, nome });
+      if (!j.ok) return err("dd-err1", j.errore || "Non è stato possibile aprire il diario. Riprova.");
+      st = { codice, nome: j.nome || nome }; aggiorna(j);
+      scrivi("nl-cittadino", { codice, nome: st.nome });
+      if (st.fatti.length) return mostraFoto(false);
+      scriviBimbo();
+    } catch (x) { err("dd-err1", "Non riesco a raggiungere il diario. Controlla la connessione e riprova."); }
+    finally { b.disabled = false; }
+  });
+  $("dd-bimbo").addEventListener("submit", e => {
+    e.preventDefault();
+    const scritti = [...$("dd-labs").querySelectorAll("textarea")].filter(x => x.value.trim().length >= 3).map(x => x.dataset.tag);
+    if (!scritti.length) { err("dd-err2", daFare().length > 1 ? "Racconta almeno un laboratorio che hai già fatto: basta anche una frase." : "Scrivi qualcosa sul laboratorio: basta anche una frase."); const x = $("dd-labs").querySelector("textarea"); if (x) x.focus(); return; }
+    err("dd-err2");
+    const ultimo = st.fatti.length + scritti.length === st.labs.length;
+    $("dd-gen-campi").innerHTML = scritti.map(tg => `<label>Laboratorio di ${esc(nomeLab(tg))}: com'è andato secondo voi?${dataLab(tg)}<small class="dd-nota">(valutazioni, consigli, suggerimenti)</small><textarea data-gen="${esc(tg)}" maxlength="1000" rows="4"></textarea></label>`).join("")
+      + (ultimo ? `<label>Con questo ${esc(st.nome)} ha finito Nola Land. Come valutate il progetto Nola Land? Avete suggerimenti per il futuro?<textarea id="dd-gen-finale" maxlength="1500" rows="5"></textarea></label>` : "");
+    err("dd-err3"); vai("dd-genitore");
+  });
+  $("dd-indietro").addEventListener("click", () => vai("dd-bimbo"));
+  $("dd-genitore").addEventListener("submit", e => {
+    e.preventDefault();
+    err("dd-err3");
+    const vuoto = [...$("dd-gen-campi").querySelectorAll("textarea")].find(x => x.value.trim().length < 3);
+    if (vuoto) { err("dd-err3", "Scrivi qualcosa in ogni riquadro: basta anche una frase."); vuoto.focus(); return; }
+    salva($("dd-salva"), "dd-err3");
+  });
 })();
 
 /* i timbri */
