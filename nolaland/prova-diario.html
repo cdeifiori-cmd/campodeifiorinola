@@ -712,7 +712,13 @@ html.con-ingresso{overflow:hidden}
 .dd-gal-testa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .dd-gal-testa h3{margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem)}
 .dd-gal-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.dd-gal-mini{aspect-ratio:1;border:2px solid var(--inchiostro);border-radius:12px;background:var(--carta-2);padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:var(--inchiostro-2)}
+.dd-gal-barra{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 12px}
+.dd-gal-barra .btn{padding:12px 18px;font-size:.95rem}
+.dd-gal-barra .btn[disabled]{opacity:.5;cursor:default}
+.dd-gal-cella{position:relative}
+.dd-gal-spunta{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:5px;background:rgba(255,253,248,.92);border:1.5px solid var(--inchiostro);border-radius:999px;padding:3px 9px 3px 6px;font:700 .8rem var(--titolo);cursor:pointer}
+.dd-gal-spunta input{width:18px;height:18px;margin:0;accent-color:var(--blu)}
+.dd-gal-mini{width:100%;aspect-ratio:1;border:2px solid var(--inchiostro);border-radius:12px;background:var(--carta-2);padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:var(--inchiostro-2)}
 .dd-gal-mini img{width:100%;height:100%;object-fit:cover;display:block}
 .dd-gal-grande{display:grid;gap:12px;justify-items:center}
 .dd-gal-grande img{max-width:100%;max-height:72vh;border-radius:12px;border:2px solid var(--inchiostro);background:var(--carta-2);min-height:120px;min-width:120px}
@@ -3620,9 +3626,34 @@ $("nuova").addEventListener("click", () => {
   /* la galleria: le foto arrivano dallo script, una alla volta, solo con il permesso firmato del diario */
   const gal = document.createElement("div");
   gal.className = "dd-gal"; gal.hidden = true; gal.setAttribute("role", "dialog"); gal.setAttribute("aria-modal", "true");
-  gal.innerHTML = `<div class="dd-gal-testa"><h3 id="dd-gal-titolo"></h3><button type="button" class="btn" data-gal-chiudi><i data-lucide="x"></i>Chiudi</button></div><p class="df-testo" id="dd-gal-stato"></p><div class="dd-gal-griglia" id="dd-gal-griglia"></div><div class="dd-gal-grande" id="dd-gal-grande" hidden><img id="dd-gal-img" alt=""><div class="dd-azioni"><a class="btn giallo" id="dd-gal-scarica" download><i data-lucide="download"></i>Scarica la foto</a><button type="button" class="btn" data-gal-indietro><i data-lucide="arrow-left"></i>Torna alle foto</button></div></div>`;
+  gal.innerHTML = `<div class="dd-gal-testa"><h3 id="dd-gal-titolo"></h3><button type="button" class="btn" data-gal-chiudi><i data-lucide="x"></i>Chiudi</button></div><p class="df-testo" id="dd-gal-stato"></p><div class="dd-gal-barra" id="dd-gal-barra" hidden><button type="button" class="btn giallo" data-gal-tutte><i data-lucide="download"></i>Scarica tutte le foto</button><button type="button" class="btn" data-gal-sel disabled><i data-lucide="check-square"></i>Scarica le selezionate <b id="dd-gal-n">(0)</b></button><button type="button" class="link-btn" data-gal-segna>Seleziona tutte</button></div><div class="dd-gal-griglia" id="dd-gal-griglia"></div><div class="dd-gal-grande" id="dd-gal-grande" hidden><img id="dd-gal-img" alt=""><div class="dd-azioni"><a class="btn giallo" id="dd-gal-scarica" download><i data-lucide="download"></i>Scarica la foto</a><button type="button" class="btn" data-gal-indietro><i data-lucide="arrow-left"></i>Torna alle foto</button></div></div>`;
   document.body.appendChild(gal);
-  let galTag = "", galGiro = 0;
+  let galTag = "", galGiro = 0, galFoto = [];
+  const contaSel = () => { const n = gal.querySelectorAll("[data-gal-check]:checked").length; $("dd-gal-n").textContent = `(${n})`; gal.querySelector("[data-gal-sel]").disabled = !n; };
+  /* scaricare più foto insieme: un file .zip, fatto nel telefono o nel computer con le foto grandi */
+  const caricaZip = () => window.JSZip ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const scaricaFoto = async lista => {
+    if (!lista.length) return;
+    const giro = galGiro, bottoni = gal.querySelectorAll(".dd-gal-barra button"); bottoni.forEach(b => b.disabled = true);
+    try {
+      await caricaZip();
+      const zip = new JSZip(), usati = {};
+      for (let i = 0; i < lista.length; i++) {
+        if (giro !== galGiro) return;
+        $("dd-gal-stato").textContent = `Preparo le foto da scaricare: ${i + 1} di ${lista.length}…`;
+        const r = await chiama(Object.assign({ azione: "immagine", id: lista[i].id, lato: 1600 }, permessoDi(galTag)));
+        if (!r.ok) continue;
+        let nome = (r.nome || lista[i].nome || "foto").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, " ").trim() || "foto";
+        if (usati[nome]) nome += " " + (++usati[nome]); else usati[nome] = 1;
+        zip.file(nome + ".jpg", r.dati.split(",")[1], { base64: true });
+      }
+      const blob = await zip.generateAsync({ type: "blob" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Nola Land 2026 - foto ${nomeLab(galTag)}.zip`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      $("dd-gal-stato").textContent = `Fatto: ${lista.length === 1 ? "1 foto scaricata" : lista.length + " foto scaricate"} in un file .zip.`;
+    } catch (x) { $("dd-gal-stato").textContent = "Non sono riuscito a preparare il file con le foto. Riprova."; }
+    finally { bottoni.forEach(b => b.disabled = false); contaSel(); }
+  };
   const permessoDi = tag => { const f = (st.foto || []).find(x => x.tag === tag) || {}; return { codice: st.codice, tag, scade: f.scade, permesso: f.permesso }; };
   const apriGalleria = async tag => {
     const giro = ++galGiro; galTag = tag;
@@ -3635,16 +3666,21 @@ $("nuova").addEventListener("click", () => {
       if (!j.ok) { $("dd-gal-stato").textContent = j.errore || "Non riesco ad aprire le foto."; return; }
       const foto = j.foto || [];
       $("dd-gal-stato").textContent = foto.length ? `${foto.length} ${foto.length === 1 ? "foto" : "foto"}: tocca una foto per vederla grande e scaricarla.` : "Non ci sono ancora foto in questo laboratorio.";
-      $("dd-gal-griglia").innerHTML = foto.map(f => `<button type="button" class="dd-gal-mini" data-gal-foto="${esc(f.id)}" data-nome="${esc(f.nome)}" aria-label="Apri la foto ${esc(f.nome)}"><span>…</span></button>`).join("");
+      galFoto = foto; $("dd-gal-barra").hidden = !foto.length; contaSel();
+      $("dd-gal-griglia").innerHTML = foto.map(f => `<div class="dd-gal-cella"><button type="button" class="dd-gal-mini" data-gal-foto="${esc(f.id)}" data-nome="${esc(f.nome)}" aria-label="Apri la foto ${esc(f.nome)}"><span>…</span></button><label class="dd-gal-spunta"><input type="checkbox" data-gal-check="${esc(f.id)}"><span>Scegli</span></label></div>`).join("");
       const code = foto.slice(); const lavora = async () => { while (code.length && giro === galGiro) { const f = code.shift(); try { const r = await chiama(Object.assign({ azione: "immagine", id: f.id, lato: 400 }, permessoDi(tag))); const b = gal.querySelector(`[data-gal-foto="${CSS.escape(f.id)}"]`); if (b && r.ok) b.innerHTML = `<img src="${r.dati}" alt="">`; } catch (x) {} } };
       lavora(); lavora(); lavora();
     } catch (x) { $("dd-gal-stato").textContent = "Non riesco a raggiungere le foto. Controlla la connessione e riprova."; }
   };
+  gal.addEventListener("change", e => { if (e.target.matches("[data-gal-check]")) contaSel(); });
   gal.addEventListener("click", async e => {
     if (e.target.closest("[data-gal-chiudi]")) { galGiro++; gal.hidden = true; return; }
-    if (e.target.closest("[data-gal-indietro]")) { $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false; return; }
+    if (e.target.closest("[data-gal-tutte]")) return scaricaFoto(galFoto);
+    if (e.target.closest("[data-gal-sel]")) return scaricaFoto(galFoto.filter(f => gal.querySelector(`[data-gal-check="${CSS.escape(f.id)}"]`)?.checked));
+    if (e.target.closest("[data-gal-segna]")) { const c = [...gal.querySelectorAll("[data-gal-check]")], tutte = c.every(x => x.checked); c.forEach(x => x.checked = !tutte); e.target.closest("[data-gal-segna]").textContent = tutte ? "Seleziona tutte" : "Togli la selezione"; contaSel(); return; }
+    if (e.target.closest("[data-gal-indietro]")) { $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false; $("dd-gal-barra").hidden = !galFoto.length; return; }
     const b = e.target.closest("[data-gal-foto]"); if (!b) return;
-    $("dd-gal-griglia").hidden = true; $("dd-gal-grande").hidden = false; $("dd-gal-img").removeAttribute("src");
+    $("dd-gal-griglia").hidden = true; $("dd-gal-barra").hidden = true; $("dd-gal-grande").hidden = false; $("dd-gal-img").removeAttribute("src");
     $("dd-gal-stato").textContent = "Carico la foto grande…";
     try {
       const r = await chiama(Object.assign({ azione: "immagine", id: b.dataset.galFoto, lato: 1600 }, permessoDi(galTag)));
