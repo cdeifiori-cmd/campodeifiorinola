@@ -2329,7 +2329,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 <div class="dlg-giorno" id="dlg-diario" role="dialog" aria-modal="true" aria-labelledby="dd-titolo" hidden>
   <div class="dg-box">
     <p class="dg-icona" aria-hidden="true"><i data-lucide="notebook-pen"></i></p>
-    <p class="dd-passo" id="dd-passo">Passo 1 di 4</p>
+    <p class="dd-passo" id="dd-passo">Passo 1 di 3</p>
     <h3 id="dd-titolo">Caro Diario</h3>
     <form id="dd-entra" class="df-form" novalidate>
       <p class="df-testo">Racconta i laboratori di Nola Land: dopo il diario si aprono le foto. Scrivi il codice famiglia ricevuto all'iscrizione e il nome del bambino o della bambina.</p>
@@ -2342,7 +2342,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
       <p class="df-testo" id="dd-bimbo-testo"></p>
       <div class="df-form" id="dd-labs"></div>
       <p class="df-err" id="dd-err2" role="alert" hidden></p>
-      <button type="submit" class="btn giallo"><i data-lucide="arrow-right"></i>Avanti: tocca al genitore</button>
+      <button type="submit" class="btn giallo" id="dd-bimbo-invia"><i data-lucide="arrow-right"></i>Avanti: tocca al genitore</button>
     </form>
     <form id="dd-genitore" class="df-form" novalidate hidden>
       <p class="df-testo">Adesso scrive il genitore.</p>
@@ -3581,15 +3581,16 @@ $("nuova").addEventListener("click", () => {
   setTimeout(() => $("ing-cuore").focus({ preventScroll: true }), 50);
 })();
 
-/* Caro Diario dalla prima pagina: codice famiglia + nome, il bambino o la bambina racconta ogni suo laboratorio,
-   il genitore racconta Nola Land, poi le foto. Le foto le manda lo script solo dopo che il diario è stato salvato. */
+/* Caro Diario dalla prima pagina: codice famiglia + nome. Si racconta un laboratorio alla volta, appena fatto:
+   ogni laboratorio raccontato apre subito le sue foto. Il genitore scrive la prima volta.
+   Le foto le manda lo script solo per i laboratori già raccontati. */
 (() => {
   const d = $("dlg-diario"); if (!d || !$("ing-diario")) return;
   const passi = ["dd-entra", "dd-bimbo", "dd-genitore", "dd-foto"];
   let st = {};
   const vai = id => {
     passi.forEach(p => { $(p).hidden = p !== id; });
-    $("dd-passo").textContent = id === "dd-foto" ? "Fatto!" : `Passo ${passi.indexOf(id) + 1} di 4`;
+    $("dd-passo").textContent = id === "dd-foto" ? "Il tuo diario" : `Passo ${passi.indexOf(id) + 1} di ${st.genitore ? 2 : 3}`;
     icone(); const f = $(id).querySelector("input:not([tabindex='-1']),textarea,a"); if (f) setTimeout(() => f.focus(), 50);
   };
   const err = (id, m) => { const e = $(id); e.textContent = m || ""; e.hidden = !m; };
@@ -3599,22 +3600,51 @@ $("nuova").addEventListener("click", () => {
     const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(Object.assign({ azione: "diario" }, dati)) });
     return r.json();
   };
-  const mostraFoto = (foto, gia) => {
-    $("dd-titolo").textContent = `Grazie, ${st.nome}!`;
-    $("dd-foto-testo").textContent = gia ? "Il diario è già scritto. Ecco le foto dei tuoi laboratori: si aprono in una nuova pagina." : "Il diario è salvato. Ecco le foto dei tuoi laboratori: si aprono in una nuova pagina.";
-    $("dd-foto-lista").innerHTML = (foto || []).map(f => f.link
-      ? `<a class="btn giallo" href="${esc(f.link)}" target="_blank" rel="noopener"><i data-lucide="images"></i>Guarda le foto del laboratorio di ${esc(nomeLab(f.tag))}</a>`
-      : `<p class="df-testo">Le foto del laboratorio di <b>${esc(nomeLab(f.tag))}</b> non sono ancora pronte: torna qui dopo il laboratorio.</p>`).join("") || `<p class="df-testo">Non ci sono ancora foto.</p>`;
+  const daFare = () => st.labs.filter(t => !st.fatti.includes(t));
+  const bottoniFoto = foto => (foto || []).map(f => f.link
+    ? `<a class="btn giallo" href="${esc(f.link)}" target="_blank" rel="noopener"><i data-lucide="images"></i>Guarda le foto del laboratorio di ${esc(nomeLab(f.tag))}</a>`
+    : `<p class="df-testo">Le foto del laboratorio di <b>${esc(nomeLab(f.tag))}</b> non sono ancora pronte: torna qui tra qualche giorno.</p>`).join("");
+  const aggiorna = j => { st.labs = j.labs || st.labs; st.fatti = j.fatti || []; st.genitore = !!j.genitore; st.foto = j.foto || []; if (j.nome) st.nome = j.nome; };
+  const mostraFoto = salvato => {
+    const resto = daFare();
+    $("dd-titolo").textContent = salvato ? `Grazie, ${st.nome}!` : `Il diario di ${st.nome}`;
+    $("dd-foto-testo").textContent = salvato ? "Il racconto è salvato. Ecco le foto dei laboratori che hai raccontato: si aprono in una nuova pagina." : "Ecco le foto dei laboratori che hai già raccontato: si aprono in una nuova pagina.";
+    $("dd-foto-lista").innerHTML = bottoniFoto(st.foto) + (resto.length ? `<p class="df-testo">Ti manca da raccontare: <b>${resto.map(t => esc(nomeLab(t))).join(", ")}</b>. Quando l'avrai fatto torna qui: si apriranno anche quelle foto.</p><button type="button" class="btn" id="dd-altro"><i data-lucide="notebook-pen"></i>Racconta un altro laboratorio</button>` : "");
     vai("dd-foto");
+  };
+  const scriviBimbo = () => {
+    const resto = daFare();
+    $("dd-titolo").textContent = `Caro Diario di ${st.nome}`;
+    $("dd-bimbo-testo").textContent = (resto.length > 1 ? "Racconta i laboratori che hai già fatto: quelli che devi ancora fare li racconterai dopo. " : "") + "Racconta con parole tue com'è andata. Puoi scrivere tutto: le cose belle, quelle difficili, quelle che cambieresti.";
+    $("dd-labs").innerHTML = (st.fatti.length ? `<div class="dd-foto-lista">${bottoniFoto(st.foto)}</div>` : "")
+      + resto.map(t => `<label>${esc(nomeLab(t))}: racconta!<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="${resto.length > 1 ? "Scrivi qui, se hai già fatto questo laboratorio…" : "Scrivi qui…"}"></textarea></label>`).join("")
+      + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
+    $("dd-bimbo-invia").innerHTML = st.genitore ? '<i data-lucide="check"></i>Salva e guarda le foto' : '<i data-lucide="arrow-right"></i>Avanti: tocca al genitore';
+    $("dd-gen-testo").value = "";
+    $("dd-gen-dom").textContent = st.labs.length > 1 ? "Com'è stata l'esperienza di questi laboratori e come valuti Nola Land?" : "Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?";
+    err("dd-err2"); err("dd-err3"); vai("dd-bimbo");
+  };
+  const salva = async (b, errId) => {
+    const bambino = {}; $("dd-labs").querySelectorAll("textarea").forEach(t => { if (t.value.trim()) bambino[t.dataset.tag] = t.value.trim(); });
+    b.disabled = true;
+    try {
+      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore: st.genitore ? "" : $("dd-gen-testo").value.trim(), sito_web: $("dd-sito").value });
+      if (!j.ok) return err(errId, j.errore || "Il diario non è stato salvato. Riprova.");
+      aggiorna(j); mostraFoto(true);
+    } catch (x) { err(errId, "Non riesco a salvare il diario. Controlla la connessione e riprova."); }
+    finally { b.disabled = false; }
   };
   const apri = () => {
     const io_ = leggi("nl-cittadino") || {};
     $("dd-codice").value = io_.codice || ""; $("dd-nome").value = io_.nome || "";
-    $("dd-titolo").textContent = "Caro Diario"; ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
+    st = {}; $("dd-titolo").textContent = "Caro Diario"; ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
     d.hidden = false; vai("dd-entra");
   };
   $("ing-diario").addEventListener("click", apri);
-  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-dd-chiudi]")) d.hidden = true; });
+  d.addEventListener("click", e => {
+    if (e.target.closest("#dd-altro")) return scriviBimbo();
+    if (e.target === d || e.target.closest("[data-dd-chiudi]")) d.hidden = true;
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !d.hidden) d.hidden = true; });
   $("dd-codice").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/\s/g, ""); });
   $("dd-entra").addEventListener("submit", async e => {
@@ -3627,38 +3657,27 @@ $("nuova").addEventListener("click", () => {
     try {
       const j = await chiama({ passo: "entra", codice, nome });
       if (!j.ok) return err("dd-err1", j.errore || "Non è stato possibile aprire il diario. Riprova.");
-      st = { codice, nome: j.nome || nome, labs: j.labs || [] };
+      st = { codice, nome: j.nome || nome }; aggiorna(j);
       scrivi("nl-cittadino", { codice, nome: st.nome });
-      if (j.fatto) return mostraFoto(j.foto, true);
-      $("dd-titolo").textContent = `Caro Diario di ${st.nome}`;
-      $("dd-bimbo-testo").textContent = "Racconta con parole tue com'è andata. Puoi scrivere tutto: le cose belle, quelle difficili, quelle che cambieresti.";
-      $("dd-labs").innerHTML = st.labs.map(t => `<label>${esc(nomeLab(t))}: racconta!<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="Scrivi qui…"></textarea></label>`).join("") + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
-      $("dd-gen-testo").value = "";
-      $("dd-gen-dom").textContent = st.labs.length > 1 ? "Com'è stata l'esperienza di questi laboratori e come valuti Nola Land?" : "Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?";
-      vai("dd-bimbo");
+      if (st.fatti.length) return mostraFoto(false);
+      scriviBimbo();
     } catch (x) { err("dd-err1", "Non riesco a raggiungere il diario. Controlla la connessione e riprova."); }
     finally { b.disabled = false; }
   });
   $("dd-bimbo").addEventListener("submit", e => {
     e.preventDefault();
-    const vuoti = [...$("dd-labs").querySelectorAll("textarea")].filter(t => t.value.trim().length < 3);
-    if (vuoti.length) { err("dd-err2", "Scrivi qualcosa per ogni laboratorio: basta anche una frase."); vuoti[0].focus(); return; }
-    err("dd-err2"); vai("dd-genitore");
+    const scritti = [...$("dd-labs").querySelectorAll("textarea")].filter(t => t.value.trim().length >= 3);
+    if (!scritti.length) { err("dd-err2", daFare().length > 1 ? "Racconta almeno un laboratorio che hai già fatto: basta anche una frase." : "Scrivi qualcosa sul laboratorio: basta anche una frase."); const t = $("dd-labs").querySelector("textarea"); if (t) t.focus(); return; }
+    err("dd-err2");
+    if (st.genitore) return salva($("dd-bimbo-invia"), "dd-err2");
+    vai("dd-genitore");
   });
   $("dd-indietro").addEventListener("click", () => vai("dd-bimbo"));
-  $("dd-genitore").addEventListener("submit", async e => {
+  $("dd-genitore").addEventListener("submit", e => {
     e.preventDefault();
-    const genitore = $("dd-gen-testo").value.trim(), b = $("dd-salva");
     err("dd-err3");
-    if (genitore.length < 3) { err("dd-err3", "Scrivi qualcosa sull'esperienza di Nola Land: basta anche una frase."); $("dd-gen-testo").focus(); return; }
-    const bambino = {}; $("dd-labs").querySelectorAll("textarea").forEach(t => { bambino[t.dataset.tag] = t.value.trim(); });
-    b.disabled = true;
-    try {
-      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore, sito_web: $("dd-sito").value });
-      if (!j.ok) return err("dd-err3", j.errore || "Il diario non è stato salvato. Riprova.");
-      mostraFoto(j.foto, false);
-    } catch (x) { err("dd-err3", "Non riesco a salvare il diario. Controlla la connessione e riprova."); }
-    finally { b.disabled = false; }
+    if ($("dd-gen-testo").value.trim().length < 3) { err("dd-err3", "Scrivi qualcosa sull'esperienza di Nola Land: basta anche una frase."); $("dd-gen-testo").focus(); return; }
+    salva($("dd-salva"), "dd-err3");
   });
 })();
 
