@@ -1735,7 +1735,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
         <div id="fam-da-inviare"></div>
         <p class="avviso-cambio" role="note"><i data-lucide="repeat"></i><span><b>Un bambino iscritto non può venire?</b> Al suo posto può venire un fratello, una sorella o un altro bambino, con gli stessi laboratori. <button type="button" class="btn giallo piccolo-btn" data-vai="cambio">Cambia il partecipante</button></span></p>
         <p class="avviso-chiuse" role="note"><i data-lucide="lock"></i><span><b>Le iscrizioni sono chiuse dal 21 dicembre.</b> Grazie a tutte le famiglie! Chi si è già iscritto può entrare per rivedere la scheda e i passaporti.</span></p>
-        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. <b>Il 19 e il 20 dicembre è possibile iscriversi senza limitazioni a qualsiasi laboratorio ancora disponibile.</b></span></p>
+        <p class="avviso-regola" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. <b>Dal 19 dicembre è possibile iscriversi senza limitazioni a qualsiasi laboratorio che ha ancora posti.</b></span></p>
         <div class="tessere" id="tessere"></div>
         <div class="fam-azioni" id="fam-azioni"></div>
       </div>
@@ -1906,7 +1906,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
   </section>
   <section class="calendario primo solo-genitori" id="calendario" aria-labelledby="t-cal">
     <div class="wrap">
-      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. <b>Il 19 e il 20 dicembre è possibile iscriversi senza limitazioni a qualsiasi laboratorio ancora disponibile.</b></span></p>
+      <p class="avviso-regola avviso-cal" role="note"><i data-lucide="info"></i><span><b>Avviso:</b> dal 10 al 15 dicembre ogni bambino può scegliere <b>Sport + un solo laboratorio</b>. Dal 16 al 18 dicembre si potrà aggiungere <b>un secondo laboratorio</b>. <b>Dal 19 dicembre è possibile iscriversi senza limitazioni a qualsiasi laboratorio che ha ancora posti.</b></span></p>
       <p class="avviso-chiuse" role="note"><i data-lucide="lock"></i><span><b>Le iscrizioni sono chiuse dal 21 dicembre.</b> Grazie a tutte le famiglie! Chi si è già iscritto può entrare per rivedere la scheda e i passaporti.</span></p>
       <div class="cal-iscrivi"><a class="btn giallo grande" href="#iscriviti" data-iscrivi><i data-lucide="pen-line"></i>Iscrivi tuo figlio</a></div>
       <div class="testa">
@@ -2509,12 +2509,9 @@ const CHIAVE_FAM = DEMO ? "nolaland-famiglia-demo" : "nolaland-famiglia-prova";
 // le tre fasi delle iscrizioni (le stesse date sono in apps-script.gs, che le controlla di nuovo):
 // dal 10 al 15 dicembre Sport + 1 laboratorio, dal 16 al 18 Sport + 2, dal 19 al 20 Sport + 3 (se ci sono posti)
 const FASI_ISCRIZIONE = [["1219", 99], ["1216", 2]];   // 99 = senza limiti (19 e 20 dicembre)
-// dal 21 dicembre 2026 le iscrizioni sono chiuse (la stessa data è in apps-script.gs). Per provare sulla copia di prova o in locale: ?chiuso
-const ISCRIZIONI_CHIUSE = (() => {
-  if (/[?&]chiuso(&|=|$)/.test(location.search) && (/\/prova\//.test(location.pathname) || /^(localhost|127\.)/.test(location.hostname))) return true;
-  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).replace(/-/g, "");
-  return oggi >= "20261221";
-})();
+// dal 21 dicembre le iscrizioni restano aperte solo dove ci sono ancora posti (i giorni già passati si chiudono da soli, vedi labChiuso).
+// Per provare la pagina con le iscrizioni chiuse, sulla copia di prova o in locale: ?chiuso
+const ISCRIZIONI_CHIUSE = /[?&]chiuso(&|=|$)/.test(location.search) && (/\/prova\//.test(location.pathname) || /^(localhost|127\.)/.test(location.hostname));
 if (ISCRIZIONI_CHIUSE) document.documentElement.classList.add("iscrizioni-chiuse");   // [dal giorno (MMgg), laboratori oltre lo Sport]
 function laboratoriConsentiti() {
   // per provare in locale: ?fase=2 o ?fase=3
@@ -3048,7 +3045,10 @@ function contaIscritti(k, tranne) {
 // laboratori con l'iscrizione chiusa: chi c'è già resta, nessuno può più sceglierli (la stessa lista è in apps-script.gs, dove la palestra si chiama sport)
 // si può chiudere un laboratorio intero ("cartapesta") o un solo giorno ("sport|21|10:00")
 const LAB_CHIUSI = ["cartapesta|22|11:00", "riciclo", "volley|21|10:00"];   // volley = la palestra (nello script si chiama sport)
-const labChiuso = k => LAB_CHIUSI.includes(String(k)) || LAB_CHIUSI.includes(String(k).split("|")[0]);
+const GIORNO_OGGI = Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric" }).format(new Date()));
+const MESE_OGGI = Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", month: "numeric" }).format(new Date()));
+const giornoPassato = k => { const n = Number(String(k).split("|")[1]); return n > 0 && MESE_OGGI === 12 && n < GIORNO_OGGI; };   // i laboratori di dicembre dei giorni già passati
+const labChiuso = k => LAB_CHIUSI.includes(String(k)) || LAB_CHIUSI.includes(String(k).split("|")[0]) || giornoPassato(k);
 window.labChiuso = labChiuso;
 const postiLiberi = (k, tranne) => labChiuso(k) ? (() => { const f = FAM && tranne && FAM.figli.find(x => x.id === tranne); return f && f.giorni && f.giorni[k.split("|")[0]] === k ? 1 : 0; })() : Math.max(0, ((CONFIG.postiLab || {})[k.split("|")[0]] || CONFIG.postiPerAttivita || 10) - contaIscritti(k, tranne));
 // per un bambino: quanti posti restano nel laboratorio, nel giorno migliore per la sua età (null = nessun limite; 0 = finiti o non per la sua età)
