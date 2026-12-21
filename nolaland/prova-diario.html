@@ -700,6 +700,7 @@ html.con-ingresso{overflow:hidden}
 .dd-azioni{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center}
 .dd-foto-lista{display:grid;gap:10px;justify-items:center;margin:4px 0 14px}
 .dd-foto-lista .btn{white-space:normal;text-align:left;line-height:1.25}
+.dd-nota{font-weight:400;color:var(--inchiostro-2)}
 .dd-trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* i finanziatori anche sulla schermata del cuore, in piccolo sotto il pulsante */
 .ing-loghi{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);margin:0}
@@ -2343,7 +2344,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
     </form>
     <form id="dd-genitore" class="df-form" novalidate hidden>
       <p class="df-testo">Adesso scrive il genitore.</p>
-      <label>Com'è stata l'esperienza di Nola Land per la vostra famiglia?<textarea id="dd-gen-testo" maxlength="1000" rows="4"></textarea></label>
+      <label><span id="dd-gen-dom">Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?</span> <small class="dd-nota">(valutazioni, consigli, suggerimenti)</small><textarea id="dd-gen-testo" maxlength="1500" rows="5"></textarea></label>
       <label class="dd-trappola" aria-hidden="true">Sito web<input id="dd-sito" tabindex="-1" autocomplete="off"></label>
       <p class="df-err" id="dd-err3" role="alert" hidden></p>
       <div class="dd-azioni"><button type="button" class="link-btn" id="dd-indietro">Torna indietro</button><button type="submit" class="btn giallo" id="dd-salva"><i data-lucide="check"></i>Salva il diario</button></div>
@@ -3631,6 +3632,7 @@ $("nuova").addEventListener("click", () => {
       $("dd-bimbo-testo").textContent = st.labs.length > 1 ? "Racconta con parole tue ogni laboratorio: cosa hai fatto e cosa ti è piaciuto." : "Racconta con parole tue il laboratorio: cosa hai fatto e cosa ti è piaciuto.";
       $("dd-labs").innerHTML = st.labs.map(t => `<label>Al laboratorio di ${esc(nomeLab(t))}…<textarea data-tag="${esc(t)}" maxlength="600" rows="3" placeholder="Ho fatto… mi è piaciuto…"></textarea></label>`).join("");
       $("dd-gen-testo").value = "";
+      $("dd-gen-dom").textContent = st.labs.length > 1 ? "Com'è stata l'esperienza di questi laboratori e come valuti Nola Land?" : "Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?";
       vai("dd-bimbo");
     } catch (x) { err("dd-err1", "Non riesco a raggiungere il diario. Controlla la connessione e riprova."); }
     finally { b.disabled = false; }
