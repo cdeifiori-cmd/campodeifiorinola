@@ -2346,7 +2346,7 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
     </form>
     <form id="dd-genitore" class="df-form" novalidate hidden>
       <p class="df-testo">Adesso scrive il genitore.</p>
-      <label><span id="dd-gen-dom">Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?</span> <small class="dd-nota">(valutazioni, consigli, suggerimenti)</small><textarea id="dd-gen-testo" maxlength="1000" rows="5"></textarea></label>
+      <div class="df-form" id="dd-gen-campi"></div>
       <label class="dd-trappola" aria-hidden="true">Sito web<input id="dd-sito" tabindex="-1" autocomplete="off"></label>
       <p class="df-err" id="dd-err3" role="alert" hidden></p>
       <div class="dd-azioni"><button type="button" class="link-btn" id="dd-indietro">Torna indietro</button><button type="submit" class="btn giallo" id="dd-salva"><i data-lucide="check"></i>Salva il diario</button></div>
@@ -3590,7 +3590,7 @@ $("nuova").addEventListener("click", () => {
   let st = {};
   const vai = id => {
     passi.forEach(p => { $(p).hidden = p !== id; });
-    $("dd-passo").textContent = id === "dd-foto" ? "Il tuo diario" : `Passo ${passi.indexOf(id) + 1} di ${st.genitore ? 2 : 3}`;
+    $("dd-passo").textContent = id === "dd-foto" ? "Il tuo diario" : `Passo ${passi.indexOf(id) + 1} di 3`;
     icone(); const f = $(id).querySelector("input:not([tabindex='-1']),textarea,a"); if (f) setTimeout(() => f.focus(), 50);
   };
   const err = (id, m) => { const e = $(id); e.textContent = m || ""; e.hidden = !m; };
@@ -3604,7 +3604,7 @@ $("nuova").addEventListener("click", () => {
   const bottoniFoto = foto => (foto || []).map(f => f.link
     ? `<a class="btn giallo" href="${esc(f.link)}" target="_blank" rel="noopener"><i data-lucide="images"></i>Guarda le foto del laboratorio di ${esc(nomeLab(f.tag))}</a>`
     : `<p class="df-testo">Le foto del laboratorio di <b>${esc(nomeLab(f.tag))}</b> non sono ancora pronte: torna qui tra qualche giorno.</p>`).join("");
-  const aggiorna = j => { st.labs = j.labs || st.labs; st.fatti = j.fatti || []; st.genitore = !!j.genitore; st.foto = j.foto || []; if (j.nome) st.nome = j.nome; };
+  const aggiorna = j => { st.labs = j.labs || st.labs; st.fatti = j.fatti || []; st.foto = j.foto || []; if (j.nome) st.nome = j.nome; };
   const mostraFoto = salvato => {
     const resto = daFare();
     $("dd-titolo").textContent = salvato ? `Grazie, ${st.nome}!` : `Il diario di ${st.nome}`;
@@ -3619,16 +3619,16 @@ $("nuova").addEventListener("click", () => {
     $("dd-labs").innerHTML = (st.fatti.length ? `<div class="dd-foto-lista">${bottoniFoto(st.foto)}</div>` : "")
       + resto.map(t => `<label>${esc(nomeLab(t))}: racconta!<span class="dd-spunti">Cosa avete fatto? · Cosa ti è piaciuto? · C'è qualcosa che non ti è piaciuto?</span><textarea data-tag="${esc(t)}" maxlength="600" rows="4" placeholder="${resto.length > 1 ? "Scrivi qui, se hai già fatto questo laboratorio…" : "Scrivi qui…"}"></textarea></label>`).join("")
       + `<p class="dd-incoraggia">Non ci sono risposte giuste o sbagliate: ci serve sapere davvero com'è andata.</p>`;
-    $("dd-bimbo-invia").innerHTML = st.genitore ? '<i data-lucide="check"></i>Salva e guarda le foto' : '<i data-lucide="arrow-right"></i>Avanti: tocca al genitore';
-    $("dd-gen-testo").value = "";
-    $("dd-gen-dom").textContent = st.labs.length > 1 ? "Com'è stata l'esperienza di questi laboratori e come valuti Nola Land?" : "Com'è stata l'esperienza di questo laboratorio e come valuti Nola Land?";
     err("dd-err2"); err("dd-err3"); vai("dd-bimbo");
   };
   const salva = async (b, errId) => {
-    const bambino = {}; $("dd-labs").querySelectorAll("textarea").forEach(t => { if (t.value.trim()) bambino[t.dataset.tag] = t.value.trim(); });
+    const bambino = {}, genitore = {};
+    $("dd-labs").querySelectorAll("textarea").forEach(x => { if (x.value.trim().length >= 3) bambino[x.dataset.tag] = x.value.trim(); });
+    $("dd-gen-campi").querySelectorAll("textarea[data-gen]").forEach(x => { genitore[x.dataset.gen] = x.value.trim(); });
+    const fin = $("dd-gen-finale");
     b.disabled = true;
     try {
-      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore: st.genitore ? "" : $("dd-gen-testo").value.trim(), sito_web: $("dd-sito").value });
+      const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore, nolaland: fin ? fin.value.trim() : "", sito_web: $("dd-sito").value });
       if (!j.ok) return err(errId, j.errore || "Il diario non è stato salvato. Riprova.");
       aggiorna(j); mostraFoto(true);
     } catch (x) { err(errId, "Non riesco a salvare il diario. Controlla la connessione e riprova."); }
@@ -3666,17 +3666,20 @@ $("nuova").addEventListener("click", () => {
   });
   $("dd-bimbo").addEventListener("submit", e => {
     e.preventDefault();
-    const scritti = [...$("dd-labs").querySelectorAll("textarea")].filter(t => t.value.trim().length >= 3);
-    if (!scritti.length) { err("dd-err2", daFare().length > 1 ? "Racconta almeno un laboratorio che hai già fatto: basta anche una frase." : "Scrivi qualcosa sul laboratorio: basta anche una frase."); const t = $("dd-labs").querySelector("textarea"); if (t) t.focus(); return; }
+    const scritti = [...$("dd-labs").querySelectorAll("textarea")].filter(x => x.value.trim().length >= 3).map(x => x.dataset.tag);
+    if (!scritti.length) { err("dd-err2", daFare().length > 1 ? "Racconta almeno un laboratorio che hai già fatto: basta anche una frase." : "Scrivi qualcosa sul laboratorio: basta anche una frase."); const x = $("dd-labs").querySelector("textarea"); if (x) x.focus(); return; }
     err("dd-err2");
-    if (st.genitore) return salva($("dd-bimbo-invia"), "dd-err2");
-    vai("dd-genitore");
+    const ultimo = st.fatti.length + scritti.length === st.labs.length;
+    $("dd-gen-campi").innerHTML = scritti.map(tg => `<label>Laboratorio di ${esc(nomeLab(tg))}: com'è andato secondo voi? <small class="dd-nota">(valutazioni, consigli, suggerimenti)</small><textarea data-gen="${esc(tg)}" maxlength="1000" rows="4"></textarea></label>`).join("")
+      + (ultimo ? `<label>Con questo ${esc(st.nome)} ha finito Nola Land. Come valutate il progetto Nola Land? Avete suggerimenti per il futuro?<textarea id="dd-gen-finale" maxlength="1500" rows="5"></textarea></label>` : "");
+    err("dd-err3"); vai("dd-genitore");
   });
   $("dd-indietro").addEventListener("click", () => vai("dd-bimbo"));
   $("dd-genitore").addEventListener("submit", e => {
     e.preventDefault();
     err("dd-err3");
-    if ($("dd-gen-testo").value.trim().length < 3) { err("dd-err3", "Scrivi qualcosa sull'esperienza di Nola Land: basta anche una frase."); $("dd-gen-testo").focus(); return; }
+    const vuoto = [...$("dd-gen-campi").querySelectorAll("textarea")].find(x => x.value.trim().length < 3);
+    if (vuoto) { err("dd-err3", "Scrivi qualcosa in ogni riquadro: basta anche una frase."); vuoto.focus(); return; }
     salva($("dd-salva"), "dd-err3");
   });
 })();
