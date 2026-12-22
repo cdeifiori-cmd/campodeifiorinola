@@ -3623,6 +3623,12 @@ $("nuova").addEventListener("click", () => {
   const d = $("dlg-diario"); if (!d) return;
   const mOrg = /^#organizzatore=(\d+)\.([\w=-]+)$/.exec(location.hash), accessoOrg = mOrg ? { scade: mOrg[1], firma: mOrg[2] } : null;
   if (accessoOrg) history.replaceState(history.state, "", location.pathname + location.search);   // il permesso non resta nell'indirizzo
+  /* prova da genitore: dal cruscotto si fa il percorso di una famiglia con il codice NL26-PROVA; niente viene salvato */
+  const mProva = /^#provagenitore=(\d+)\.([\w=-]+)$/.exec(location.hash), accessoProva = mProva ? { scade: mProva[1], firma: mProva[2] } : null;
+  if (accessoProva) {
+    history.replaceState(history.state, "", location.pathname);
+    $("dd-passo").insertAdjacentHTML("beforebegin", '<p class="dd-incoraggia"><b>Prova da genitore: niente viene salvato.</b><br>Codice famiglia: <b>NL26-PROVA</b>. Nome: quello che vuoi.</p>');
+  }
   const passi = ["dd-entra", "dd-bimbo", "dd-genitore", "dd-foto"];
   let st = {};
   const vai = id => {
@@ -3634,7 +3640,7 @@ $("nuova").addEventListener("click", () => {
   const nomeLab = t => { const l = Object.values(LAB).find(x => (x.tagFoglio || x.tag).toLowerCase() === String(t).toLowerCase()); return l ? l.tag : t; };
   const chiama = async dati => {
     if (!CONFIG.endpoint) throw new Error("senza collegamento");
-    const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(Object.assign({ azione: "diario" }, dati)) });
+    const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(Object.assign({ azione: "diario" }, accessoProva ? { prova: accessoProva } : {}, dati)) });
     return r.json();
   };
   const daFare = () => st.labs.filter(t => !st.fatti.includes(t));
@@ -3767,14 +3773,15 @@ $("nuova").addEventListener("click", () => {
       const j = await chiama({ passo: "salva", codice: st.codice, nome: st.nome, bambino, genitore, nolaland: fin ? fin.value.trim() : "", timbro: st.timbro, sito_web: $("dd-sito").value });
       if (!j.ok) return err(errId, j.errore || "Il diario non è stato salvato. Riprova.");
       aggiorna(j); battiTimbro(timbroMio()); mostraFoto(true);
-      setTimeout(() => { statoCommenti = "attesa"; caricaCommenti(); }, 1500);   // il racconto compare subito nel librone
+      if (!accessoProva) setTimeout(() => { statoCommenti = "attesa"; caricaCommenti(); }, 1500);   // il racconto compare subito nel librone
     } catch (x) { err(errId, "Non riesco a salvare il diario. Controlla la connessione e riprova."); }
     finally { b.disabled = false; }
   };
   const apri = () => {
-    const io_ = leggi("nl-cittadino") || {};
+    const io_ = accessoProva ? {} : leggi("nl-cittadino") || {};
     $("dd-codice").value = io_.codice || ""; $("dd-nome").value = io_.nome || "";
-    st = {}; $("dd-titolo").textContent = "Caro Diario";   // il timbro si sceglie di nuovo per ogni bambino o bambina ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
+    st = {}; $("dd-titolo").textContent = "Caro Diario";   // il timbro si sceglie di nuovo per ogni bambino o bambina
+    ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
     d.hidden = false; vai("dd-entra");
   };
   if ($("ing-diario")) $("ing-diario").addEventListener("click", apri);
@@ -3816,7 +3823,7 @@ $("nuova").addEventListener("click", () => {
       const j = await chiama({ passo: "entra", codice, nome });
       if (!j.ok) return err("dd-err1", j.errore || "Non è stato possibile aprire il diario. Riprova.");
       st = { codice, nome: j.nome || nome }; aggiorna(j);
-      scrivi("nl-cittadino", { codice, nome: st.nome });
+      if (!accessoProva) scrivi("nl-cittadino", { codice, nome: st.nome });
       if (st.fatti.length) return mostraFoto(false);
       scriviBimbo();
     } catch (x) { err("dd-err1", "Non riesco a raggiungere il diario. Controlla la connessione e riprova."); }
