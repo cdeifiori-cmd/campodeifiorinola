@@ -3620,7 +3620,9 @@ $("nuova").addEventListener("click", () => {
    ogni laboratorio raccontato apre subito le sue foto. Il genitore scrive la prima volta.
    Le foto le manda lo script solo per i laboratori già raccontati. */
 (() => {
-  const d = $("dlg-diario"); if (!d || !$("ing-diario")) return;
+  const d = $("dlg-diario"); if (!d) return;
+  const mOrg = /^#organizzatore=(\d+)\.([\w=-]+)$/.exec(location.hash), accessoOrg = mOrg ? { scade: mOrg[1], firma: mOrg[2] } : null;
+  if (accessoOrg) history.replaceState(history.state, "", location.pathname + location.search);   // il permesso non resta nell'indirizzo
   const passi = ["dd-entra", "dd-bimbo", "dd-genitore", "dd-foto"];
   let st = {};
   const vai = id => {
@@ -3775,7 +3777,24 @@ $("nuova").addEventListener("click", () => {
     st = {}; $("dd-titolo").textContent = "Caro Diario";   // il timbro si sceglie di nuovo per ogni bambino o bambina ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
     d.hidden = false; vai("dd-entra");
   };
-  $("ing-diario").addEventListener("click", apri);
+  if ($("ing-diario")) $("ing-diario").addEventListener("click", apri);
+  /* vista organizzatore: si apre dal cruscotto con un permesso firmato (6 ore). Mostra le foto di tutti i laboratori senza scrivere nessun diario */
+  const apriOrg = async accesso => {
+    st = { codice: "ORGANIZZATORE" }; d.hidden = false; vai("dd-foto");
+    $("dd-passo").textContent = "Vista organizzatore"; $("dd-titolo").textContent = "Le foto dei laboratori";
+    $("dd-foto-testo").textContent = "Carico i laboratori…"; $("dd-foto-lista").innerHTML = "";
+    try {
+      const j = await chiama({ passo: "organizzatore", scade: accesso.scade, firma: accesso.firma });
+      if (!j.ok) { $("dd-foto-testo").textContent = j.errore || "Accesso non riuscito: riapri dal cruscotto."; return; }
+      st.foto = j.foto || [];
+      $("dd-foto-testo").textContent = "Le famiglie vedono queste stesse foto dopo aver raccontato il laboratorio. Per togliere una foto dal sito, eliminala dalla cartella in Drive.";
+      $("dd-foto-lista").innerHTML = st.foto.map(f => `<div>${f.pronta
+        ? `<button type="button" class="btn giallo" data-gal="${esc(f.tag)}"><i data-lucide="images"></i>${esc(nomeLab(f.tag))}: ${Number(f.quante)} foto</button>`
+        : `<span class="df-testo"><b>${esc(nomeLab(f.tag))}</b>: nessuna foto</span>`} <a class="link-btn" href="https://drive.google.com/drive/folders/${esc(f.cartella)}" target="_blank" rel="noopener">Cartella in Drive</a></div>`).join("");
+      icone();
+    } catch (x) { $("dd-foto-testo").textContent = "Non riesco a caricare i laboratori. Ricarica la pagina dal cruscotto e riprova."; }
+  };
+  if (accessoOrg) apriOrg(accessoOrg);
   document.addEventListener("click", e => { if (e.target.closest("[data-apri-diario]")) { e.preventDefault(); apri(); } });
   d.addEventListener("click", e => {
     const g = e.target.closest("[data-gal]"); if (g) return apriGalleria(g.dataset.gal);
