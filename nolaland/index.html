@@ -1644,7 +1644,6 @@ html[data-passo="fiaba"] .pop-date{bottom:104px}
 <body>
 <div class="ingresso" id="ingresso" role="dialog" aria-modal="true" aria-labelledby="ing-titolo">
   <a class="admin-top" href="https://script.google.com/macros/s/AKfycbxMXZ0CG3A_ckxhOrrBVSAMedcNXtpxqDOwr13ldUzjW0Iw4_KZHCqSeJjU2fWI_G0/exec?pagina=cruscotto" target="_blank" rel="noopener" title="Il cruscotto per chi organizza (serve l'account Google di Nola Land)"><i data-lucide="lock"></i>Admin</a>
-  <button type="button" class="ing-suono" id="ing-suono" aria-pressed="false"><i data-lucide="volume-x" class="no"></i><i data-lucide="volume-2" class="si"></i><span id="ing-suono-testo">Ascolta il battito</span></button>
   <div class="ing-loghi">
     <div class="ing-riga">
       <div class="comune"><img src="img/stemma-nola.webp" width="157" height="240" alt="Stemma del Comune di Nola"><span>Comune<br>di Nola</span></div>
@@ -3594,8 +3593,7 @@ $("nuova").addEventListener("click", () => {
     if (e.target.closest && e.target.closest("#ing-cuore, #ing-entra, #ing-suono, #ing-diario, #dlg-diario")) return;
     accendi();
   };
-  for (const ev of ["pointerdown", "keydown", "touchstart"]) addEventListener(ev, alPrimoTocco, { capture: true, passive: true });
-  accendi();
+  // dal 22/12 il battito non si sente più: niente suono all'apertura né al primo tocco (il cuore batte solo a vista)
 
   // entrando: il cuore smette subito di battere (il suono si spegne in un attimo)
   const entra = () => {
