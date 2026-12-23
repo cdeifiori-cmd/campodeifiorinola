@@ -3627,7 +3627,7 @@ $("nuova").addEventListener("click", () => {
   const mProva = /^#provagenitore=(\d+)\.([\w=-]+)$/.exec(location.hash), accessoProva = mProva ? { scade: mProva[1], firma: mProva[2] } : null;
   if (accessoProva) {
     history.replaceState(history.state, "", location.pathname);
-    $("dd-passo").insertAdjacentHTML("beforebegin", '<p class="dd-incoraggia"><b>Prova da genitore: niente viene salvato.</b><br>Il codice è già scritto. Come nome metti quello che vuoi e tocca «Apri il diario».</p>');
+    $("dd-passo").insertAdjacentHTML("beforebegin", '<p class="dd-incoraggia"><b>Prova da genitore: niente viene salvato.</b><br>Il codice è già scritto. Come nome metti quello che vuoi. Trovi tutti i laboratori già cominciati: racconta solo quello che vuoi controllare.</p>');
   }
   const passi = ["dd-entra", "dd-bimbo", "dd-genitore", "dd-foto"];
   let st = {};
@@ -3640,7 +3640,7 @@ $("nuova").addEventListener("click", () => {
   const nomeLab = t => { const l = Object.values(LAB).find(x => (x.tagFoglio || x.tag).toLowerCase() === String(t).toLowerCase()); return l ? l.tag : t; };
   const chiama = async dati => {
     if (!CONFIG.endpoint) throw new Error("senza collegamento");
-    const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(Object.assign({ azione: "diario" }, accessoProva ? { prova: accessoProva } : {}, dati)) });
+    const r = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(Object.assign({ azione: "diario" }, accessoProva ? { prova: accessoProva, giaFatti: st.fatti || [] } : {}, dati)) });
     return r.json();
   };
   const daFare = () => st.labs.filter(t => !st.fatti.includes(t));
