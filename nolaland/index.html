@@ -3627,7 +3627,7 @@ $("nuova").addEventListener("click", () => {
   const mProva = /^#provagenitore=(\d+)\.([\w=-]+)$/.exec(location.hash), accessoProva = mProva ? { scade: mProva[1], firma: mProva[2] } : null;
   if (accessoProva) {
     history.replaceState(history.state, "", location.pathname);
-    $("dd-passo").insertAdjacentHTML("beforebegin", '<p class="dd-incoraggia"><b>Prova da genitore: niente viene salvato.</b><br>Codice famiglia: <b>NL26-PROVA</b>. Nome: quello che vuoi.</p>');
+    $("dd-passo").insertAdjacentHTML("beforebegin", '<p class="dd-incoraggia"><b>Prova da genitore: niente viene salvato.</b><br>Il codice è già scritto. Come nome metti quello che vuoi e tocca «Apri il diario».</p>');
   }
   const passi = ["dd-entra", "dd-bimbo", "dd-genitore", "dd-foto"];
   let st = {};
@@ -3778,7 +3778,7 @@ $("nuova").addEventListener("click", () => {
     finally { b.disabled = false; }
   };
   const apri = () => {
-    const io_ = accessoProva ? {} : leggi("nl-cittadino") || {};
+    const io_ = accessoProva ? { codice: "NL26-PROVA" } : leggi("nl-cittadino") || {};
     $("dd-codice").value = io_.codice || ""; $("dd-nome").value = io_.nome || "";
     st = {}; $("dd-titolo").textContent = "Caro Diario";   // il timbro si sceglie di nuovo per ogni bambino o bambina
     ["dd-err1", "dd-err2", "dd-err3"].forEach(x => err(x));
