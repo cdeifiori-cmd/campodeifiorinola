@@ -719,6 +719,10 @@ html.con-ingresso{overflow:hidden}
 .dd-gal-spunta input{width:18px;height:18px;margin:0;accent-color:var(--blu)}
 .dd-gal-mini{width:100%;aspect-ratio:1;border:2px solid var(--inchiostro);border-radius:12px;background:var(--carta-2);padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:var(--inchiostro-2)}
 .dd-gal-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.dd-gal-mini{position:relative}
+.dd-gal-mini.video::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:2px solid var(--inchiostro);background:rgba(255,253,248,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5l12 7-12 7z' fill='%23cf2a1f'/%3E%3C/svg%3E") center/30px no-repeat}
+.dd-gal-grande video{max-width:100%;max-height:72vh;border-radius:12px;border:2px solid var(--inchiostro);background:#000}
+.dd-gal-grande [hidden]{display:none}
 .dd-gal-grande{display:grid;gap:12px;justify-items:center}
 .dd-gal-grande img{max-width:100%;max-height:72vh;border-radius:12px;border:2px solid var(--inchiostro);background:var(--carta-2);min-height:120px;min-width:120px}
 .dd-timbro{border-top:2px dashed var(--linea);padding-top:12px;display:grid;gap:8px}
@@ -3650,7 +3654,7 @@ $("nuova").addEventListener("click", () => {
   /* la galleria: le foto arrivano dallo script, una alla volta, solo con il permesso firmato del diario */
   const gal = document.createElement("div");
   gal.className = "dd-gal"; gal.hidden = true; gal.setAttribute("role", "dialog"); gal.setAttribute("aria-modal", "true");
-  gal.innerHTML = `<div class="dd-gal-testa"><h3 id="dd-gal-titolo"></h3><button type="button" class="btn" data-gal-chiudi><i data-lucide="x"></i>Chiudi</button></div><p class="df-testo" id="dd-gal-stato"></p><div class="dd-gal-barra" id="dd-gal-barra" hidden><button type="button" class="btn giallo" data-gal-tutte><i data-lucide="download"></i>Scarica tutte le foto</button><button type="button" class="btn" data-gal-sel disabled><i data-lucide="check-square"></i>Scarica le selezionate <b id="dd-gal-n">(0)</b></button><button type="button" class="link-btn" data-gal-segna>Seleziona tutte</button><button type="button" class="btn giallo" id="dd-gal-salva" hidden><i data-lucide="smartphone"></i>Salva le foto nel telefono</button></div><div class="dd-gal-griglia" id="dd-gal-griglia"></div><div class="dd-gal-grande" id="dd-gal-grande" hidden><img id="dd-gal-img" alt=""><div class="dd-azioni"><a class="btn giallo" id="dd-gal-scarica" download><i data-lucide="download"></i>Scarica la foto</a><button type="button" class="btn" data-gal-indietro><i data-lucide="arrow-left"></i>Torna alle foto</button></div></div>`;
+  gal.innerHTML = `<div class="dd-gal-testa"><h3 id="dd-gal-titolo"></h3><button type="button" class="btn" data-gal-chiudi><i data-lucide="x"></i>Chiudi</button></div><p class="df-testo" id="dd-gal-stato"></p><div class="dd-gal-barra" id="dd-gal-barra" hidden><button type="button" class="btn giallo" data-gal-tutte><i data-lucide="download"></i>Scarica tutto</button><button type="button" class="btn" data-gal-sel disabled><i data-lucide="check-square"></i>Scarica i selezionati <b id="dd-gal-n">(0)</b></button><button type="button" class="link-btn" data-gal-segna>Seleziona tutto</button><button type="button" class="btn giallo" id="dd-gal-salva" hidden><i data-lucide="smartphone"></i>Salva nel telefono</button></div><div class="dd-gal-griglia" id="dd-gal-griglia"></div><div class="dd-gal-grande" id="dd-gal-grande" hidden><img id="dd-gal-img" alt=""><video id="dd-gal-video" controls playsinline hidden></video><div class="dd-azioni"><a class="btn giallo" id="dd-gal-scarica" download><i data-lucide="download"></i><span id="dd-gal-scarica-testo">Scarica la foto</span></a><button type="button" class="btn" data-gal-indietro><i data-lucide="arrow-left"></i>Torna indietro</button></div></div>`;
   document.body.appendChild(gal);
   let galTag = "", galGiro = 0, galFoto = [];
   const contaSel = () => { const n = gal.querySelectorAll("[data-gal-check]:checked").length; $("dd-gal-n").textContent = `(${n})`; gal.querySelector("[data-gal-sel]").disabled = !n; };
@@ -3659,41 +3663,88 @@ $("nuova").addEventListener("click", () => {
   const daBase64 = (dati, nome) => { const [testa, b64] = dati.split(","), bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], nome, { type: (testa.match(/data:([^;]+)/) || [])[1] || "image/jpeg" }); };
   const telefono = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
   let galPronte = [];
+  const contaFV = l => { const v = l.filter(f => f.video).length, n = l.length - v; return [n ? n + " foto" : "", v ? v + " video" : ""].filter(Boolean).join(" e "); };
+  const mb = b => (b / 1048576).toLocaleString("it-IT", { maximumFractionDigits: b < 10485760 ? 1 : 0 }) + " MB";
+  /* un video arriva dallo script a pezzi (tre alla volta), sempre con il permesso firmato, e si ricompone qui */
+  const prendiVideo = async (f, tag, vivo, avanza) => {
+    const pezzi = []; let peso = 0, passo = 0, presi = 0, tipo = "video/mp4", nome = f.nome || "video";
+    const prendi = async i => {
+      for (let prova = 0; ; prova++) {
+        if (!vivo()) return;
+        let r = null;
+        try { r = await chiama(Object.assign({ azione: "video", id: f.id, da: i * passo }, permessoDi(tag))); } catch (x) { if (prova >= 2) throw x; }
+        if (r && r.ok) {
+          const bin = atob(r.dati), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+          pezzi[i] = u; presi += u.length; peso = r.peso; passo = r.passo; tipo = r.tipo || tipo; nome = r.nome || nome;
+          if (vivo()) avanza(presi, peso); return;
+        }
+        if (r && (r.definitivo || prova >= 2)) { const e = new Error(r.errore || "Video non disponibile."); e.detto = true; throw e; }
+        await new Promise(k => setTimeout(k, 1200 * (prova + 1)));
+      }
+    };
+    await prendi(0); if (!vivo()) return null;
+    const coda = []; for (let i = 1; i * passo < peso; i++) coda.push(i);
+    const lavora = async () => { while (coda.length && vivo()) await prendi(coda.shift()); };
+    await Promise.all([lavora(), lavora(), lavora()]);
+    if (!vivo()) return null;
+    if (presi !== peso) throw new Error("video incompleto");
+    // i filmati dell'iPhone (.mov) sono quasi sempre leggibili come mp4: così i browser provano ad aprirli
+    return new File(pezzi, nome, { type: tipo });
+  };
+  let galVideoUrl = "", galVista = 0;
+  const fermaVideo = () => { galVista++; const v = $("dd-gal-video"); v.pause(); v.removeAttribute("src"); v.load(); v.hidden = true; if (galVideoUrl) { const u = galVideoUrl; galVideoUrl = ""; setTimeout(() => URL.revokeObjectURL(u), 60000); } };
+  const apriVideo = async f => {
+    const vista = galVista, vivo = () => vista === galVista && !gal.hidden, v = $("dd-gal-video");
+    $("dd-gal-img").hidden = true; $("dd-gal-scarica").hidden = true; $("dd-gal-stato").textContent = "Preparo il video…";
+    try {
+      const file = await prendiVideo(f, galTag, vivo, (a, b) => { $("dd-gal-stato").textContent = `Preparo il video: ${Math.floor(a / b * 100)}% di ${mb(b)}…`; });
+      if (!file || !vivo()) return;
+      galVideoUrl = URL.createObjectURL(file.type === "video/quicktime" ? new Blob([file], { type: "video/mp4" }) : file);
+      v.onerror = () => { if (vivo() && v.getAttribute("src")) { v.hidden = true; $("dd-gal-stato").textContent = "Questo browser non riesce a mostrare il video, ma puoi scaricarlo e aprirlo sul tuo dispositivo."; } };
+      v.hidden = false; v.src = galVideoUrl; $("dd-gal-scarica").href = galVideoUrl; $("dd-gal-scarica").download = file.name; $("dd-gal-scarica-testo").textContent = "Scarica il video"; $("dd-gal-scarica").hidden = false;
+      $("dd-gal-stato").textContent = f.nome || "";
+    } catch (x) { if (vivo()) $("dd-gal-stato").textContent = x.detto ? x.message : "Non riesco a caricare il video. Riprova."; }
+  };
   const scaricaFoto = async lista => {
     if (!lista.length) return;
     const giro = galGiro, bottoni = gal.querySelectorAll(".dd-gal-barra button"); bottoni.forEach(b => b.disabled = true);
     $("dd-gal-salva").hidden = true;
     try {
       const file = [], usati = {};
+      const mancati = f => { const n = lista.length - f.length; return n ? (n === 1 ? " Uno non è arrivato: riprova." : ` ${n} non sono arrivati: riprova.`) : ""; };
       for (let i = 0; i < lista.length; i++) {
         if (giro !== galGiro) return;
-        $("dd-gal-stato").textContent = `Preparo le foto: ${i + 1} di ${lista.length}…`;
+        $("dd-gal-stato").textContent = `Preparo ${i + 1} di ${lista.length}…`;
+        if (lista[i].video) {
+          try { const v = await prendiVideo(lista[i], galTag, () => giro === galGiro, (a, b) => { $("dd-gal-stato").textContent = `Preparo ${i + 1} di ${lista.length}: video, ${Math.floor(a / b * 100)}%…`; }); if (v) file.push(v); } catch (x) {}
+          continue;
+        }
         const r = await chiama(Object.assign({ azione: "immagine", id: lista[i].id, lato: 1600 }, permessoDi(galTag)));
         if (!r.ok) continue;
         let nome = (r.nome || lista[i].nome || "foto").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, " ").trim() || "foto";
         if (usati[nome]) nome += " " + (++usati[nome]); else usati[nome] = 1;
         file.push(daBase64(r.dati, nome + ".jpg"));
       }
-      if (!file.length) { $("dd-gal-stato").textContent = "Non sono riuscito a preparare le foto. Riprova."; return; }
+      if (!file.length) { $("dd-gal-stato").textContent = "Non sono riuscito a preparare i file. Riprova."; return; }
       if (telefono() && navigator.canShare && navigator.canShare({ files: file })) {
         galPronte = file;
-        $("dd-gal-stato").textContent = `${file.length === 1 ? "La foto è pronta" : `Le ${file.length} foto sono pronte`}: tocca «Salva le foto nel telefono» e poi scegli Salva immagini.`;
+        $("dd-gal-stato").textContent = `Tutto pronto (${file.length === 1 ? "1 file" : file.length + " file"}): tocca «Salva nel telefono» e poi scegli di salvare le immagini o i video.${mancati(file)}`;
         $("dd-gal-salva").hidden = false; $("dd-gal-salva").focus();
         return;
       }
       for (let i = 0; i < file.length; i++) {
-        $("dd-gal-stato").textContent = `Scarico le foto: ${i + 1} di ${file.length}…`;
+        $("dd-gal-stato").textContent = `Scarico ${i + 1} di ${file.length}…`;
         const a = document.createElement("a"); a.href = URL.createObjectURL(file[i]); a.download = file[i].name;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         await new Promise(r => setTimeout(r, 700));
       }
-      $("dd-gal-stato").textContent = `Fatto: ${file.length === 1 ? "1 foto scaricata" : file.length + " foto scaricate"}. Se il browser l'ha chiesto, consenti il download di più file.`;
-    } catch (x) { $("dd-gal-stato").textContent = "Non sono riuscito a scaricare le foto. Riprova."; }
+      $("dd-gal-stato").textContent = `Fatto: ${file.length === 1 ? "1 file scaricato" : file.length + " file scaricati"}.${mancati(file)} Se il browser l'ha chiesto, consenti il download di più file.`;
+    } catch (x) { $("dd-gal-stato").textContent = "Non sono riuscito a scaricare i file. Riprova."; }
     finally { bottoni.forEach(b => b.disabled = false); contaSel(); }
   };
   const permessoDi = tag => { const f = (st.foto || []).find(x => x.tag === tag) || {}; return { codice: st.codice, tag, scade: f.scade, permesso: f.permesso }; };
   const apriGalleria = async tag => {
-    const giro = ++galGiro; galTag = tag;
+    fermaVideo(); const giro = ++galGiro; galTag = tag;
     $("dd-gal-titolo").textContent = `Le foto del laboratorio di ${nomeLab(tag)}`;
     $("dd-gal-griglia").innerHTML = ""; $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false;
     $("dd-gal-stato").textContent = "Carico le foto…"; gal.hidden = false; icone();
@@ -3702,27 +3753,31 @@ $("nuova").addEventListener("click", () => {
       if (giro !== galGiro) return;
       if (!j.ok) { $("dd-gal-stato").textContent = j.errore || "Non riesco ad aprire le foto."; return; }
       const foto = j.foto || [];
-      $("dd-gal-stato").textContent = foto.length ? `${foto.length} ${foto.length === 1 ? "foto" : "foto"}: tocca una foto per vederla grande e scaricarla.` : "Non ci sono ancora foto in questo laboratorio.";
+      $("dd-gal-stato").textContent = foto.length ? `${contaFV(foto)}: ${foto.some(f => f.video) ? "tocca una foto o un video per aprirlo e scaricarlo." : "tocca una foto per vederla grande e scaricarla."}` : "Non ci sono ancora foto in questo laboratorio.";
       galFoto = foto; $("dd-gal-barra").hidden = !foto.length; contaSel();
-      $("dd-gal-griglia").innerHTML = foto.map(f => `<div class="dd-gal-cella"><button type="button" class="dd-gal-mini" data-gal-foto="${esc(f.id)}" data-nome="${esc(f.nome)}" aria-label="Apri la foto ${esc(f.nome)}"><span>…</span></button><label class="dd-gal-spunta"><input type="checkbox" data-gal-check="${esc(f.id)}"><span>Scegli</span></label></div>`).join("");
+      $("dd-gal-griglia").innerHTML = foto.map(f => `<div class="dd-gal-cella"><button type="button" class="dd-gal-mini${f.video ? " video" : ""}" data-gal-foto="${esc(f.id)}" data-nome="${esc(f.nome)}" aria-label="Apri ${f.video ? "il video" : "la foto"} ${esc(f.nome)}"><span>…</span></button><label class="dd-gal-spunta"><input type="checkbox" data-gal-check="${esc(f.id)}"><span>Scegli</span></label></div>`).join("");
       const code = foto.slice(); const lavora = async () => { while (code.length && giro === galGiro) { const f = code.shift(); try { const r = await chiama(Object.assign({ azione: "immagine", id: f.id, lato: 400 }, permessoDi(tag))); const b = gal.querySelector(`[data-gal-foto="${CSS.escape(f.id)}"]`); if (b && r.ok) b.innerHTML = `<img src="${r.dati}" alt="">`; } catch (x) {} } };
       lavora(); lavora(); lavora();
     } catch (x) { $("dd-gal-stato").textContent = "Non riesco a raggiungere le foto. Controlla la connessione e riprova."; }
   };
   gal.addEventListener("change", e => { if (e.target.matches("[data-gal-check]")) contaSel(); });
   gal.addEventListener("click", async e => {
-    if (e.target.closest("[data-gal-chiudi]")) { galGiro++; gal.hidden = true; return; }
-    if (e.target.closest("#dd-gal-salva")) { try { await navigator.share({ files: galPronte }); $("dd-gal-stato").textContent = "Fatto: le foto sono nel telefono."; $("dd-gal-salva").hidden = true; } catch (x) { if (x && x.name !== "AbortError") $("dd-gal-stato").textContent = "Il telefono non ha salvato le foto. Riprova."; } return; }
+    if (e.target.closest("[data-gal-chiudi]")) { fermaVideo(); galGiro++; gal.hidden = true; return; }
+    if (e.target.closest("#dd-gal-salva")) { try { await navigator.share({ files: galPronte }); $("dd-gal-stato").textContent = "Fatto: controlla nel telefono."; $("dd-gal-salva").hidden = true; } catch (x) { if (x && x.name !== "AbortError") $("dd-gal-stato").textContent = "Il telefono non ha salvato i file. Riprova."; } return; }
     if (e.target.closest("[data-gal-tutte]")) return scaricaFoto(galFoto);
     if (e.target.closest("[data-gal-sel]")) return scaricaFoto(galFoto.filter(f => gal.querySelector(`[data-gal-check="${CSS.escape(f.id)}"]`)?.checked));
-    if (e.target.closest("[data-gal-segna]")) { const c = [...gal.querySelectorAll("[data-gal-check]")], tutte = c.every(x => x.checked); c.forEach(x => x.checked = !tutte); e.target.closest("[data-gal-segna]").textContent = tutte ? "Seleziona tutte" : "Togli la selezione"; contaSel(); return; }
-    if (e.target.closest("[data-gal-indietro]")) { $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false; $("dd-gal-barra").hidden = !galFoto.length; return; }
+    if (e.target.closest("[data-gal-segna]")) { const c = [...gal.querySelectorAll("[data-gal-check]")], tutte = c.every(x => x.checked); c.forEach(x => x.checked = !tutte); e.target.closest("[data-gal-segna]").textContent = tutte ? "Seleziona tutto" : "Togli la selezione"; contaSel(); return; }
+    if (e.target.closest("[data-gal-indietro]")) { fermaVideo(); $("dd-gal-stato").textContent = contaFV(galFoto); $("dd-gal-grande").hidden = true; $("dd-gal-griglia").hidden = false; $("dd-gal-barra").hidden = !galFoto.length; return; }
     const b = e.target.closest("[data-gal-foto]"); if (!b) return;
     $("dd-gal-griglia").hidden = true; $("dd-gal-barra").hidden = true; $("dd-gal-grande").hidden = false; $("dd-gal-img").removeAttribute("src");
+    fermaVideo(); const scelto = galFoto.find(f => f.id === b.dataset.galFoto); if (scelto && scelto.video) return apriVideo(scelto);
+    const vista = galVista; $("dd-gal-img").hidden = false; $("dd-gal-scarica").hidden = true; $("dd-gal-scarica-testo").textContent = "Scarica la foto";
     $("dd-gal-stato").textContent = "Carico la foto grande…";
     try {
       const r = await chiama(Object.assign({ azione: "immagine", id: b.dataset.galFoto, lato: 1600 }, permessoDi(galTag)));
+      if (vista !== galVista) return;
       if (!r.ok) { $("dd-gal-stato").textContent = r.errore || "Foto non disponibile."; return; }
+      $("dd-gal-scarica").hidden = false;
       $("dd-gal-img").src = r.dati; $("dd-gal-scarica").href = r.dati; $("dd-gal-scarica").download = (r.nome || "foto").replace(/\.[^.]+$/, "") + ".jpg";
       $("dd-gal-stato").textContent = b.dataset.nome || "";
     } catch (x) { $("dd-gal-stato").textContent = "Non riesco a caricare la foto. Riprova."; }
@@ -3796,7 +3851,7 @@ $("nuova").addEventListener("click", () => {
       st.foto = j.foto || [];
       $("dd-foto-testo").textContent = "Le famiglie vedono queste stesse foto dopo aver raccontato il laboratorio. Per togliere una foto dal sito, eliminala dalla cartella in Drive.";
       $("dd-foto-lista").innerHTML = st.foto.map(f => `<div>${f.pronta
-        ? `<button type="button" class="btn giallo" data-gal="${esc(f.tag)}"><i data-lucide="images"></i>${esc(nomeLab(f.tag))}: ${Number(f.quante)} foto</button>`
+        ? `<button type="button" class="btn giallo" data-gal="${esc(f.tag)}"><i data-lucide="images"></i>${esc(nomeLab(f.tag))}: ${f.video ? `${Number(f.quante) - Number(f.video)} foto e ${Number(f.video)} video` : `${Number(f.quante)} foto`}</button>`
         : `<span class="df-testo"><b>${esc(nomeLab(f.tag))}</b>: nessuna foto</span>`} <a class="link-btn" href="https://drive.google.com/drive/folders/${esc(f.cartella)}" target="_blank" rel="noopener">Cartella in Drive</a></div>`).join("");
       icone();
     } catch (x) { $("dd-foto-testo").textContent = "Non riesco a caricare i laboratori. Ricarica la pagina dal cruscotto e riprova."; }
