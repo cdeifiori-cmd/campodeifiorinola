@@ -33,3 +33,7 @@ document.querySelectorAll('[data-copia]').forEach(b=>{const testo=b.textContent;
 // Il menu del telefono si chiude con Esc o toccando fuori
 const m=document.querySelector('.tel-menu');
 if(m){addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.firstElementChild.focus()}});document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.tel-menu a'))m.open=false})}
+
+// La barra in alto resta sempre visibile: si compatta appena si scorre
+const barra=document.getElementById('barra'),scorri=()=>barra.classList.toggle('giu',scrollY>30);
+addEventListener('scroll',scorri,{passive:true});scorri();

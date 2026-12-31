@@ -1,7 +1,7 @@
 html,body{background:#e3e534}
 :root{--lime:#e3e534;--petrol:#103c4e;--deep:#0b2d3b;--paper:#fbfaf1;--red:#a8321c;--line:rgba(16,60,78,.2);--g:clamp(20px,4vw,57px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font:400 17px/1.55 "Bricolage Grotesque",sans-serif;color:var(--petrol);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -18,9 +18,12 @@ h2{font-size:clamp(44px,6.6vw,100px)}
 
 /* apertura */
 .hero{position:relative;height:100vh;height:100svh;min-height:660px;max-height:1050px;overflow:hidden;background:var(--lime);cursor:pointer}
-nav{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:24px var(--g);cursor:auto}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px var(--g);cursor:auto;transition:padding .3s var(--ease),background .3s,box-shadow .3s}
+nav.giu{padding-block:9px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
+nav.giu .menu{background:none}
+nav.giu .tel-menu summary{box-shadow:inset 0 0 0 1.5px var(--petrol)}
 .menu{display:flex;gap:4px;background:var(--paper);border-radius:99px;padding:5px}
-.menu a{display:flex;align-items:center;min-height:40px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
+.menu a{display:flex;align-items:center;min-height:40px;padding:0 15px;white-space:nowrap;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
 .menu a:hover{background:var(--petrol);color:var(--lime)}
 h1{position:absolute;z-index:1;left:calc(var(--g) - .04em);top:clamp(110px,15vh,150px);font-size:min(15.4vw,27vh,250px);line-height:.8;letter-spacing:-.045em}
 h1 span{display:block;overflow:hidden;padding:.06em .08em .12em 0;margin-bottom:-.1em}
@@ -128,7 +131,6 @@ h1 b{display:block;font-weight:800}
 
 @media(max-width:1080px){.foto{display:none}.omino{left:76%;height:min(70%,640px)}.intro{width:46vw}}
 @media(max-width:760px){
- .menu a:not(.tieni){display:none}
  .hero{min-height:680px}
  h1{top:92px;font-size:min(22.6vw,120px)}
  .omino{left:69%;height:46%}
@@ -158,6 +160,7 @@ html.verde,html.rosa,html.arancio,html.cielo,html.verde body,html.rosa body,html
 .pag .omino{left:82%;height:min(76%,680px)}
 .pag .intro{width:min(520px,44vw);bottom:clamp(44px,7vh,72px)}
 .tel-menu{display:none;position:relative}
+.pag h1,.hero h1{pointer-events:none}
 .tel-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:var(--paper);font-weight:600;font-size:16px}
 .tel-menu summary::-webkit-details-marker{display:none}
 .tel-menu>div{position:absolute;left:0;top:56px;width:min(290px,80vw);background:var(--paper);border-radius:18px;padding:10px;box-shadow:0 18px 40px rgba(11,45,59,.22)}
@@ -198,7 +201,7 @@ html.verde,html.rosa,html.arancio,html.cielo,html.verde body,html.rosa body,html
 .indice a{display:flex;gap:18px;align-items:baseline;padding:13px 0;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.15;text-decoration:none;transition:padding .35s var(--ease),background .25s,color .25s}
 .indice a span{min-width:1.6em;font-variant-numeric:tabular-nums;opacity:.65}
 .indice a:hover{background:var(--petrol);color:var(--lime);padding-inline:16px}
-.spazio{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(36px,4.5vw,64px) 0;border-top:1px solid var(--line);scroll-margin-top:10px}
+.spazio{scroll-margin-top:0;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(36px,4.5vw,64px) 0;border-top:1px solid var(--line)}
 .spazio>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
 .spazio h3{font-size:clamp(32px,3.5vw,54px);line-height:.98}
 .spazio h3 span{color:var(--red)}
@@ -228,13 +231,11 @@ details summary{cursor:pointer;font-weight:600}
 .lettera p{max-width:68ch;margin-bottom:18px}
 .enti strong a{text-underline-offset:3px}
 
-@media(max-width:1180px){.pag .menu{display:none}.pag .tel-menu{display:block;margin-left:auto;margin-right:10px}.tel-menu>div{left:auto;right:0}}
+@media(max-width:1240px){.menu{display:none}.tel-menu{display:block;margin-left:auto}.tel-menu>div{left:auto;right:0}}
 @media(max-width:1080px){.pag .omino{left:84%;height:min(60%,520px)}}
 @media(max-width:760px){
- #hero .menu{display:none}.tel-menu{display:block}
- .hero:not(.pag) .tel-menu>div{left:0;right:auto}
- .pag nav{gap:8px}.pag nav .btn{display:none}.pag .tel-menu{margin-right:0}
- .pag{height:auto;min-height:0;max-height:none;padding-bottom:250px}
+ nav{padding-block:16px}nav .btn{display:none}
+ .pag{height:auto;min-height:0;max-height:none;padding:84px 0 250px}
  .pag h1{position:relative;left:auto;top:auto;margin:14px var(--g) 0;font-size:min(13.2vw,90px)}
  .pag .intro{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;margin:22px var(--g) 0}
  .pag .az{flex-direction:row}
