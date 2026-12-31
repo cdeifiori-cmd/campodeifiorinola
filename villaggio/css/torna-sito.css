@@ -1,0 +1,26 @@
+/* Link "Torna al sito": riporta dal Villaggio a campodeifiori.org */
+.torna-sito {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  min-height: 32px; padding: 0 12px; border-radius: 20px;
+  background: rgba(0,0,0,0.24); color: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; white-space: nowrap;
+}
+.torna-sito:hover { background: rgba(0,0,0,0.4); }
+.torna-sito:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.torna-sito .corto { display: none; }
+.top-header .torna-sito { margin-right: 10px; }
+.torna-sito.fisso { position: fixed; top: 12px; left: 16px; z-index: 200; background: rgba(0,0,0,0.5); }
+.top-nav-desktop a.torna-sito { background: rgba(255,255,255,0.2); color: #fff; padding: 0 12px; margin-right: 6px; }
+.top-nav-desktop a.torna-sito:hover { background: rgba(255,255,255,0.34); }
+@media (min-width: 769px) { .torna-sito.fisso { display: none; } }
+@media (min-width: 769px) and (max-width: 1500px) {
+  .top-nav-desktop a { padding: 6px 9px; }
+  .top-nav-desktop .brand { margin-right: 6px; }
+  .top-nav-desktop .torna-sito .lungo { display: none; }
+  .top-nav-desktop .torna-sito .corto { display: inline; }
+}
+@media (max-width: 768px) {
+  .torna-sito .lungo { display: none; }
+  .torna-sito .corto { display: inline; }
+}
