@@ -14,3 +14,14 @@ database-debug.log
 ui-debug.log
 pubsub-debug.log
 firebase-export-*/
+
+# Dati personali: mai su GitHub
+*.[cC][sS][vV]
+
+# Schermate e script di servizio della cartella principale: solo su questo PC
+/Screenshot*.png
+/*.py
+/*.cjs
+/*.mjs
+/seed.js
+/_to_delete/
